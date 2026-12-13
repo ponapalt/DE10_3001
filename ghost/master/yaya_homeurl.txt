@@ -9,6 +9,6 @@
 //------------------------------------------------------------------------------
 On_homeurl
 {
-	"http://ms.shillest.net/ghost/DE10_3001/"
+	"https://ponadocs.shillest.net/DE10_3001/"
 }
 

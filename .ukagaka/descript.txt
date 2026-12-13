@@ -1,11 +1,12 @@
 //meta info
 type,ghost
 name,とらふぃっく☆とれいん
-uuid,nkchL+dQp7+CGP273hTDFQ==
+uuid,tMg2oNVLiegVuy4zGlUGSw==
 sakura.name,ラーシェ
 kero.name,ティセ
 has_terms,0
 craftman,[SSPBT/GL08]Sendai Freight Railyard
 craftmanurl,http://3001.de10.moe/railway.html
-languages,ja
-homeurl,http://ms.shillest.net/ghost/DE10_3001/
+homeurl,https://ponadocs.shillest.net/DE10_3001/
+languages,Japanese
+tags,all-ages,original,female,animal-ears,comedy,dressup,tool,鉄道,擬人化

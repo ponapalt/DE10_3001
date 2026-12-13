@@ -20,5 +20,6 @@ balloon,freight
 
 shiori,yaya.dll
 
-homeurl,http://ms.shillest.net/ghost/DE10_3001/
-metainfo,http://ms.shillest.net/ghost/DE10_3001/.ukagaka/
+homeurl,https://ponadocs.shillest.net/DE10_3001/
+metainfo,https://ponadocs.shillest.net/DE10_3001/.ukagaka/
+githubrepo,https://github.com/ponapalt/DE10_3001

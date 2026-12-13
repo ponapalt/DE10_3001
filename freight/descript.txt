@@ -5,7 +5,7 @@ name,てつどう！
 craftman,SSP BUGTRAQ
 craftmanurl,http://ssp.shillest.net/
 
-homeurl,http://ms.shillest.net/ghost/freight-balloon/
+homeurl,https://ponadocs.shillest.net/DE10_3001/freight/
 
 origin.x,13
 origin.y,30
