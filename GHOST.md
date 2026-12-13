@@ -24,7 +24,7 @@
 - 手元では `scripts/build-site.ps1`（ukagaka-developer。`-ListOnly` で一覧だけ）で `build/site` に同じものを作れる。リポジトリの Settings > Pages > Source は「GitHub Actions」にしておく。
 - nar と更新ファイルの範囲は `.narignore` と `.updateignore`（gitignore 記法。ホワイトリストの `.narinclude` / `.updateinclude` は、`build-site.ps1` が読めないので、やめた）。`shell/master_new` と `shell/master_revocated`（開発作業中の残骸）は、nar にも更新ファイルにも入れない。`delete.txt` は更新だけ、`site/`（紹介ページを作るなら）は Pages だけ。
 - 同梱バルーン `freight/`（`install.txt` の `balloon.directory`）は、ゴーストの更新から `.updateignore` で外し、独自の `homeurl`（`https://ponadocs.shillest.net/DE10_3001/freight/`。`freight/descript.txt`）で別に更新する。`build-site.ps1` が `freight/updates2.dau` を出す。
-- **旧 homeurl**（SVN 時代の `http://ms.shillest.net/ghost/DE10_3001/` と、バルーンの `http://ms.shillest.net/ghost/freight-balloon/`）の利用者を新しい homeurl に移すには、旧 URL に、新しい homeurl を運ぶだけの凍結した更新ファイルを置く（`references/workflows/pages.md` の「homeurl を移す」）。凍結版の更新ファイルは `build/` に作り、旧サーバーに手でアップロードする。載せたファイルを旧サーバーで変えない。
+- **旧 homeurl**（SVN 時代の `http://ms.shillest.net/ghost/DE10_3001/` と、バルーンの `http://ms.shillest.net/ghost/freight-balloon/`）は、旧サーバーの httpd で新しい homeurl（`https://ponadocs.shillest.net/DE10_3001/`、`.../freight/`）へ転送する。このリポジトリには、旧 homeurl 用の凍結した更新ファイルは置かない。
 
 ## ライセンス
 
