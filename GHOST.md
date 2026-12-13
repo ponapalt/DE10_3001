@@ -11,7 +11,7 @@
 - 配布先: http://3001.de10.moe/railway.html（`craftmanurl`）
 - ネットワーク更新の URL: http://ms.shillest.net/ghost/DE10_3001/（`descript.txt` の `homeurl` と `yaya_homeurl.txt` の `On_homeurl`）
 - 元にしたテンプレートやゴースト: YAYA ゴーストテンプレート「文」、かんたん文スクリプト「あやりりす」「あやりりす/EX」
-- バージョン管理: SVN（git ではない）
+- バージョン管理: git（GitHub: `ponapalt/DE10_3001`）。以前は SVN で管理していた（r851 の時点の内容を取り込み、SVN の履歴は引き継いでいない）。
 - metainfo（Web アプリ向けのゴースト情報）: ルートの `.ukagaka/`（`descript.txt`、`icon.png`、`preview/sakura.png`・`kero.png`）。公開先は `http://ms.shillest.net/ghost/DE10_3001/.ukagaka/` で、`ghost/master/descript.txt` の `metainfo` に書いてある。UUID（`.ukagaka/descript.txt` の `uuid`）はこの URL から決まるので、URL を変えるときは計算し直す。`.narignore` に `/.ukagaka/` があり、nar とネットワーク更新（`updates2.dau`）には入らない。`preview/` はシェルの `surface0`（`\0`）と `surface10`（`\1`）を SSP で描いたもの。シェルの立ち絵を変えたら入れ替える。`icon.png` は `ghost/master/icon.ico`（16px）を 64px に拡大したもの。
 
 ## ライセンス
@@ -31,8 +31,8 @@
   3. `yaya_tips.txt`、`aya_battery.dic`、`yaya_homeurl.txt`、`yaya_word.txt`、`yaya_string.txt`、`yaya_aitalk.txt`、`yaya_bootend.txt`、`yaya_change.txt`、`yaya_mouse.txt`、`yaya_menu.txt`、`yaya_etc.txt`、`yaya_dressup.txt`、`yaya_anchor_lib.txt`、`yaya_anchor.txt`、`yaya_func.txt`
 - 緊急モード（`yaya_emerg.txt`）: `system_config.txt`、`yaya_homeurl.txt`、`yaya_emerg_dic.txt`
 - システム辞書: `ghost/master/system/`（yaya-dic。`yaya_base` と `aya_lilith`）。テンプレートの `ghost/master/dic/system/` ではない。各フォルダの `_loading_order.txt` で UTF-8 を指定して読み込んでいる。
-  - 以前は svn:externals（`ponapalt/yaya-dic`）だったが、いまはこのリポジトリに直接入っている。
-  - 上流 https://github.com/YAYA-shiori/yaya-dic の `c2e788f`（2026-10-29）に合わせてある。上流から持ってくるのは `.github/`・`.vscode/` を除いたファイル（`docs/` を含む）で、改行は上流のまま LF を保つ。
+  - git の submodule（https://github.com/YAYA-shiori/yaya-dic）。clone したら `git submodule update --init` で取得する。更新は `scripts/update-shiori.ps1`（ukagaka-developer）で行い、submodule の変更をこのリポジトリでコミットする。
+  - あやりりす（`aya_lilith`）は、yaya-dic 直下の `_loading_order.txt` では無効（`# dicdir, aya_lilith`）になっている。このゴーストは `system_config.txt` と `lilith_config.txt` から `dicdir, system/yaya_base` と `dicdir, system/aya_lilith` を直接読むので、有効になっている。yaya-dic 直下の `_loading_order.txt` を `dicdir, system` で読ませる形には変えないこと。
 
 ## イベントと辞書ファイルの対応
 
@@ -86,11 +86,11 @@
 
 ## 独自のルール
 
-- 文字コードと改行（AGENTS.md の「UTF-8・LF」より優先）
-  - `ghost/master` の辞書・設定、`shell/master`、`freight`、ルートの `install.txt` / `readme.txt` は UTF-8（BOM なし）・CRLF。CRLF を LF に変えない。
+- 文字コードと改行
+  - テキストファイルは UTF-8（BOM なし）・LF（`.gitattributes` の `* text=auto eol=lf`）。ただし `ghost/master/messagetxt/*.txt` は BOM 付き UTF-8 のまま。
   - 各 `descript.txt` / `install.txt` / `surfaces.txt` / `surfacetable.txt` の `charset` と、`yaya.txt` / `yaya_emerg.txt` の `charset.dic` は UTF-8。readme は `readme.charset,UTF-8`（ゴーストは `ghost/master/descript.txt`、バルーンは `freight/descript.txt`）。
-  - `ghost/master/kneel.txt`、`ghost/master/mop/*.txt`、`work/` は Shift_JIS のまま。
+  - `ghost/master/kneel.txt`、`ghost/master/mop/*.txt` は Shift_JIS のまま（charset の宣言がなく、外部のプログラムが読む可能性があるため。UTF-8 にしない）。
   - `yaya_change.txt` の `OnMinamoSaveDataRead` は、ほかのゴーストのセーブデータを `FCHARSET(0)`（Shift_JIS）で読んでいる。これは読み込み先の都合なので変えない。
 - `shell/` は `shell/master` だけを扱う。それ以外のシェルは大量のテスト用なので触らない。
-- `ghost/master/system/` は編集しない。
+- `ghost/master/system/` は submodule（上流 yaya-dic）なので編集しない。
 - `ghost/master/updates.txt` / `updates2.dau` は SSP が作るファイルなので、手で編集しない。
