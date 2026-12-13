@@ -1,5 +1,5 @@
 # 作業環境のローカル設定
-/.claude/
+/.claude/settings.local.json
 
 # SSP・SHIORI が実行時に作るファイル
 Thumbs.db
