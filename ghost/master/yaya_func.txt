@@ -21,6 +21,13 @@ last_mtu_size_try
 last_mtu_term
 last_mtu_footer1
 last_mtu_footer2
+last_http_url
+last_http_code
+last_http_failed
+last_http_body
+last_http_headers
+last_http_info
+last_http_tls
 '>>
 
 	ERASEVAR(SPLIT(_var,C_CRLF))
@@ -60,6 +67,8 @@ Menu_NetworkTool
 	半分メニュー("情報表示(whois)","Menu_Whois")
 	--
 	半分メニュー("MTU調査","Menu_MTU")
+	--
+	半分メニュー("ウェブ取得(HTTP GET)","Menu_HttpGet")
 	--
 	半分メニュー終了()
 	--
@@ -856,4 +865,623 @@ PingDisp
 			"\w9\w9\u\s[14]通じてないみたいです\w5…\w5…\w9\nこれが即トラブルだとは限らないけれど。"
 		}
 	}
+}
+
+//--HTTP取得(\![execute,http-get] の結果を、\b[2] のタブで見せる)--------------------------------
+// 流れ: Menu_HttpGet(入力ボックスを開く)
+//   → OnHttpGetInput(URLを検査して取得を始める)
+//   → OnExecuteHTTPInfo(--info の通信情報を控える。Complete/Failure より先に届く)
+//   → OnHttpGetDone / OnHttpGetDoneFailure(結果を控えて、本文タブを表示する)
+//   → OnHttpGetTab(タブを押すたびに、控えた結果から描き直す)
+// 注意: --keep-error-body を付けているが、SSP 2.9.47 で確かめたところ、404 の応答の本文は Reference3 に入らなかった
+//   (Complete の本文は入る)。入らなかったときは「エラー応答の本文は受け取れませんでした」と表示する。
+// 取得した本文・ヘッダ・通信情報は外部から来た文字列なので、必ず HttpGetEsc / HttpGetShort / HttpGetClip を通してから
+// 出力する(通さないと、さくらスクリプトや %変数 として実行・展開される)。
+Menu_HttpGet
+{
+	<<"
+	ラ０５：%(Title('httpget'))\![open,inputbox,OnHttpGetInput]指定したURLにウェブページを取りに行って、返ってきた中身を見せるよ。
+	テ１２０：http:// か https:// から始まるURLを入力して下さい。
+	テ１０：結果は、本文・ヘッダ・通信情報のタブで切り替えて見られます。長い本文は、バルーンに収まる分だけの表示です。
+	">>
+	--
+	"\0\n\n[half]\__q[OnMenu_NetworkTool]\_b[image/return.png,inline,opaque]\__q"
+	--
+	"\_b[image/sep2.png,inline,opaque]"
+	--
+	"\__q[Menu_CloseInputNoTalk]\_b[image/close.png,inline,opaque]\__q"
+}
+
+HttpGetInvalid
+{
+	<<"
+	ラ０４：%(Title('httpget'))\![open,inputbox,OnHttpGetInput]あれ？そのURLだと取りに行けないよ。
+	テ１２０：http:// か https:// から始まる、空白や引用符を含まないURLを入力して下さい。
+	">>
+	--
+	"\0\n\n[half]\__q[OnMenu_NetworkTool]\_b[image/return.png,inline,opaque]\__q"
+	--
+	"\_b[image/sep2.png,inline,opaque]"
+	--
+	"\__q[Menu_CloseInputNoTalk]\_b[image/close.png,inline,opaque]\__q"
+}
+
+OnHttpGetInput
+{
+	_scr = ''
+	_url = HttpGetNormalizeURL(reference[0])
+	if STRLEN(_url) == 0 {
+		_scr = HttpGetInvalid()
+	}
+	else {
+		last_http_url = _url
+		last_http_code = ''
+		last_http_failed = 0
+		last_http_body = ''
+		last_http_headers = ''
+		last_http_info = IHASH()
+		last_http_tls = IHASH()
+		_scr = "\C\1\c\b[-1]\0\_q\b[2]\c"
+		_scr += "\![execute,http-get,%(_url),--async=OnHttpGetDone,--nofile=UTF-8,--info,--keep-error-body,--timeout=15,--nodescript]"
+		_scr += Title('httpget')
+		_scr += "\s[6]取得中だよ…"
+	}
+	_scr
+}
+
+// 入力されたURLを検査して、さくらスクリプトのタグの引数に置ける形にして返す。取りに行けないURLなら空文字列
+HttpGetNormalizeURL
+{
+	_s = RE_REPLACE(_argv[0],'^[\s　]+|[\s　]+$','')
+	_r = RE_SEARCH(_s,'^[A-Za-z][A-Za-z0-9+.-]*://')
+	if STRLEN(_s) > 0 && _r == 0 {
+		_s = 'https://' + _s
+	}
+	_bad = RE_SEARCH(_s,'[\x00-\x20"\\<>\x7f　]')
+	_ok = RE_SEARCH(_s,'^[Hh][Tt][Tt][Pp][Ss]?://[^/?#]+')
+	_ret = ''
+	if _bad == 0 && _ok && STRLEN(_s) <= 500 {
+		_s = RE_REPLACE(_s,'#.*$','')
+		_s = RE_REPLACE(_s,'%(?![0-9A-Fa-f]{2})','%25')
+		_s = REPLACE(_s,',','%2C')
+		_s = REPLACE(_s,']','%5D')
+		_ret = _s
+	}
+	_ret
+}
+
+// --info の通信情報を控える。--async=OnHttpGetDone の取得のぶんだけ(Reference0 が async ID)
+OnExecuteHTTPInfo
+{
+	if reference[0] == 'OnHttpGetDone' {
+		_h = IHASH()
+		_n = ARRAYSIZE(reference)
+		_i = 0
+		_kv = IARRAY
+		for _i = 2 ; _i < _n ; _i++ {
+			_kv = SPLIT(reference[_i],CHR(1))
+			if ARRAYSIZE(_kv) >= 2 {
+				_h[_kv[0]] = _kv[1]
+			}
+		}
+		last_http_info = _h
+	}
+}
+
+// 最後に接続した相手の TLS 情報を控える(Reference0 が async ID。証明書の検証に失敗したときも、Reference2 が sslverify で届く)
+OnExecuteHTTPSSLInfo
+{
+	if reference[0] == 'OnHttpGetDone' {
+		_h = IHASH()
+		_h['code'] = TOSTR(reference[2])
+		_h['minver'] = TOSTR(reference[3])
+		_h['cipher'] = TOSTR(reference[4])
+		_h['subject'] = TOSTR(reference[5])
+		_h['from'] = TOSTR(reference[6])
+		_h['to'] = TOSTR(reference[7])
+		_h['issuer'] = TOSTR(reference[8])
+		_h['chain'] = TOSTR(reference[9])
+		last_http_tls = _h
+	}
+}
+
+OnHttpGetDone
+{
+	void HttpGetStore(0)
+	HttpGetRender('body')
+}
+
+OnHttpGetDoneFailure
+{
+	void HttpGetStore(1)
+	HttpGetRender('body')
+}
+
+OnHttpGetTab
+{
+	_scr = ''
+	if STRLEN(last_http_url) == 0 {
+		_scr = Menu_HttpGet()
+	}
+	elseif STRLEN(last_http_code) == 0 {
+		// 取得の途中(結果がまだ届いていない)
+		_scr = "\C\0\_q\c\b[2]\![set,choicetimeout,0]\0" + Title('httpget') + "\s[6]取得中だよ…"
+	}
+	else {
+		_scr = HttpGetRender(reference[0])
+	}
+	_scr
+}
+
+// OnExecuteHTTPComplete / Failure の Reference を控える(0=成功 1=失敗)
+HttpGetStore
+{
+	last_http_failed = _argv[0]
+	last_http_url = reference[2]
+	last_http_code = reference[4]
+	last_http_body = reference[3]
+	last_http_headers = reference[6]
+}
+
+// バルーンに収まる行数(本文を切った場合は、この行数のあとに「以下省略」の1行が付く)と、1行の幅(半角の数)。
+// 実際のバルーンより少し小さめにしてある
+HttpGetMaxLines
+{
+	13
+}
+
+HttpGetLineWidth
+{
+	44
+}
+
+HttpGetRender
+{
+	_tab = _argv[0]
+	if GETTYPE(last_http_info) != 5 {
+		last_http_info = IHASH()
+	}
+	if GETTYPE(last_http_tls) != 5 {
+		last_http_tls = IHASH()
+	}
+	_scr = "\C\0\_q\c\b[2]\![set,choicetimeout,0]\0" + Title('httpget')
+	_scr += HttpGetStatusLine()
+	_scr += HttpGetTabBar(_tab)
+	case _tab {
+		when 'header' {
+			_scr += HttpGetTabHeader()
+		}
+		when 'info' {
+			_scr += HttpGetTabInfo()
+		}
+		when 'tls' {
+			_scr += HttpGetTabTLS()
+		}
+		others {
+			_scr += HttpGetTabBody()
+		}
+	}
+	_scr += HttpGetFooter()
+	_scr
+}
+
+HttpGetStatusLine
+{
+	_color = '0,150,0'
+	if last_http_failed {
+		_color = '192,0,0'
+	}
+	"\f[color,%(_color)]%(HttpGetEsc(last_http_code))\f[color,default] %(HttpGetShort(last_http_url,36))\n"
+}
+
+HttpGetTabBar
+{
+	_cur = _argv[0]
+	_scr = HttpGetTabItem(_cur,'body','本文')
+	_scr += HttpGetTabItem(_cur,'header','ヘッダ')
+	_scr += HttpGetTabItem(_cur,'info','通信情報')
+	if HttpGetHasTLS() {
+		_scr += HttpGetTabItem(_cur,'tls','TLS')
+	}
+	_scr += ' \__q[Menu_HttpGet]別のURL\__q'
+	_scr += '\n\n[half]'
+	_scr
+}
+
+HttpGetTabItem
+{
+	if _argv[0] == _argv[1] {
+		"\f[bold,true]【%(_argv[2])】\f[bold,default]"
+	}
+	else {
+		" \__q[OnHttpGetTab,%(_argv[1])]%(_argv[2])\__q "
+	}
+}
+
+HttpGetFooter
+{
+	'\n[half]\__q[OnMenu_NetworkTool]\_b[image/return.png,inline,opaque]\__q\_b[image/sep2.png,inline,opaque]\__q[Menu_CloseNoTalk]\_b[image/close.png,inline,opaque]\__q\_q'
+}
+
+HttpGetTabBody
+{
+	_scr = ''
+	_lines = HttpGetMaxLines()
+	if last_http_failed {
+		_scr += "\f[color,192,0,0]%(HttpGetFailMessage())\f[color,default]\n"
+		_lines -= 2
+	}
+	if STRLEN(last_http_body) == 0 {
+		if last_http_failed {
+			_scr += '(エラー応答の本文は受け取れませんでした)\n'
+		}
+		else {
+			_scr += '(本文はありません)\n'
+		}
+	}
+	else {
+		_scr += HttpGetClip(last_http_body,_lines,HttpGetLineWidth()) + '\n'
+	}
+	_scr
+}
+
+HttpGetTabHeader
+{
+	_scr = ''
+	if STRLEN(last_http_headers) == 0 {
+		_scr = '(ヘッダはありません)\n'
+	}
+	else {
+		_scr = HttpGetClip(last_http_headers,HttpGetMaxLines(),HttpGetLineWidth()) + '\n'
+	}
+	_scr
+}
+
+// --info の値を表にする(cURL の -w 変数と同じ名前。値のないキーは来ない)
+HttpGetTabInfo
+{
+	_i = last_http_info
+	_scr = ''
+	if HASH_SIZE(_i) == 0 {
+		_scr = '(通信情報はありません)\n'
+	}
+	else {
+		_hv = _i['http_version']
+		_ver = ''
+		if STRLEN(_hv) {
+			_ver = '(HTTP/' + HttpGetEsc(_hv) + ')'
+		}
+		_scr += HttpGetInfoLine('応答',HttpGetEsc(_i['response_code']) + _ver)
+		_scr += HttpGetInfoLine('種類',HttpGetShort(_i['content_type'],36))
+		_scr += HttpGetInfoLine('圧縮',HttpGetEsc(_i['content_encoding']))
+
+		_size = _i['size_download']
+		if STRLEN(_size) {
+			_bytes = TOINT(_size)
+			_sz = "%(_bytes)バイト"
+			if _bytes >= 1024 {
+				_kb10 = _bytes * 10 / 1024
+				_sz += "(%(_kb10 / 10).%(_kb10 % 10)KB)"
+			}
+			if STRLEN(_i['speed_download']) {
+				_sz += "／%(TOINT(_i['speed_download']))B/s"
+			}
+			_scr += HttpGetInfoLine('サイズ',_sz)
+		}
+
+		_nr = TOINT(_i['num_redirects'])
+		if STRLEN(_i['num_redirects']) {
+			_scr += HttpGetInfoLine('転送',"%(_nr)回")
+			_k = 0
+			_key = ''
+			for _k = 1 ; _k <= _nr && _k <= 3 ; _k++ {
+				_key = "redirect_url_%(_k)"
+				_scr += '　→' + HttpGetShort(_i[_key],36) + '\n'
+			}
+			if _nr > 3 {
+				_scr += "　…ほか%(_nr - 3)回\n"
+			}
+			if _nr > 0 {
+				_scr += HttpGetInfoLine('最終',HttpGetShort(_i['url_effective'],36))
+			}
+		}
+
+		if STRLEN(_i['remote_ip']) {
+			_scr += HttpGetInfoLine('接続先',HttpGetEsc(_i['remote_ip']) + ':' + HttpGetEsc(_i['remote_port']))
+		}
+		_scr += HttpGetInfoLine('TLS',HttpGetEsc(_i['ssl_version']))
+
+		if STRLEN(_i['time_total']) {
+			_t = '合計 ' + HttpGetMs(_i['time_total'])
+			if STRLEN(_i['time_starttransfer']) {
+				_t += '(初バイト ' + HttpGetMs(_i['time_starttransfer']) + ')'
+			}
+			_scr += HttpGetInfoLine('時間',_t)
+		}
+		if STRLEN(_i['time_connect']) {
+			_t = '名前解決 ' + HttpGetMs(_i['time_namelookup']) + '／接続 ' + HttpGetMs(_i['time_connect'])
+			if STRLEN(_i['time_appconnect']) {
+				_t += '／TLS ' + HttpGetMs(_i['time_appconnect'])
+			}
+			_scr += HttpGetInfoLine('累計',_t)
+		}
+		_scr += HttpGetInfoLine('エラー',HttpGetShort(_i['errormsg'],80))
+	}
+	_scr
+}
+
+// TLS タブを出すか。要求した URL が https か、TLS 情報が届いたとき(http から https へ転送されたときなど)
+HttpGetHasTLS
+{
+	_ret = 0
+	if GETTYPE(last_http_tls) == 5 {
+		if HASH_SIZE(last_http_tls) > 0 {
+			_ret = 1
+		}
+	}
+	if RE_SEARCH(last_http_url,'^[Hh][Tt][Tt][Pp][Ss]://') {
+		_ret = 1
+	}
+	_ret
+}
+
+// OnExecuteHTTPSSLInfo の値(証明書の対象・発行者・有効期間・チェーンなど)を表にする
+HttpGetTabTLS
+{
+	_t = last_http_tls
+	_i = last_http_info
+	_scr = ''
+	if HASH_SIZE(_t) == 0 {
+		_scr = '(TLS接続の情報はありません)\n'
+	}
+	else {
+		if _t['code'] == 'sslverify' {
+			_scr += "\f[color,192,0,0]証明書の検証に失敗しました\f[color,default]\n"
+			_scr += HttpGetInfoLine('理由',HttpGetShort(_i['errormsg'],80))
+		}
+		else {
+			_scr += HttpGetInfoLine('検証',"\f[color,0,150,0]成功\f[color,default]")
+		}
+		_ver = HttpGetEsc(_i['ssl_version'])
+		if STRLEN(_ver) == 0 {
+			_ver = HttpGetEsc(_t['minver']) + '以上'
+		}
+		_scr += HttpGetInfoLine('版',_ver)
+		_scr += HttpGetInfoLine('暗号',HttpGetShort(_t['cipher'],40))
+		_scr += HttpGetInfoLine('対象',HttpGetCertName(_t['subject']))
+		_scr += HttpGetInfoLine('発行',HttpGetCertName(_t['issuer']))
+		_scr += HttpGetInfoLine('期間',HttpGetCertPeriod(_t['from'],_t['to']))
+		_chain = _t['chain']
+		if STRLEN(_chain) {
+			_scr += HttpGetInfoLine('連鎖',HttpGetShort(REPLACE(_chain,',',' > '),100))
+		}
+	}
+	_scr
+}
+
+// X509_NAME_oneline 形式(/C=US/O=会社名/CN=名前)から、CN と O を取り出す。どちらも無ければ全体を短くして返す
+HttpGetCertName
+{
+	_dn = _argv[0]
+	_cn = ''
+	_o = ''
+	if RE_SEARCH(_dn,'/CN=([^/]*)') {
+		_cn = RE_GETSTR[1]
+	}
+	if RE_SEARCH(_dn,'/O=([^/]*)') {
+		_o = RE_GETSTR[1]
+	}
+	_ret = ''
+	if STRLEN(_cn) == 0 && STRLEN(_o) == 0 {
+		_ret = HttpGetShort(_dn,40)
+	}
+	else {
+		_ret = HttpGetShort(_cn,50)
+		if STRLEN(_o) {
+			_ret += ' / ' + HttpGetShort(_o,30)
+		}
+	}
+	_ret
+}
+
+// 有効期間("年,月,日,時,分,秒" が2つ)を「開始～終了(残り○日)」にする。期限が過ぎていれば赤字で「期限切れ」
+HttpGetCertPeriod
+{
+	_f = SPLIT(_argv[0],',')
+	_e = SPLIT(_argv[1],',')
+	_ret = ''
+	if ARRAYSIZE(_f) >= 3 && ARRAYSIZE(_e) >= 6 {
+		_ret = STRFORM('$04u/$02u/$02u',TOINT(_f[0]),TOINT(_f[1]),TOINT(_f[2])) + '～' + STRFORM('$04u/$02u/$02u',TOINT(_e[0]),TOINT(_e[1]),TOINT(_e[2]))
+		_n = GETTIME()
+		_sec = GETSECCOUNT(TOINT(_e[0]),TOINT(_e[1]),TOINT(_e[2]),TOINT(_e[3]),TOINT(_e[4]),TOINT(_e[5])) - GETSECCOUNT(_n[0],_n[1],_n[2],_n[3],_n[4],_n[5])
+		if _sec < 0 {
+			_ret += "\f[color,192,0,0](期限切れ)\f[color,default]"
+		}
+		else {
+			_ret += "(残り%(_sec / 86400)日)"
+		}
+	}
+	_ret
+}
+
+// 「ラベル：値」の1行。値が空なら何も出さない(値は呼び出し側で無害化済みのもの)
+HttpGetInfoLine
+{
+	_ret = ''
+	if STRLEN(_argv[1]) {
+		_ret = "%(_argv[0])：%(_argv[1])\n"
+	}
+	_ret
+}
+
+// 秒(小数)をミリ秒にする
+HttpGetMs
+{
+	_ret = '-'
+	if STRLEN(_argv[0]) {
+		_ret = "%(TOINT(TOREAL(_argv[0]) * 1000 + 0.5))ms"
+	}
+	_ret
+}
+
+HttpGetFailMessage
+{
+	_c = last_http_code
+	_m = ''
+	case _c {
+		when 'timeout' {
+			_m = 'タイムアウト(応答がありませんでした)'
+		}
+		when 'downloading' {
+			_m = '同じURLを取得中です'
+		}
+		when 'error' {
+			_m = '接続できませんでした'
+		}
+		others {
+			if RE_SEARCH(_c,'^[0-9]{3}$') {
+				_m = "HTTPエラー %(_c)"
+			}
+			else {
+				_m = "取得に失敗しました(%(HttpGetEsc(_c)))"
+			}
+		}
+	}
+	_e = last_http_info['errormsg']
+	if STRLEN(_e) {
+		_m += ' / ' + HttpGetShort(_e,40)
+	}
+	_m
+}
+
+// 外部から来た文字列を、さくらスクリプトとして解釈されないようにする(\ → \\ 、% → \%)。
+// 順序が大事: 先に \ を重ねてから % に \ を付ける
+HttpGetEsc
+{
+	_s = REPLACE(_argv[0],'\','\\')
+	REPLACE(_s,'%','\%')
+}
+
+// 無害化したうえで、半角換算で _argv[1] を超える分を「…」で切る(1行用)
+HttpGetShort
+{
+	_s = _argv[0]
+	_max = _argv[1]
+	_len = STRLEN(_s)
+	_out = ''
+	_w = 0
+	_i = 0
+	_cut = 0
+	_c = ''
+	_code = 0
+	_u = 0
+	for _i = 0 ; _i < _len ; _i++ {
+		_c = SUBSTR(_s,_i,1)
+		_code = CHRCODE(_c)
+		if _code < 32 || _code == 127 {
+			continue
+		}
+		_u = 2
+		if _code < 0x80 || (_code >= 0xff61 && _code <= 0xff9f) {
+			_u = 1
+		}
+		if _w + _u > _max {
+			_cut = 1
+			break
+		}
+		_out += _c
+		_w += _u
+	}
+	_out = HttpGetEsc(_out)
+	if _cut {
+		_out += '…'
+	}
+	_out
+}
+
+// 本文やヘッダを、さくらスクリプトとして解釈されないようにしたうえで、バルーンに収まる行数で切る。
+//   _argv[0]: 文字列(改行は CHR(1) か LF / CRLF)  _argv[1]: 最大行数  _argv[2]: 1行の幅(半角の数)
+// 行頭の空白と空行は詰める。長い行は幅で折り返したものとして数える。切ったときは末尾に「以下省略」を付ける
+HttpGetClip
+{
+	_text = REPLACE(_argv[0],CHR(0xd),'')
+	_text = REPLACE(_text,CHR(1),CHR(0xa))
+	_maxl = _argv[1]
+	_w = _argv[2]
+	_total = STRLEN(_text)
+	_scan = _total
+	if _scan > 3000 {
+		_scan = 3000
+	}
+	_out = ''
+	_line = 1
+	_col = 0
+	_atstart = 1
+	_pendnl = 0
+	_cut = 0
+	_i = 0
+	_c = ''
+	_code = 0
+	_u = 0
+	for _i = 0 ; _i < _scan ; _i++ {
+		_c = SUBSTR(_text,_i,1)
+		_code = CHRCODE(_c)
+		if _code == 0xa {
+			if _atstart == 0 {
+				_pendnl = 1
+				_atstart = 1
+			}
+			continue
+		}
+		if _code == 9 {
+			_c = ' '
+			_code = 32
+		}
+		if _code < 32 || _code == 127 {
+			continue
+		}
+		if _atstart && (_code == 32 || _code == 0x3000) {
+			continue
+		}
+		if _pendnl {
+			if _line >= _maxl {
+				_cut = 1
+				break
+			}
+			_out += '\n'
+			_line += 1
+			_col = 0
+			_pendnl = 0
+		}
+		_u = 2
+		if _code < 0x80 || (_code >= 0xff61 && _code <= 0xff9f) {
+			_u = 1
+		}
+		if _col + _u > _w {
+			if _line >= _maxl {
+				_cut = 1
+				break
+			}
+			_line += 1
+			_col = 0
+		}
+		if _code == 92 {
+			_out += '\\'
+		}
+		elseif _code == 37 {
+			_out += '\%'
+		}
+		else {
+			_out += _c
+		}
+		_col += _u
+		_atstart = 0
+	}
+	if _cut == 0 && _scan < _total {
+		_cut = 1
+	}
+	if _cut {
+		_out += "…\n\f[color,128,128,128](以下省略。全%(_total)文字)\f[color,default]"
+	}
+	_out
 }
