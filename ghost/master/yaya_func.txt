@@ -1,0 +1,859 @@
+//******************************************************************************
+// YAYA　機能群 (yaya_menuより\q経由で呼び出されるものが多い)
+//******************************************************************************
+OnSystemUnload.TOOL
+{
+	_var = <<'
+last_tracert_host
+last_tracert_ttl
+last_tracert_error
+last_tracert_completed
+last_tracert_header
+last_tracert_footer1
+last_tracert_footer2
+last_tracert_script
+last_tracert_count
+last_mtu_host
+last_mtu_size_start
+last_mtu_size_diff
+last_mtu_size_next
+last_mtu_size_try
+last_mtu_term
+last_mtu_footer1
+last_mtu_footer2
+'>>
+
+	ERASEVAR(SPLIT(_var,C_CRLF))
+}
+
+OnMenu_NetworkTool
+{
+	_script = Menu_NetworkTool(1)
+	_script = RE_REPLACE(_script,'\\w[1-9]','')
+	_script = REPLACE(_script,'\_q','')
+	
+	'\0\![close,inputbox,__SYSTEM_ALL_INPUT__]\_q' + _script
+}
+
+Menu_NetworkTool
+{
+	"\0\_q\![set,choicetimeout,0]" + Title('nettool')
+	--
+	"\s[5]アタシたちの本領発揮！ネットワーク系のお仕事。"
+	--
+	"\n\n[half]"
+	--
+	半分メニュー初期化()
+	--
+	半分メニュー("ダイヤルアップ/VPN","Menu_RAS")
+	--
+	半分メニュー("グローバルIP表示","Menu_Global")
+	--
+	半分メニュー("DNSキャッシュ削除","Menu_FlushDNS")
+	--
+	半分メニュー("疎通確認(ping)","Menu_Ping")
+	--
+	半分メニュー("経路調査(traceroute)","Menu_Tracert")
+	--
+	半分メニュー("名前/IP調査(nslookup)","Menu_DNS")
+	--
+	半分メニュー("情報表示(whois)","Menu_Whois")
+	--
+	半分メニュー("MTU調査","Menu_MTU")
+	--
+	半分メニュー終了()
+	--
+	"\n[half]"
+	--
+	"\__q[OpenMenu]\_b[image/return.png,inline,opaque]\__q"
+	--
+	"\_b[image/sep2.png,inline,opaque]"
+	--
+	"\__q[Menu_CloseNoTalk]\_b[image/close.png,inline,opaque]\__q"
+	--
+	"\_q"
+	--
+	"\w9\w9\u\s[13]といっても、\w5本来できることからすれば、\w5ずいぶんと簡易なお仕事しかできないですが。"
+}
+
+//--Remote Access------------------------------------------------------------------------------------
+Menu_RAS
+{
+	void FUNCTIONEX('saori/iptools.dll','ras_enum')
+	
+	_scr = ''
+	_asize = ARRAYSIZE(valueex)
+	_acount = 0
+	_c1 = CHR(1)
+	for _i = 0 ; _i < _asize ; _i++ {
+		_a = SPLIT(valueex[_i],_c1)
+		if TOINT(_a[3]) {
+			_acount += 1
+			if TOINT(_a[4]) {
+				_scr += アイコンメニュー('state2',"[接続中]切断 %(_a[0])/%(_a[2])","OnRASClose",_a[0]) + '\n'
+			}
+			else {
+				_scr += アイコンメニュー('state1',"[未接続]接続 %(_a[0])/%(_a[2])","OnRASConnect",_a[0]) + '\n'
+			}
+		}
+	}
+	
+	if _acount {
+		"\0\_q\![set,choicetimeout,0]" + Title('ras')
+		--
+		"\s[51]今操作できる接続先だよ。"
+		--
+		"\n\n[half]"
+		--
+		_scr
+	}
+	else {
+		"\0\_q\![set,choicetimeout,0]" + Title('ras')
+		--
+		"\s[4]接続できるところがなかった…。"
+		--
+		"\n"
+	}
+	--
+	"\0\n[half]\__q[OnMenu_NetworkTool]\_b[image/return.png,inline,opaque]\__q"
+	--
+	"\_b[image/sep2.png,inline,opaque]"
+	--
+	"\__q[Menu_CloseNoTalk]\_b[image/close.png,inline,opaque]\__q"
+}
+
+OnRASClose
+{
+	void FUNCTIONEX('saori/iptools.dll','hwnd',SHIORI3FW.HWnd[0])
+	void FUNCTIONEX('saori/iptools.dll','ras_hangup',reference[0])
+	
+	"\0\_q\![set,choicetimeout,0]" + Title('ras')
+	--
+	"\s[5]%(reference[0])\nを切断するよ。"
+	--
+	"\0\n\n[half]\__q[Menu_RAS]\_b[image/return.png,inline,opaque]\__q"
+	--
+	"\_b[image/sep2.png,inline,opaque]"
+	--
+	"\__q[Menu_CloseNoTalk]\_b[image/close.png,inline,opaque]\__q"
+}
+
+OnIPToolsRasHangupComplete
+{
+	"\C\_q\0\c\![set,choicetimeout,0]" + Title('ras')
+	--
+	"%(reference[0])\nの切断が終わったよ。"
+	--
+	"\0\n\n[half]\__q[Menu_RAS]\_b[image/return.png,inline,opaque]\__q"
+	--
+	"\_b[image/sep2.png,inline,opaque]"
+	--
+	"\__q[Menu_CloseNoTalk]\_b[image/close.png,inline,opaque]\__q"
+}
+
+OnRASConnect
+{
+	void FUNCTIONEX('saori/iptools.dll','hwnd',SHIORI3FW.HWnd[0])
+	_result = FUNCTIONEX('saori/iptools.dll','ras_dial',reference[0])
+	
+	"\0\_q\![set,choicetimeout,0]" + Title('ras')
+	--
+	if _result == 'dial_error' {
+		"\s[4]%(reference[0])\n"
+		SHIORI3FW.MakeShortText("【Error】%(valueex[0])",46)
+	}
+	else {
+		"\s[5]%(reference[0])\nを接続してくるね。"
+	}
+	--
+	"\0\n\n[half]\__q[Menu_RAS]\_b[image/return.png,inline,opaque]\__q"
+	--
+	"\_b[image/sep2.png,inline,opaque]"
+	--
+	"\__q[Menu_CloseNoTalk]\_b[image/close.png,inline,opaque]\__q"
+}
+
+OnIPToolsRasDialStatus
+{
+	"\C\_q\0\c\![set,choicetimeout,0]" + Title('ras')
+	--
+	"%(reference[0])\n"
+	--
+	SHIORI3FW.MakeShortText("【%(reference[1])】%(reference[2])",46)
+	--
+	"\0\n\n[half]\__q[Menu_RAS]\_b[image/return.png,inline,opaque]\__q"
+	--
+	"\_b[image/sep2.png,inline,opaque]"
+	--
+	"\__q[Menu_CloseNoTalk]\_b[image/close.png,inline,opaque]\__q"
+}
+
+//--Global IP------------------------------------------------------------------------------------
+Menu_Global
+{
+	"\C\![execute,http-get,http://ssp.shillest.net/ip.cgi,--async=OnGetGlobalIP,--file=ip.txt]"
+}
+
+OnGetGlobalIP
+{
+	_global_ip = ''
+	
+	_filename = 'var/ip.txt'
+	if FOPEN(_filename,'r') {
+		_global_ip = FREAD(_filename)
+		FCLOSE(_filename)
+	}
+	if STRLEN(_global_ip) == 0 {
+		OnGetGlobalIPFailure
+		return
+	}
+	<<"
+	ラ５１：%(Title('global'))調べてきたよ。
+	改行多めラ：\_q%(_global_ip) \_a[OnDNSInput,%(_global_ip)]\_b[image/button_dns.png,inline,opaque]\_a\_a[OnWhoisInput,%(_global_ip)]\_b[image/button_whois.png,inline,opaque]\_a\_q
+	改行多めラ：だね。
+	テ１２０：再接続した場合は変わる可能性が高いので、ご注意下さい。
+	">>
+	--
+	"\0\n\n[half]\__q[OnMenu_NetworkTool]\_b[image/return.png,inline,opaque]\__q"
+	--
+	"\_b[image/sep2.png,inline,opaque]"
+	--
+	"\__q[Menu_CloseNoTalk]\_b[image/close.png,inline,opaque]\__q"
+}
+
+OnGetGlobalIPFailure
+{
+	<<"
+	ラ０４：%(Title('global'))あれ……？
+	ラ：外に出られないんだけど。
+	テ１２０：グローバルIPが振られていない、そもそもつながっていないなど、何か問題が起きている可能性があります。
+	">>
+	--
+	"\0\n\n[half]\__q[OnMenu_NetworkTool]\_b[image/return.png,inline,opaque]\__q"
+	--
+	"\_b[image/sep2.png,inline,opaque]"
+	--
+	"\__q[Menu_CloseNoTalk]\_b[image/close.png,inline,opaque]\__q"
+}
+
+//--DNSC------------------------------------------------------------------------------------
+Menu_FlushDNS
+{
+	if TOINT(FUNCTIONEX('saori/iptools.dll','flushdns')) != 0 {
+		<<"
+		ラ０５：%(Title('flushdns'))キャッシュ削除したよ。
+		テ１５：再度DNSに問い合わせをしたい場合は、\_a[Menu_DNS]名前/IP調査\_aから実行して下さい。
+		">>
+	}
+	else {
+		<<"
+		ラ０４：%(Title('flushdns'))……なんだかうまくいかないんだけど。
+		テ１１０：操作に未対応なOSか、システムのトラブルの可能性があります。
+		">>
+	}
+	--
+	"\0\n\n[half]\__q[OnMenu_NetworkTool]\_b[image/return.png,inline,opaque]\__q"
+	--
+	"\_b[image/sep2.png,inline,opaque]"
+	--
+	"\__q[Menu_CloseInputNoTalk]\_b[image/close.png,inline,opaque]\__q"
+}
+
+//--DNS------------------------------------------------------------------------------------
+Menu_DNS
+{
+	<<"
+	ラ０５：%(Title('nslookup'))\![open,inputbox,OnDNSInput]指定した場所に、どんな名前がついているか調査するよ。
+	テ１２０：IPアドレスを入力すると名前に、名前を入力するとIPアドレスを調べます。
+	テ１１０：IPアドレスから名前を調べる場合は、失敗する場合もあります。
+	">>
+	--
+	"\0\n\n[half]\__q[OnMenu_NetworkTool]\_b[image/return.png,inline,opaque]\__q"
+	--
+	"\_b[image/sep2.png,inline,opaque]"
+	--
+	"\__q[Menu_CloseInputNoTalk]\_b[image/close.png,inline,opaque]\__q"
+}
+
+OnDNSInput
+{
+	if reference[1] != 'from_traceroute' {
+		"\C\1\c\b[-1]\0\_q\c"
+		--
+		"\![execute,nslookup,--host=%(reference[0]),--event=OnDNSInputComplete]"
+	}
+	else {
+		"\C\1\c\b[-1]\0\_q\b[2]\c"
+		--
+		"\![execute,nslookup,--host=%(reference[0]),--event=OnDNSInputCompleteFromTrace]"
+	}
+	--
+	Title('nslookup')
+	--
+	"\s[6]通信中だよ…"
+}
+
+OnDNSInputComplete
+{
+	"\C\0\_q\c"
+	--
+	DNSInputComplete
+	--
+	"\__q[OnMenu_NetworkTool]\_b[image/return.png,inline,opaque]\__q"
+	--
+	"\_b[image/sep2.png,inline,opaque]"
+	--
+	"\__q[Menu_CloseNoTalk]\_b[image/close.png,inline,opaque]\__q"
+}
+
+OnDNSInputCompleteFailure
+{
+	"\C\0\_q\c"
+	--
+	DNSInputFailure
+	--
+	"\__q[OnMenu_NetworkTool]\_b[image/return.png,inline,opaque]\__q"
+	--
+	"\_b[image/sep2.png,inline,opaque]"
+	--
+	"\__q[Menu_CloseNoTalk]\_b[image/close.png,inline,opaque]\__q"
+}
+
+OnDNSInputCompleteFromTrace
+{
+	"\C\0\_q\b[2]\c"
+	--
+	DNSInputComplete
+	--
+	"\__q[OnTracertPingReturn]\_b[image/return.png,inline,opaque]\__q"
+	--
+	"\_b[image/sep2.png,inline,opaque]"
+	--
+	"\__q[Menu_CloseNoTalk]\_b[image/close.png,inline,opaque]\__q"
+}
+
+OnDNSInputCompleteFromTraceFailure
+{
+	"\C\0\_q\b[2]\c"
+	--
+	DNSInputFailure
+	--
+	"\__q[OnTracertPingReturn]\_b[image/return.png,inline,opaque]\__q"
+	--
+	"\_b[image/sep2.png,inline,opaque]"
+	--
+	"\__q[Menu_CloseNoTalk]\_b[image/close.png,inline,opaque]\__q"
+}
+
+DNSInputComplete
+{
+	"\0" + Title('nslookup')
+	--
+	if 'reverse' _in_ reference[2] {
+		"\s[5]%(reference[1])\n▼逆引き\n%(reference[3])"
+	}
+	else {
+		"\s[5]%(reference[1])\n▼名前調査\n%(reference[3])"
+	}
+	--
+	"\n[half]\n"
+}
+
+DNSInputFailure
+{
+	"\0" + Title('nslookup')
+	--
+	if 'reverse' _in_ reference[2] {
+		"\s[4]%(reference[1])の逆引きに失敗…"
+	}
+	else {
+		"\s[4]%(reference[1])の名前調査に失敗…"
+	}
+	--
+	"\n[half]\n"
+}
+
+//--Whois------------------------------------------------------------------------------------
+Menu_Whois
+{
+	<<"
+	ラ０５：%(Title('whois'))\![open,inputbox,OnWhoisInput]指定した場所が、どこに所属しているかを調査するよ。
+	テ１０：IPアドレスで入力して下さい。
+	">>
+	--
+	CHR(0xd,0xa)
+	--
+	"\0\n\n[half]\__q[OnMenu_NetworkTool]\_b[image/return.png,inline,opaque]\__q"
+	--
+	"\_b[image/sep2.png,inline,opaque]"
+	--
+	"\__q[Menu_CloseInputNoTalk]\_b[image/close.png,inline,opaque]\__q"
+}
+
+OnWhoisInput
+{
+	void FUNCTIONEX('saori/iptools.dll','hwnd',SHIORI3FW.HWnd[0])
+	if reference[1] != 'from_traceroute' {
+		void FUNCTIONEX('saori/iptools.dll','ipwhois_async',reference[0],'','OnWhoisInputComplete')
+		"\C\0\_q\c"
+	}
+	else {
+		void FUNCTIONEX('saori/iptools.dll','ipwhois_async',reference[0],'','OnWhoisInputCompleteFromTrace')
+		"\C\0\_q\b[2]\c"
+	}
+	--
+	Title('whois')
+	--
+	"\s[6]取得中だよ…"
+}
+
+OnWhoisInputComplete
+{
+	"\C\0\_q\c"
+	--
+	WhoisInputComplete
+	--
+	"\__q[OnMenu_NetworkTool]\_b[image/return.png,inline,opaque]\__q"
+	--
+	"\_b[image/sep2.png,inline,opaque]"
+	--
+	"\__q[Menu_CloseNoTalk]\_b[image/close.png,inline,opaque]\__q"
+}
+
+OnWhoisInputCompleteFailure
+{
+	"\C\0\_q\c"
+	--
+	WhoisInputFailure
+	--
+	"\__q[OnMenu_NetworkTool]\_b[image/return.png,inline,opaque]\__q"
+	--
+	"\_b[image/sep2.png,inline,opaque]"
+	--
+	"\__q[Menu_CloseNoTalk]\_b[image/close.png,inline,opaque]\__q"
+}
+
+OnWhoisInputCompleteFromTrace
+{
+	"\C\0\_q\b[2]\c"
+	--
+	WhoisInputComplete
+	--
+	"\__q[OnTracertPingReturn]\_b[image/return.png,inline,opaque]\__q"
+	--
+	"\_b[image/sep2.png,inline,opaque]"
+	--
+	"\__q[Menu_CloseNoTalk]\_b[image/close.png,inline,opaque]\__q"
+}
+
+OnWhoisInputCompleteFromTraceFailure
+{
+	"\C\0\_q\b[2]\c"
+	--
+	WhoisInputFailure
+	--
+	"\__q[OnTracertPingReturn]\_b[image/return.png,inline,opaque]\__q"
+	--
+	"\_b[image/sep2.png,inline,opaque]"
+	--
+	"\__q[Menu_CloseNoTalk]\_b[image/close.png,inline,opaque]\__q"
+}
+
+WhoisInputComplete
+{
+	"\0" + Title('whois')
+	--
+	_locname = SPLIT(reference[2],',')[1]
+	"\s[5]%(reference[0])\n▼IP情報\n所在地：%(_locname)\n組織名：%(reference[4])\n占有範囲：%(reference[3])"
+	--
+	"\n[half]\n"
+}
+
+WhoisInputFailure
+{
+	"\0" + Title('whois')
+	--
+	"\s[4]%(reference[0])の情報調査に失敗…"
+	--
+	"\n[half]\n"
+}
+
+//--MTU------------------------------------------------------------------------------------------
+Menu_MTU
+{
+	//ipv6はdfフラグは使えない
+	last_mtu_host = 'servalv4.shillest.net'
+	last_mtu_size_start = 256
+	last_mtu_size_diff  = 0
+	last_mtu_size_next  = last_mtu_size_start
+	last_mtu_size_try   = 0
+	last_mtu_term       = 0
+	last_mtu_footer1 = '\n[half]\_b[image/return_dummy.png,inline,opaque]\_b[image/sep2.png,inline,opaque]\__q[Menu_MTUPingTerminate]\_b[image/terminate.png,inline,opaque]\__q\_q'
+	last_mtu_footer2 = '\n[half]\__q[OnMenu_NetworkTool]\_b[image/return.png,inline,opaque]\__q\_b[image/sep2.png,inline,opaque]\__q[Menu_CloseNoTalk]\_b[image/close.png,inline,opaque]\__q\_q'
+	
+	'\0\s[6]' + MTUMakeTag()
+}
+
+Menu_MTUPingTerminate
+{
+	last_mtu_term = 1
+}
+
+MTUMakeTag
+{
+	if last_mtu_term {
+		''
+		return
+	}
+	"\![execute,ping,--host=%(last_mtu_host),--count=3,--timeout=1000,--size=%(1500-28-last_mtu_size_start+last_mtu_size_diff),--df=true,--event=OnMTUCheckPing]"
+}
+
+OnMTUCheckPingProgress
+{
+	MTUCheckPingDisp(0)
+}
+
+OnMTUCheckPing
+{
+	MTUCheckPingDisp(1)
+}
+
+MTUCheckPingDisp
+{
+	_n = ARRAYSIZE(reference)
+	
+	_scr = '\C\0\_q\1\c\b[-1]\0\c' + Title('mtu')
+	--
+	_scr += "\![set,balloontimeout,0]"
+	
+	_c1 = CHR(1)
+	
+	_va = SPLIT(reference[1],_c1)
+	_src = _va[0]
+	_count = _va[1]
+	_ok = _va[2]
+	_ng = _va[3]
+	
+	_scr += "MTU確認のICMP Echoを送信中…\n\n[half]"
+	_scr += "%(_ok) / %(_count) : テスト中サイズ = %(1500-last_mtu_size_start+last_mtu_size_diff)"
+	_scr
+	--
+	if _argv[0] {
+		last_mtu_size_try += 1
+		last_mtu_size_next /= 2
+
+		if (_ok > 0) && (last_mtu_size_next <= 0) {
+			if (last_mtu_size_start - last_mtu_size_diff) == 1 {
+				last_mtu_size_next = 1 //try upper limit
+			}
+		}
+
+		if last_mtu_size_next <= 0 {
+			if _ok <= 0 {
+				last_mtu_size_diff -= 1
+			}
+			
+			"\s[5]\n\n[half]\f[height,20]MTU = %(1500-last_mtu_size_start+last_mtu_size_diff)\n\f[height,default]\n[half]だね。\n"
+			--
+			"%(last_mtu_footer2)"
+			return
+		}
+		else {
+			if _ok > 0 {
+				last_mtu_size_diff += last_mtu_size_next
+			}
+			else {
+				if last_mtu_size_try == 1 {
+					"\n\n[half]\s[4]失敗した…\n%(last_mtu_footer2)"
+					return
+				}
+				else {
+					last_mtu_size_diff -= last_mtu_size_next
+				}
+			}
+			MTUMakeTag()
+			--
+			"\n%(last_mtu_footer1)"
+		}
+	}
+	else {
+		--
+		"\n%(last_mtu_footer1)"
+	}
+}
+
+//--Traceroute------------------------------------------------------------------------------------
+Menu_Tracert
+{
+	<<"
+	ラ０５：%(Title('tracert'))\![open,inputbox,OnTracertInput]指定した場所までの、路線\_q\f[height,9](ネットワーク)\f[height,default]\_qの経路を調査するよ。
+	テ１２０：全て正常に動いている場合でも、失敗することがあるので、あくまでも参考程度ですけれど。
+	">>
+	--
+	"\0\n\n[half]\__q[OnMenu_NetworkTool]\_b[image/return.png,inline,opaque]\__q"
+	--
+	"\_b[image/sep2.png,inline,opaque]"
+	--
+	"\__q[Menu_CloseInputNoTalk]\_b[image/close.png,inline,opaque]\__q"
+}
+
+OnTracertInput
+{
+	last_tracert_host = reference[0]
+	last_tracert_ttl = 1
+	last_tracert_error = 0
+	last_tracert_completed = 0
+	last_tracert_header = "\C\0\_q\c\b[2]\![set,choicetimeout,0]\0%(Title('tracert'))\_nHOP| 通信遅延(ms) |操作/ホスト\n"
+	last_tracert_footer1 = '\n[half]\_b[image/return_dummy.png,inline,opaque]\_b[image/sep2.png,inline,opaque]\__q[Menu_TracertPingTerminate]\_b[image/terminate.png,inline,opaque]\__q\_q'
+	last_tracert_footer2 = '\n[half]\__q[OnMenu_NetworkTool]\_b[image/return.png,inline,opaque]\__q\_b[image/sep2.png,inline,opaque]\__q[Menu_CloseNoTalk]\_b[image/close.png,inline,opaque]\__q\_q'
+	last_tracert_script = ''
+	last_tracert_count = 3
+	last_tracert_term = 0
+	
+	'\0\b[2]' + TracertMakeTag()
+}
+
+Menu_TracertPingTerminate
+{
+	last_tracert_term = 1
+}
+
+OnTracertPingProgress
+{
+	last_tracert_header
+	--
+	last_tracert_script + DispTracertResult(0) + '\n'
+	--
+	_text = ''
+	for _i = last_tracert_ttl ; _i < 21 ; _i++ {
+		_text += '\n'
+	}
+	_text
+	--
+	last_tracert_footer1
+}
+
+OnTracertPingReturn
+{
+	last_tracert_header
+	--
+	last_tracert_script
+	--
+	last_tracert_footer2
+}
+
+OnTracertPing
+{
+	last_tracert_header
+	--
+	last_tracert_script += DispTracertResult(1)
+	last_tracert_script += '\n'
+	--
+	_result_end = ''
+	if last_tracert_term {
+		_result_end = "\n[half]\f[color,192,0,0]【中断しました】\f[color,default]\n"
+	}
+	elseif ( last_tracert_completed ) {
+		_result_end = "\n[half]\f[color,0,192,0]【正常終了】\f[color,default]\n"
+	}
+	elseif ( last_tracert_ttl >= 32 ) {
+		_result_end = "\n[half]\f[color,192,0,0]【異常終了：最後まで到達できませんでした】\f[color,default]\n"
+	}
+	
+	if STRLEN(_result_end) {
+		last_tracert_script += _result_end
+		
+		_sp_exec = 0
+		for _i = last_tracert_ttl ; _i < 19 ; _i++ {
+			last_tracert_script += '\n'
+			_sp_exec = 1
+		}
+		if ( _sp_exec ) {
+			last_tracert_script += '\n[half]'
+		}
+		
+		last_tracert_script + last_tracert_footer2
+		return
+	}
+	
+	last_tracert_script
+	--
+	_text = ''
+	for _i = last_tracert_ttl ; _i < 21 ; _i++ {
+		_text += '\n'
+	}
+	_text
+	--
+	last_tracert_footer1
+	--
+	last_tracert_ttl += 1
+	TracertMakeTag()
+}
+
+DispTracertResult
+{
+	_c1 = CHR(1)
+	
+	_errcnt = 0
+	_ttlexp = 0
+	_complete = 0
+	
+	_text = STRFORM('$3u|',last_tracert_ttl)
+	_host = ''
+	
+	_n = ARRAYSIZE(reference)
+	_i = 2
+	
+	for _i = 2 ; _i < _n ; _i++ {
+		_line = SPLIT(reference[_i],_c1)
+		
+		_result = _line[0]
+		if STRLEN(_line[1]) {
+			_host = _line[1]
+		}
+		_time = TOINT(_line[2])
+		
+		if _result == 'OK' {
+			_complete += 1
+			_text += STRFORM('$4u',_time) + '|'
+		}
+		elseif 'EXPIRE' _in_ _result {
+			_ttlexp += 1
+			_text += STRFORM('$4u',_time) + '|'
+		}
+		else {
+			_errcnt += 1
+			_text += '  * |'
+		}
+	}
+	
+	_count = _i
+	
+	for _i = _count ; _i < (last_tracert_count+2) ; _i++ {
+		_text += '    |';
+	}
+	
+	if STRLEN(_host) {
+		_text += "\_a[OnDNSInput,%(_host),from_traceroute]\_b[image/button_dns.png,inline,opaque]\_a\_a[OnWhoisInput,%(_host),from_traceroute]\_b[image/button_whois.png,inline,opaque]\_a "
+		_text += _host
+	}
+	_text
+	
+	if _complete {
+		last_tracert_completed = 1
+	}
+	if _errcnt == last_tracert_count {
+		last_tracert_error = 1
+	}
+}
+
+TracertMakeTag
+{
+	"\![execute,ping,--host=%(last_tracert_host),--count=%(last_tracert_count),--timeout=3000,--size=32,--ttl=%(last_tracert_ttl),--event=OnTracertPing]"
+}
+
+//--Ping----------------------------------------------------------------------------
+
+//--Ping
+Menu_Ping
+{
+	<<"
+	ラ０５：%(Title('ping'))\![open,inputbox,OnMenuPingInput]指定した場所まで、路線\_q\f[height,9](ネットワーク)\f[height,default]\_qが通じているか調査するよ。\_q\n\n[half]%(メニュー('とりあえず接続できているか試す','OnMenuPingInputFromSelect','shillest.net'))\_q
+	テ１２０：ICMP Echoという、通信制御の仕組みを使います。
+	テ１５：とりあえず接続できているか試したい場合は、入力せずにメニューを押して下さい。
+	">>
+	--
+	"\0\n\n[half]\__q[OnMenu_NetworkTool]\_b[image/return.png,inline,opaque]\__q"
+	--
+	"\_b[image/sep2.png,inline,opaque]"
+	--
+	"\__q[Menu_CloseInputNoTalk]\_b[image/close.png,inline,opaque]\__q"
+}
+
+OnMenuPingInputFromSelect
+{
+	"\![close,inputbox,OnMenuPingInput]"
+	--
+	OnMenuPingInput
+}
+
+OnMenuPingInput
+{
+	"\![execute,ping,--host=%(reference[0]),--count=5,--timeout=5000,--size=32,--event=menu_ping]"
+}
+
+OnPingProgress
+{
+	PingDisp(0)
+}
+
+OnPingComplete
+{
+	PingDisp(1)
+}
+
+PingDisp
+{
+	_n = ARRAYSIZE(reference)
+	
+	_scr = '\C\0\_q\1\c\b[-1]\0\c' + Title('ping')
+	--
+	_scr += "\![set,balloontimeout,0]"
+	
+	_c1 = CHR(1)
+	
+	_va = SPLIT(reference[1],_c1)
+	_src = _va[0]
+	_count = _va[1]
+	_ok = _va[2]
+	_ng = _va[3]
+	
+	_scr += "%(_src)よりICMP Echoを送信\n\n[half]"
+	_host = ''
+	
+	_rttmax = 0
+	_rttmin = 99999
+	_rttall = 0
+	_success = 0
+	
+	for _i = 2 ; _i < _n ; _i++ {
+		_va = SPLIT(reference[_i],_c1)
+		_err  = _va[0]
+		_host = _va[1]
+		_rtt  = TOINT(_va[2])
+		
+		if _err != 'OK' {
+		}
+		else {
+			_scr += "%(_i-1):%(_rtt)ms "
+			
+			_rttall += _rtt
+			if _rtt > _rttmax {
+				_rttmax = _rtt
+			}
+			elseif _rtt < _rttmin {
+				_rttmin = _rtt
+			}
+			_success += 1
+		}
+	}
+	
+	if _success >= 1 {
+		_scr += "\n\n[half]%(_host)へのPing実行結果\n  試行=%(_count) 成功=%(_ok) 失敗=%(_ng)\n  往復時間：大=%(_rttmax) 小=%(_rttmin) 平均=%(_rttall / _success)"
+	}
+	_scr
+	--
+	if _argv[0] {
+		'\n\n[half]\__q[OnMenu_NetworkTool]\_b[image/return.png,inline,opaque]\__q\_b[image/sep2.png,inline,opaque]\__q[Menu_CloseNoTalk]\_b[image/close.png,inline,opaque]\__q\_q'
+		--
+		if _success >= 4 {
+			"\w9\w9\u\s[15]大丈夫そうですね。"
+		}
+		elseif _success >= 1 {
+			"\w9\w9\u\s[14]ぎ、\w5ぎりぎり通じてる\w5…\w5…？\w9\n大丈夫かな\w5…\w5…。"
+		}
+		else {
+			"\w9\w9\u\s[14]通じてないみたいです\w5…\w5…\w9\nこれが即トラブルだとは限らないけれど。"
+		}
+	}
+}

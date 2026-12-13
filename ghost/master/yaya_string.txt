@@ -1,0 +1,439 @@
+//******************************************************************************
+// YAYA　ゴーストテンプレート
+// 文字列リソース辞書
+//******************************************************************************
+
+//------------------------------------------------------------------------------
+//ユーザー名
+//------------------------------------------------------------------------------
+On_username
+{
+	username
+}
+
+//------------------------------------------------------------------------------
+//ポータルサイトのボタンキャプション
+//------------------------------------------------------------------------------
+On_portalrootbutton.caption
+{
+	"製造所"
+}
+
+//------------------------------------------------------------------------------
+//ポータルサイトのリスト
+//------------------------------------------------------------------------------
+ポータルサイト
+{
+<<"
+[製造]
+第18鉄技研                 | http://dai18sengiken.web.fc2.com/index2.htm
+蟲取車両                   | http://ssp.shillest.net/
+蟲取車両整備班支店         | http://ms.shillest.net/
+-
+[協力会社]
+蟻村製作所                 | http://cohal.sakura.ne.jp/
+日野春鉄道人間工学研究所   | http://railway.nanika.jp/
+百花石油                   | http://ponkotsu.shillest.net/
+彩重車両重工業
+新形貨物ターミナル
+フェイズピットテクノメンテ | http://phasepit.cs.land.to/
+">>
+}
+
+//------------------------------------------------------------------------------
+//本体側おすすめサイトのボタンキャプション
+//------------------------------------------------------------------------------
+On_recommendrootbutton.caption
+{
+	"おすすめ"
+}
+
+//------------------------------------------------------------------------------
+//本体側おすすめサイトのリスト
+//------------------------------------------------------------------------------
+おすすめ0
+{
+<<"
+[参考資料/謝辞]
+標準案内用図記号 | http://www.ecomo.or.jp/barrierfree/pictogram/picto_about2017.html
+サインシステムコレクション | http://enc.main.jp/
+Team DE10 | http://www.geocities.jp/teamde10knight/
+Wikipedia/DE10 | http://ja.wikipedia.org/wiki/%E5%9B%BD%E9%89%84DE10%E5%BD%A2%E3%83%87%E3%82%A3%E3%83%BC%E3%82%BC%E3%83%AB%E6%A9%9F%E9%96%A2%E8%BB%8A
+Wikipedia/DD16 | http://ja.wikipedia.org/wiki/%E5%9B%BD%E9%89%84DD16%E5%BD%A2%E3%83%87%E3%82%A3%E3%83%BC%E3%82%BC%E3%83%AB%E6%A9%9F%E9%96%A2%E8%BB%8A
+八戸臨海鉄道株式会社 | http://www.hachirin.com/
+未来航路 | http://miraikoro.3.pro.tok2.com/
+札幌コムモデル / 鉄道模型工作記録帳 | http://blog.goo.ne.jp/komume1973
+-
+[その他動画・写真]
+近鉄天理臨/平端スイッチバック | https://www.youtube.com/watch?v=Ef_cMr2lRm0
+浪漫鉄道 | https://www.nicovideo.jp/watch/sm7618
+祝!九州 | https://www.youtube.com/watch?v=UNbJzCFgjnU
+">>
+}
+
+//------------------------------------------------------------------------------
+//kero側おすすめサイトのボタンキャプション
+//------------------------------------------------------------------------------
+On_kero.recommendbuttoncaption
+{
+	"ネタ元"
+}
+
+//------------------------------------------------------------------------------
+//kero側おすすめサイトのリスト
+//------------------------------------------------------------------------------
+おすすめ1
+{
+<<"
+[JRグループ]
+日本貨物鉄道 | http://www.jrfreight.co.jp/
+北海道旅客鉄道 | http://www.jrhokkaido.co.jp/
+東日本旅客鉄道 | http://www.jreast.co.jp/
+東海旅客鉄道 | http://jr-central.co.jp/
+西日本旅客鉄道 | http://www.westjr.co.jp/
+四国旅客鉄道 | http://www.jr-shikoku.co.jp/
+九州旅客鉄道 | http://www.jrkyushu.co.jp/
+鉄道総合技術研究所 | http://www.rtri.or.jp/
+鉄道情報システム | http://www.jrs.co.jp/
+-
+[大手/準大手私鉄]
+東武鉄道 | http://www.tobu.co.jp/
+西武鉄道 | http://www.seibu-group.co.jp/railways/
+京成電鉄 | http://www.keisei.co.jp/
+京王電鉄 | http://www.keio.co.jp/
+東京急行電鉄 | http://www.tokyu.co.jp/
+京浜急行電鉄 | http://www.keikyu.co.jp/
+東京地下鉄 | http://www.tokyometro.jp/
+小田急電鉄 | http://www.odakyu.jp/
+相模鉄道 | http://www.sotetsu.co.jp/
+名古屋鉄道 | http://www.meitetsu.co.jp/
+近畿日本鉄道 | http://www.kintetsu.co.jp/
+南海電気鉄道 | http://www.nankai.co.jp/
+京阪電気鉄道 | http://www.keihan.co.jp/
+阪神電気鉄道 | http://www.hanshin.co.jp/
+阪急電鉄 | http://rail.hankyu.co.jp/
+西日本鉄道 | http://www.nishitetsu.co.jp/
+新京成電鉄 | http://www.shinkeisei.co.jp/
+山陽電気鉄道 | http://www.sanyo-railway.co.jp/
+泉北高速鉄道 | http://www.semboku.jp/
+北大阪急行電鉄 | http://www.kita-kyu.co.jp/
+神戸高速鉄道 | http://www.kobe-kousoku.jp/
+-
+[応援]
+三陸鉄道 | http://www.sanrikutetsudou.com/
+銚子電気鉄道 | http://www.choshi-dentetsu.jp/
+和歌山電鐵 | http://www.wakayama-dentetsu.co.jp/
+両備グループ | http://www.ryobi.gr.jp/
+湘南モノレール | http://www.shonan-monorail.co.jp/
+万葉線 | http://www1.coralnet.or.jp/manyosen/
+広島電鉄 | http://www.hiroden.co.jp/
+秋田内陸縦貫鉄道 | http://www.akita-nairiku.com/
+わたらせ渓谷鐵道 | http://www.watetsu.com/
+錦川鉄道 | http://nishikigawa.com/
+嵯峨野観光鉄道 | http://www.sagano-kanko.co.jp/
+-
+ホテルニューアワジ | http://www.newawaji.com/
+">>
+}
+
+//------------------------------------------------------------------------------
+//ネットワーク更新ボタンのキャプション
+//------------------------------------------------------------------------------
+On_updatebutton.caption
+{
+	"更新工事"
+}
+
+//------------------------------------------------------------------------------
+//readmeボタンのキャプション
+//------------------------------------------------------------------------------
+On_readmebutton.caption
+{
+	"Read Me"
+}
+
+//------------------------------------------------------------------------------
+//消滅指示ボタンのキャプション
+//------------------------------------------------------------------------------
+On_vanishbutton.caption
+{
+	"転属"
+}
+
+//------------------------------------------------------------------------------
+//消滅指示ボタン表示切り替え
+//------------------------------------------------------------------------------
+On_vanishbutton.visible
+{
+	//---- "0"で非表示、それ以外で表示
+	"1"
+}
+
+
+On_menu.background.bitmap.filename {
+	if マウスイベントキャラID == 0 {
+		if ASEARCH('RSCR EDL15',着せ替え有効パーツリスト) >= 0 {
+			'misc/menu_background_X1.png'
+			return
+		}
+	}
+	else {
+		if ASEARCH('RSCR DDL16',着せ替え有効パーツリスト) >= 0 {
+			'misc/menu_background_X1.png'
+			return
+		}
+	}
+
+	'misc/menu_background.png'
+}
+On_menu.background.alignment {
+	'lefttop'
+}
+
+On_menu.foreground.bitmap.filename {
+	if マウスイベントキャラID == 0 {
+		if ASEARCH('RSCR EDL15',着せ替え有効パーツリスト) >= 0 {
+			'misc/menu_foreground_X1.png'
+			return
+		}
+	}
+	else {
+		if ASEARCH('RSCR DDL16',着せ替え有効パーツリスト) >= 0 {
+			'misc/menu_foreground_X1.png'
+			return
+		}
+	}
+
+	'misc/menu_foreground.png'
+}
+On_menu.foreground.alignment {
+	'lefttop'
+}
+
+On_menu.sidebar.bitmap.filename {
+	if マウスイベントキャラID == 0 {
+		if RE_ASEARCH('DE10基本色',着せ替え有効パーツリスト) >= 0 {
+			'misc/menu_sidebar0_0.png'
+		}
+		elseif RE_ASEARCH('きのくにシーサイド',着せ替え有効パーツリスト) >= 0 {
+			'misc/menu_sidebar0_1.png'
+		}
+		elseif RE_ASEARCH('嵯峨野観光鉄道',着せ替え有効パーツリスト) >= 0 {
+			'misc/menu_sidebar0_2.png'
+		}
+		elseif RE_ASEARCH('門司入換動車',着せ替え有効パーツリスト) >= 0 {
+			'misc/menu_sidebar0_3.png'
+		}
+		elseif RE_ASEARCH('旧更新色',着せ替え有効パーツリスト) >= 0 {
+			'misc/menu_sidebar0_4.png'
+		}
+		elseif RE_ASEARCH('1代目新更新色',着せ替え有効パーツリスト) >= 0 {
+			'misc/menu_sidebar0_5.png'
+		}
+		elseif RE_ASEARCH('低騒音重入換機関車',着せ替え有効パーツリスト) >= 0 {
+			'misc/menu_sidebar0_6.png'
+		}
+		elseif RE_ASEARCH('DMV',着せ替え有効パーツリスト) >= 0 {
+			'misc/menu_sidebar0_7.png'
+		}
+		elseif RE_ASEARCH('ノロッコ号',着せ替え有効パーツリスト) >= 0 {
+			'misc/menu_sidebar0_8.png'
+		}
+		elseif RE_ASEARCH('ノスタルジック・ビュー・トレイン',着せ替え有効パーツリスト) >= 0 {
+			'misc/menu_sidebar0_9.png'
+		}
+		elseif RE_ASEARCH('アイランドエクスプレス四国',着せ替え有効パーツリスト) >= 0 {
+			'misc/menu_sidebar0_10.png'
+		}
+		elseif RE_ASEARCH('パノラマライナーサザンクロス',着せ替え有効パーツリスト) >= 0 {
+			'misc/menu_sidebar0_11.png'
+		}
+		elseif RE_ASEARCH('特急有明・水前寺乗入',着せ替え有効パーツリスト) >= 0 {
+			'misc/menu_sidebar0_12.png'
+		}
+		elseif RE_ASEARCH('BSデジタル号',着せ替え有効パーツリスト) >= 0 {
+			'misc/menu_sidebar0_13.png'
+		}
+		elseif RE_ASEARCH('わたらせ渓谷鐡道',着せ替え有効パーツリスト) >= 0 {
+			'misc/menu_sidebar0_14.png'
+		}
+		elseif RE_ASEARCH('SL函館大沼号',着せ替え有効パーツリスト) >= 0 {
+			'misc/menu_sidebar0_15.png'
+		}
+		elseif RE_ASEARCH('SL冬の湿原号',着せ替え有効パーツリスト) >= 0 {
+			'misc/menu_sidebar0_16.png'
+		}
+		elseif RE_ASEARCH('DE10 1701①',着せ替え有効パーツリスト) >= 0 {
+			'misc/menu_sidebar0_17.png'
+		}
+		elseif RE_ASEARCH('HEAT281',着せ替え有効パーツリスト) >= 0 {
+			'misc/menu_sidebar0_18.png'
+		}
+		elseif RE_ASEARCH('米子入換機1',着せ替え有効パーツリスト) >= 0 {
+			'misc/menu_sidebar0_19.png'
+		}
+		elseif RE_ASEARCH('米子入換機2',着せ替え有効パーツリスト) >= 0 {
+			'misc/menu_sidebar0_20.png'
+		}
+		elseif RE_ASEARCH('富良野・美瑛ノロッコ',着せ替え有効パーツリスト) >= 0 {
+			'misc/menu_sidebar0_21.png'
+		}
+		elseif RE_ASEARCH('JR貨物関西ロジス',着せ替え有効パーツリスト) >= 0 {
+			'misc/menu_sidebar0_22.png'
+		}
+		elseif RE_ASEARCH('奥出雲おろち号',着せ替え有効パーツリスト) >= 0 {
+			'misc/menu_sidebar0_23.png'
+		}
+		elseif RE_ASEARCH('ハイパーサルーン',着せ替え有効パーツリスト) >= 0 {
+			'misc/menu_sidebar0_24.png'
+		}
+		elseif RE_ASEARCH('旧型客車風',着せ替え有効パーツリスト) >= 0 {
+			'misc/menu_sidebar0_25.png'
+		}
+		elseif RE_ASEARCH('旧ノロッコ',着せ替え有効パーツリスト) >= 0 {
+			'misc/menu_sidebar0_26.png'
+		}
+		elseif RE_ASEARCH('松任工場入換機',着せ替え有効パーツリスト) >= 0 {
+			'misc/menu_sidebar0_27.png'
+		}
+		elseif RE_ASEARCH('三井鉱山セメント田川工場専用線',着せ替え有効パーツリスト) >= 0 {
+			'misc/menu_sidebar0_28.png'
+		}
+		elseif RE_ASEARCH('JR貨物中央研修センター',着せ替え有効パーツリスト) >= 0 {
+			'misc/menu_sidebar0_29.png'
+		}
+		elseif RE_ASEARCH('2代目新更新色',着せ替え有効パーツリスト) >= 0 {
+			'misc/menu_sidebar0_30.png'
+		}
+		elseif RE_ASEARCH('真岡鐵道部品取り',着せ替え有効パーツリスト) >= 0 {
+			'misc/menu_sidebar0_31.png'
+		}
+		elseif RE_ASEARCH('ななつ星in現実',着せ替え有効パーツリスト) >= 0 {
+			'misc/menu_sidebar0_32.png'
+		}
+		elseif RE_ASEARCH('塩尻入換動車',着せ替え有効パーツリスト) >= 0 {
+			'misc/menu_sidebar0_33.png'
+		}
+		elseif RE_ASEARCH('神岡鉄道',着せ替え有効パーツリスト) >= 0 {
+			'misc/menu_sidebar0_34.png'
+		}
+		elseif RE_ASEARCH('TDE11 3',着せ替え有効パーツリスト) >= 0 {
+			'misc/menu_sidebar0_35.png'
+		}
+		elseif RE_ASEARCH('TDE102',着せ替え有効パーツリスト) >= 0 {
+			'misc/menu_sidebar0_36.png'
+		}
+		elseif RE_ASEARCH('TDE101',着せ替え有効パーツリスト) >= 0 {
+			'misc/menu_sidebar0_37.png'
+		}
+		elseif RE_ASEARCH('新潟臨海鉄道',着せ替え有効パーツリスト) >= 0 {
+			'misc/menu_sidebar0_38.png'
+		}
+		elseif RE_ASEARCH('DE10 1701②',着せ替え有効パーツリスト) >= 0 {
+			'misc/menu_sidebar0_39.png'
+		}
+		elseif RE_ASEARCH('日本製紙岩国DE10',着せ替え有効パーツリスト) >= 0 {
+			'misc/menu_sidebar0_40.png'
+		}
+		elseif RE_ASEARCH('ふらの・びえいノロッコ',着せ替え有効パーツリスト) >= 0 {
+			'misc/menu_sidebar0_41.png'
+		}
+		elseif RE_ASEARCH('RSCR EDL15',着せ替え有効パーツリスト) >= 0 {
+			'misc/menu_sidebar01_X1.png'
+		}
+		elseif RE_ASEARCH('ななつ星in九州',着せ替え有効パーツリスト) >= 0 {
+			'misc/menu_sidebar01_X2.png'
+		}
+		elseif RE_ASEARCH('HD300',着せ替え有効パーツリスト) >= 0 {
+			'misc/menu_sidebar01_X3.png'
+		}
+		elseif RE_ASEARCH('京とれいん',着せ替え有効パーツリスト) >= 0 {
+			'misc/menu_sidebar01_X4.png'
+		}
+	}
+	else {
+		if RE_ASEARCH('DD16基本色',着せ替え有効パーツリスト) >= 0 {
+			'misc/menu_sidebar1_0.png'
+		}
+		elseif RE_ASEARCH('電気化学工業',着せ替え有効パーツリスト) >= 0 {
+			'misc/menu_sidebar1_1.png'
+		}
+		elseif RE_ASEARCH('日本製紙岩国DD52',着せ替え有効パーツリスト) >= 0 {
+			'misc/menu_sidebar1_2.png'
+		}
+		elseif RE_ASEARCH('苗穂1',着せ替え有効パーツリスト) >= 0 {
+			'misc/menu_sidebar1_3.png'
+		}
+		elseif RE_ASEARCH('偽北斗星',着せ替え有効パーツリスト) >= 0 {
+			'misc/menu_sidebar1_4.png'
+		}
+		elseif RE_ASEARCH('苗穂3',着せ替え有効パーツリスト) >= 0 {
+			'misc/menu_sidebar1_5.png'
+		}
+		elseif RE_ASEARCH('苗穂4',着せ替え有効パーツリスト) >= 0 {
+			'misc/menu_sidebar1_6.png'
+		}
+		elseif RE_ASEARCH('苗穂2',着せ替え有効パーツリスト) >= 0 {
+			'misc/menu_sidebar1_7.png'
+		}
+		elseif RE_ASEARCH('大宮緑北斗星',着せ替え有効パーツリスト) >= 0 {
+			'misc/menu_sidebar1_8.png'
+		}
+		elseif RE_ASEARCH('大宮赤',着せ替え有効パーツリスト) >= 0 {
+			'misc/menu_sidebar1_9.png'
+		}
+		elseif RE_ASEARCH('台湾高鉄入換機',着せ替え有効パーツリスト) >= 0 {
+			'misc/menu_sidebar1_10.png'
+		}
+		elseif RE_ASEARCH('大宮白・青',着せ替え有効パーツリスト) >= 0 {
+			'misc/menu_sidebar1_11.png'
+		}
+		elseif RE_ASEARCH('RSCR DDL16',着せ替え有効パーツリスト) >= 0 {
+			'misc/menu_sidebar01_X1.png'
+		}
+		elseif RE_ASEARCH('京阪8000系',着せ替え有効パーツリスト) >= 0 {
+			'misc/menu_sidebar01_X5.png'
+		}
+	}
+}
+On_menu.sidebar.alignment {
+	'bottom'
+}
+
+
+On_getaistate
+{
+	_v = <<"
+	1250 ,1500 ,45   ,65   ,19500,4
+	馬力 ,rpm  ,km/h ,t    ,kgf  ,軸
+	100  ,50   ,40   ,0    ,0    ,1
+	1350 ,1550 ,130  ,96   ,20000,8
+	">>
+	
+	REPLACE(RE_REPLACE(_v,'[ \t]',''),CHR(0xd,0xa),CHR(1))
+}
+
+On_getaistateex
+{
+	if ( TOINT(reference[0]) == 0 ) {
+		_v = <<"
+		1250 ,1500 ,45   ,65     ,19.5      ,5
+		馬力 ,rpm  ,km/h ,自重(t),牽引力(tf),軸
+		100  ,50   ,40   ,0      ,0         ,0
+		2000 ,2000 ,130  ,100    ,20        ,8
+		">>
+		
+		REPLACE(RE_REPLACE(_v,'[ \t]',''),CHR(0xd,0xa),CHR(1))
+	}
+	elseif ( TOINT(reference[0]) == 1 ) {
+		_v = <<"
+		800  ,1330 ,75   ,48     ,14.4      ,4
+		馬力 ,rpm  ,km/h ,自重(t),牽引力(tf),軸
+		0    ,0    ,0    ,2      ,0         ,0
+		2000 ,2000 ,130  ,100    ,20        ,8
+		">>
+		
+		REPLACE(RE_REPLACE(_v,'[ \t]',''),CHR(0xd,0xa),CHR(1))
+	}
+
+}

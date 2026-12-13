@@ -1,0 +1,9 @@
+// Multi-line input box (\![open,textareabox], SSP 2.9.10 or later).
+// communicatebox covers the edit area and the OK / close button row
+// that SSP places along its bottom edge. The communicatebox in
+// descript.txt (for the one-line boxes) is not inherited here.
+
+communicatebox.x,8
+communicatebox.y,21
+communicatebox.width,385
+communicatebox.height,161

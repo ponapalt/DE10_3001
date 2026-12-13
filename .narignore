@@ -1,0 +1,30 @@
+_cache.spx
+ngm.dat
+
+# files for developing the ghost with ukagaka-developer (not shipped in the nar or in network updates)
+/AGENTS.md
+/CLAUDE.md
+/GHOST.md
+/.mcp.json
+/.claude/
+/.agents/
+/build/
+
+# balloon images of sstp.ps1 -Balloon, left only when the script was stopped midway
+/ghost/master/devkit-balloon-*/
+
+# carried over from tools/devkit.narignore of the old development kit
+*.yaya-dic-new
+/ghost/master/dic/system/.github/
+/ghost/master/dic/system/.vscode/
+/ghost/master/dic/system/.gitattributes
+/ghost/master/dic/system/LICENSE
+/ghost/master/dic/system/README.md
+/ghost/master/system/.github/
+/ghost/master/system/.vscode/
+/ghost/master/system/.gitattributes
+/ghost/master/system/LICENSE
+/ghost/master/system/README.md
+
+# metainfo for web applications (not shipped in the nar or in network updates)
+/.ukagaka/

@@ -1,0 +1,4 @@
+face.left,101
+face.top,51
+face.width,120
+face.height,120

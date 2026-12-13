@@ -1,0 +1,142 @@
+OnTranslateInternal.AAA_PRE_PROCESS
+{
+	_text = _argv[0]
+	
+	//提督
+	if ASEARCH('艦砲',着せ替え有効カテゴリリスト) >= 0 {
+		_text = REPLACE(_text,'区長','提督')
+		_text = REPLACE(_text,'機関区','鎮守府')
+	}
+	
+	_text
+}
+
+OnTranslateInternal.ZZZ_POST_PROCESS
+{
+	_text = _argv[0]
+	
+	while RE_SEARCH(_text,'\\_a\[アンカーツールチップ,(.+?)\\_a') {
+		_p = RE_GETPOS[0]
+		_l = RE_GETLEN[0]
+		_s = RE_GETSTR[1]
+		
+		_text = ERASE(_text,_p,_l)
+		_text = INSERT(_text,_p,"\f[anchorfontcolor,default.plain]\f[anchorvisitedfontcolor,default.plain]\f[anchornotselectfontcolor,default.plain]\f[anchorstyle,underline]\f[anchornotselectstyle,underline]\f[anchorvisitedstyle,underline]\_a[OnAnchorToolTipNoteReplaced,%(_s)\_a\f[anchorfontcolor,default]\f[anchornotselectfontcolor,default]\f[anchorvisitedfontcolor,default]\f[anchorstyle,default]\f[anchornotselectstyle,default]\f[anchorvisitedstyle,default]")
+	}
+	
+	//サウンド抑止
+	if TOINT(サウンド抑止) != 0 {
+		_text = RE_REPLACE(_text,'\\_v\[.+?\]','')
+		_text = REPLACE(_text,'\_V','')
+		_text = RE_REPLACE(_text,'\\!\[sound,.+?\]','')
+	}
+	
+	_text
+}
+
+OnAnchorToolTipNoteReplaced : void
+{
+	//NOOP
+}
+
+バルーンツールチップOnAnchorToolTipNoteReplaced
+{
+	reference[2]
+}
+
+//共有ライブラリ
+
+あいさつ0
+{
+	_t = GetTimeSlotList()
+	
+	case _t {
+		when "朝" {
+			"おはよう"
+		}
+		when "昼","夕方" {
+			"こんにちわ"
+		}
+		when "夜","深夜" {
+			"こんばんわ"
+		}
+	}
+}
+
+あいさつ1
+{
+	_t = GetTimeSlotList()
+	
+	case _t {
+		when "朝" {
+			"おはようございます"
+		}
+		when "昼","夕方" {
+			"こんにちは"
+		}
+		when "夜","深夜" {
+			"こんばんは"
+		}
+	}
+}
+
+Title
+{
+	"\_n\_b[image/bar_%(_argv[0]).png,inline,opaque]\n\n[half]\_n"
+}
+
+
+週番号
+{
+	_date = GETTIME()
+	_year = _date[0]
+	_wday = _date[3]
+	_yday = _date[7]
+	
+	_day = 週番号計算サブ(_yday,_wday)
+	if _day < 0 {
+		_year = _year - 1
+		_day = 週番号計算サブ(_yday + 365 + うるう年(_year),_wday)
+	}
+	else {
+		_day2 = 週番号計算サブ(_yday - 365 - うるう年(_year),_wday)
+		if _day2 >= 0 {
+			_year = _year + 1
+			_day = _day2
+		}
+	}
+	
+	_ret = IARRAY
+	_ret ,= _year
+	_ret ,= (_day/7)+1
+	
+	_ret
+}
+
+うるう年
+{
+	_year = _argv[0]
+	if (_year % 4) != 0 {
+		0
+		return
+	}
+	
+	if (_year % 100) == 0 {
+		if (_year % 400) != 0 {
+			1
+			return
+		}
+	}
+	
+	1
+	return
+}
+
+週番号計算サブ
+{
+	_yday = _argv[0]
+	_wday = _argv[1]
+	
+	_week = _yday - ((_yday - _wday + 4 + 700) % 7) + 4 - 1
+	_week
+}

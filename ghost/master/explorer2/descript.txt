@@ -1,0 +1,2 @@
+sakura.defaultsurface,0
+kero.defaultsurface,10

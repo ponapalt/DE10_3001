@@ -1,0 +1,1214 @@
+//------------------------------------------------------------------------------
+//着せ替え
+//------------------------------------------------------------------------------
+OnDressupChanged
+{
+	if TOINT(reference[2]) == 0 {
+		return
+	}
+	if TOINT(着せ替え紹介中) {
+		return
+	}
+	
+	_ref1 = TranslateSystemChar(reference[1])
+	_scr = ''
+	
+	if TOINT(reference[0]) == 0 {
+		_n = ARRAYSIZE(着せ替え0リスト)
+		for _i = 0 ; _i < _n ; _i++ 
+		{
+			if 着せ替え0リスト[_i] _in_ _ref1
+			{
+				_scr = EVAL('DressUp_0_' + 着せ替え0リスト[_i])
+				break
+			}
+		}
+	}
+	else {
+		_n = ARRAYSIZE(着せ替え1リスト)
+		for _i = 0 ; _i < _n ; _i++ 
+		{
+			if 着せ替え1リスト[_i] _in_ _ref1
+			{
+				_scr = EVAL('DressUp_1_' + 着せ替え1リスト[_i])
+				break
+			}
+		}
+	}
+	
+	_scr
+	--
+	if 着せ替え戻り表示 > 0 {
+		着せ替え戻り表示 = 0
+		
+		'\0\n　\n[half]'
+		--
+		"\__q[OnDressupThumbMenu,%(reference[0])]\_b[image/return.png,inline,opaque]\__q"
+		--
+		"\_b[image/sep2.png,inline,opaque]"
+		--
+		"\__q[Menu_CloseNoTalk]\_b[image/close.png,inline,opaque]\__q"
+		--
+		"\_q"
+	}
+}
+
+OnSystemLoad.DressUp
+{
+	着せ替え0リスト = IARRAY
+	
+	_a = GETFUNCLIST('DressUp_0_')
+	
+	_n = ARRAYSIZE(_a)
+	for _i = 0 ; _i < _n ; _i++ 
+	{
+		着せ替え0リスト ,= REPLACE(_a[_i],'DressUp_0_','')
+	}
+	着せ替え0リスト = ASORT('string,descending,length',着せ替え0リスト)
+	
+	
+	着せ替え1リスト = IARRAY
+	
+	_a = GETFUNCLIST('DressUp_1_')
+	
+	_n = ARRAYSIZE(_a)
+	for _i = 0 ; _i < _n ; _i++ 
+	{
+		着せ替え1リスト ,= REPLACE(_a[_i],'DressUp_1_','')
+	}
+	着せ替え1リスト = ASORT('string,descending,length',着せ替え1リスト)
+	
+	着せ替え戻り表示 = 0
+}
+
+OnSystemUnload.DressUp
+{
+	ERASEVAR('着せ替え0リスト')
+	ERASEVAR('着せ替え1リスト')
+	ERASEVAR('着せ替え戻り表示')
+}
+
+OnDressupThumbMenu
+{
+	_c1 = C_BYTE1
+	_n = ARRAYSIZE(着せ替え情報)
+	_cnt = 0
+	
+	_pat = IARRAY
+	_thb = IARRAY
+	_sel_arr = IARRAY
+	
+	_chr_id = TOINT(reference[0])
+	
+	//キャラクターID [1] カテゴリー名 [1] パーツ名 [1] オプション [1] 有効1/無効0 [1] サムネイルパス
+	for _i = 0 ; _i < _n ; _i++ {
+		_v = SPLIT(着せ替え情報[_i],_c1)
+		_id = TOINT(_v[0])
+		
+		if _v[1] == '外装色変更' {
+			if _id == _chr_id {
+				_pat ,= _v[2]
+				_thb ,= _v[5]
+				_sel_arr ,= TOINT(_v[4]);
+				
+				_cnt += 1
+			}
+		}
+	}
+	
+	_idx_arr = ASORT('string,ascending,index',_pat)
+	_n = ARRAYSIZE(_pat)
+	
+	_sel_row = 0
+	
+	for _i = 0 ; _i < _n ; _i++ {
+		if _sel_arr[_idx_arr[_i]] > 0 {
+			_sel_row = _i
+			break
+		}
+	}
+	
+	_scr = "\_q\p[%(_chr_id)]\b[2]\![set,choicetimeout,0]\s[%(_chr_id)5]%(Title('dressup'))"
+	
+	if _chr_id == 0 {
+		_scr += "じゃ、この中から選んでね。"
+	}
+	else {
+		_scr += "それでは、この中から選んでください。"
+	}
+	
+	_page_lim = 10 //5の倍数
+	if _chr_id == 1 {
+		_page_lim = 5
+	}
+	
+	_page = 0
+	
+	if reference[1] == '' {
+		_page = _sel_row / _page_lim
+	}
+	else {
+		_page = TOINT(reference[1])
+	}
+	
+	_frm = _page * _page_lim
+	_to = (_page+1) * _page_lim
+	_line_lim = 5
+	
+	if _to > _n {
+		_to = _n
+	}
+	
+	_allpage = ((_n-1) / _page_lim) + 1
+	
+	
+	_scr += "\f[cursorbrushcolor,255,100,0]\f[cursorpencolor,255,100,0]"
+	_cnt = 0
+	for _i = _frm ; _i < _to ; _i++ {
+		_thb_i = _thb[_idx_arr[_i]]
+		_pat_i = _pat[_idx_arr[_i]]
+		
+		if _i == _sel_row {
+			_scr += "\_l[%((_cnt%_line_lim)*61),%((_cnt/_line_lim)*120+40)]\_b[%(_thb_i),inline,opaque]"
+			
+			if ('①' _in_ _pat_i) || ('②' _in_ _pat_i) || ('③' _in_ _pat_i) {
+				_scr += "\_l[%((_cnt%_line_lim)*61),%((_cnt/_line_lim)*120+40)]\_b[image/waku_sel2.png,inline]"
+			}
+			else {
+				_scr += "\_l[%((_cnt%_line_lim)*61),%((_cnt/_line_lim)*120+40)]\_b[image/waku_sel.png,inline]"
+			}
+		}
+		else {
+			_scr += "\_l[%((_cnt%_line_lim)*61),%((_cnt/_line_lim)*120+40)]\__q[OnDressupThumbMenuSel,%(_chr_id),%(_pat_i)]\_b[%(_thb_i),inline,opaque]\__q"
+		}
+		_cnt += 1
+	}
+	_scr += "\f[cursorbrushcolor,53,53,61]\f[cursorpencolor,53,53,61]"
+	
+	
+	for _i = 0 ; _i < _allpage ; _i++ {
+		if _chr_id == 0 {
+			_scr += "\_l[%(_i*20),280]"
+		}
+		else {
+			_scr += "\_l[%(_i*20),160]"
+		}
+		
+		if _i == _page {
+			_scr += "\f[color,140,140,140]\f[bold,false]" + HAN2ZEN(TOSTR(_i+1)) + "\f[bold,default]\f[color,default]"
+		}
+		else {
+			_scr += "\f[bold,true]\q[" + HAN2ZEN(TOSTR(_i+1)) + ",OnDressupThumbMenu,%(reference[0]),%(_i)]\f[bold,default]"
+		}
+	}
+	
+	_scr
+	--
+	'\n[130]'
+	--
+	if _chr_id == 0 {
+		"\__q[OpenMenu]\_b[image/return.png,inline,opaque]\__q"
+	}
+	else {
+		"\__q[OpenMenu1]\_b[image/return.png,inline,opaque]\__q"
+	}
+	--
+	"\_b[image/sep2.png,inline,opaque]"
+	--
+	"\__q[Menu_CloseNoTalk]\_b[image/close.png,inline,opaque]\__q"
+	--
+	"\_q"
+}
+
+OnDressupThumbMenuSel
+{
+	着せ替え戻り表示 = 1
+	
+	_chr_id = reference[0]
+	
+	"\p[%(_chr_id)]\![bind,外装色変更,%(reference[1])]"
+}
+
+バルーンツールチップOnDressupThumbMenuSel
+{
+	_str = reference[3]
+	_str = REPLACE(_str,'{創}','[創作]\n')
+	_str = REPLACE(_str,'|','\n')
+	_str
+}
+
+//==========================================================
+
+//------------------------------------
+DressUp_0_DE10基本色
+{
+	<<"
+	ラ５１ｂ２：\_q%(Title('dressup'))\_b[image/picloco_0_0.png,inline,opaque]\f[height,10]\nPhoto by \_a[http://twitter.com/hinoharu]hinoharu\_a\f[height,default]\_q
+	ラ：やっぱり、\f[height,20]\f[bold,true]\f[color,181,61,39]この色\f[color,default]\f[bold,default]\f[height,default]だよね！
+	テ１２０：国鉄時代、ディーゼル動車の基本色として決められた「朱色4号」と呼ばれる色です。
+	テ１５：いわゆる『朱色』と比べて、少し暗めの調合になっています。
+	ラ１００１：でもさ、いろんな写真とか見ると、微妙に違う色になってるよね。
+	テ１４：それは、ほら、赤っぽい色の塗料って褪せやすいから…
+	ラ０４：ああ、ボロくなっちゃったのね、なるほど…
+	">>
+}
+
+//------------------------------------
+DressUp_0_きのくにシーサイド
+{
+	<<"
+	ラ０５ｂ２：\_q%(Title('dressup'))\_b[image/picloco_0_1.png,inline,opaque]\f[height,10]\nPhoto by ふれーばーむーん\f[height,default]\_q
+	テ１２０：紀勢線で昔運転されていた「きのくにシーサイド」というジョイフルトレインの色です。
+	ラ：半分以上が明るめの青！海の色かな？
+	テ１５：「南紀熊野体験博」というイベントの宣伝で、臨時快速列車として走っていました。
+	ラ０５：快速だから、特急料金は要らなくて、指定席の手数料だけだったんだよね。
+	ラ０４：古くなったのか、2007年になくなっちゃったけど。
+	">>
+	return
+}
+
+//------------------------------------
+DressUp_0_嵯峨野観光鉄道
+{
+	<<"
+	ラ５１ｂ２：\_q%(Title('dressup'))\_b[image/picloco_0_2.png,inline,opaque]\f[height,10]\nPhoto by ふれーばーむーん\f[height,default]\_q
+	テ１２０：おそらく日本一有名なトロッコ列車、嵯峨野観光鉄道の先頭に立つ機関車の色です。
+	ラ：黒と赤のおしゃれな色合いがお気に入りなんだ。
+	ラ５１：なんたって、「ロマンチック・トレイン」だよ！
+	テ１５：引っ張るトロッコは、貨車の改造で、ロマンチックというより、足腰トレーニング専用車両という乗り心地ですけどね。
+	ラ０４：いやいやいや、それは狙ってやってるの…
+	">>
+	return
+}
+
+//------------------------------------
+DressUp_0_門司入換動車
+{
+	<<"
+	ラ０７ｂ２：\_q%(Title('dressup'))\_b[image/picloco_na.png,inline,opaque]\f[height,10]\n\_a[http://fastclip.blog62.fc2.com/blog-entry-347.html]眠れないマクラギを数えて : 大牟田駅のDE10機回し\_a\f[height,default]\n[half]\_q
+	ラ０７：何このひどい色！塗りなおしを要求する！
+	テ１５：コンテナと同じ赤紫に、黄色のアクセント。
+	テ：まあ、そんなに悪くないじゃない。
+	ラ０４：違うんだよ。これを塗りたくられたってことは…
+	ラ：延々と貨車の倉庫番ゲームにこき使われるってこと…
+	テ１２０：入換動車扱いね。
+	テ：車籍を抹消されて、ただの構内の機械扱い。
+	ラ２１：返せ～！車籍を～！！！
+	">>
+	return
+}
+
+//------------------------------------
+DressUp_0_旧更新色
+{
+	<<"
+	ラ０７ｂ２：\_q%(Title('dressup'))\_b[image/picloco_0_4.png,inline,opaque]\f[height,10]\n\_a[http://ja.wikipedia.org/wiki/%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB:JRF_DE10-1164.jpg]License クリエイティブ・コモンズ by-sa 3.0\nPhoto by Mitsuki-2368\_a\f[height,default]\_q
+	テ１２０：オンボロでさすがに傷んできたので、更新工事を施した後の色ですが。
+	テ１１０：この色は「古い更新色…」
+	ラ０７：新しいんだか古いんだか、さっぱりわかんない！
+	テ１５：「更新色」が代替わりするぐらい使い続けられる、良い機関車ということですけどね。
+	">>
+	return
+}
+
+//------------------------------------
+DressUp_0_1代目新更新色
+{
+	<<"
+	ラ０５ｂ２：\_q%(Title('dressup'))\_b[image/picloco_0_5.png,inline,opaque]\f[height,10]\n\_a[http://ja.wikipedia.org/wiki/%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB:DE10_1073_of_JNR.jpg]License クリエイティブ・コモンズ by-sa 3.0\nPhoto by Lover of Romance\_a\f[height,default]\_q
+	テ１２０：オンボロでさすがに傷んできたので、更新工事を施した後の色です。
+	ラ０７：オンボロ言うな～！
+	ラ：ティセだって同じ世代のくせに～！
+	テ１５：まあ、しばらく使い続けるってことだから、いいんじゃないかな。
+	ラ０３：確かにそうだから、いいんだけどさ。
+	">>
+	return
+}
+
+//------------------------------------
+DressUp_0_低騒音重入換機関車
+{
+	<<"
+	ラ５１ｂ２：\_q%(Title('dressup'))\_b[image/picloco_0_6.png,inline,opaque]\f[height,10]\n\_a[http://ja.wikipedia.org/wiki/%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB:DE11_2001_.JPG]パブリックドメイン(CC0:著作権放棄)\nPhoto by Toshinori baba\_a\f[height,default]\n[half]\_q
+	ラ：ほらティセ、ふりふりな服だよ、フリフリ～！
+	テ１００：なんだかものすごい重装備な服ね。
+	テ：これだと、なんだか別人みたい。
+	ラ０５：そう！形式もDE11に変わったよ。
+	テ１１０：…え？それじゃもしかして、そのスカートは…
+	ラ：防音カバーと大型ラジエータ♪
+	ラ：これで静かに走れるんだ♪
+	テ１４：……じゃあ、その頭の帽子って……
+	ラ：大型消音器と屋根上のクーラーだよ♪
+	テ：……色塗り替えなんてレベルじゃないね……
+	">>
+	return
+}
+
+//------------------------------------
+DressUp_0_DMV
+{
+	<<"
+	ラ５１ｂ２：\_q%(Title('dressup'))\_b[image/picloco_0_7.png,inline,opaque]\f[height,10]\n\_a[http://commons.wikimedia.org/wiki/File:JNR_DE15_2516.JPG?uselang=ja]License クリエイティブ・コモンズ by-sa 3.0\nPhoto by 100yen\_a\f[height,default]\n[half]\_q
+	ラ：D・M・V！D・M・V！
+	テ１２０：デュアル・モード・ビークル。
+	テ：道路と線路の両方を走れる車両です。
+	ラ０５：お客さんを乗せて走れるのは、JR北海道さんがはじめて実用化したんだよね。
+	テ１５：少なくとも日本国内ではね。
+	テ：あと、鉄道発症の地、イギリスでも研究されてるみたい。
+	ラ１００１：……で、それとこの塗装と何の関係が？
+	テ：さあ。DMVを改造した苗穂工場の機関車の色だから、なんとなく同じ色に塗ってみたんじゃないかな。
+	ラ０４：……いや、なんとなくって……
+	">>
+	return
+}
+
+//------------------------------------
+DressUp_0_ノロッコ号
+{
+	<<"
+	ラ０５ｂ２：\_q%(Title('dressup'))\_b[image/picloco_0_8.png,inline,opaque]\f[height,10]\n\_a[http://ja.wikipedia.org/wiki/%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB:JRH_DE10_1660.jpg]License クリエイティブ・コモンズ by-sa 3.0\nPhoto by Chatama\_a\f[height,default]\n[half]\_q
+	ラ：釧路湿原や網走を走るトロッコ列車の塗装だよ。
+	テ１２０：暖かい時期は釧路湿原、寒くなると網走の流氷の観光のために走るトロッコ列車です。
+	テ１００：時期によっては、紅葉もセットで延長運転されます。
+	ラ５１：この、開き直った名前がまたいいよね。
+	テ１５：のろいトロッコでノロッコ。
+	テ：ゆっくり走って北海道の景色をお楽しみ下さい。
+	テ：…っていうところかな。
+	ラ１００１：でも、本当にスピード出せないの？
+	テ１１０：今は50系客車ベースだから、機関車が頑張れば80km/hぐらい余裕だと思う…
+	テ１４：乗ってる人が大変だけど。
+	ラ０４：色々吹き飛んじゃうよね、それ。
+	">>
+	return
+}
+
+//------------------------------------
+DressUp_0_ノスタルジック・ビュー・トレイン
+{
+	<<"
+	ラ０５ｂ２：\_q%(Title('dressup'))\_b[image/picloco_0_9.png,inline,opaque]\f[height,10]\n\_a[http://ja.wikipedia.org/wiki/%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB:DE10_1204_JR_East_nostalgic_view_train.jpg]License クリエイティブ・コモンズ by-sa 3.0\nPhoto by spaceaero2\_a\f[height,default]\_q
+	テ１２０：青森の日本海側を海岸沿いに走るローカル線「五能線」を走る観光列車の色です。
+	ラ０５：今は「リゾートしらかみ」っていう名前になってるね。
+	ラ２１：使ってる車両は、なんとハイブリッド車！
+	テ１５：今はね。でも昔は、客車の臨時列車だったの。
+	テ：その時の客車を引っ張る専用機関車の色だよ。
+	ラ０３：でも、五能線ってあんまり行きたくないんだよね。
+	テ１２２：どうして？
+	ラ０４：\_a[http://web.archive.org/web/20070923102525/http://www.toonippo.co.jp/news_too/nto2005/0302/nto0302_11.asp]あまりの大雪に負けたアタシの同期が脱線したんだよ\_a…
+	テ１４：……ああ、それはまたひどい……
+	">>
+	return
+}
+
+//------------------------------------
+DressUp_0_アイランドエクスプレス四国
+{
+	<<"
+	ラ０５ｂ２：\_q%(Title('dressup'))\_b[image/picloco_0_10.png,inline,opaque]\f[height,10]\n\_a[http://ja.wikipedia.org/wiki/%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB:DE10_1036_island.jpg]License クリエイティブ・コモンズ by-sa 3.0\nPhoto by Spaceaero2\_a\f[height,default]\n[half]\_q
+	ラ：JR四国のジョイフルトレインの塗装だよ。
+	テ１２０：国鉄からJRへの移行期に改造された、車端部の開放デッキが特徴の「アイランドエクスプレス四国」の専用機関車の色です。
+	ラ５１：水色はたぶん、温暖な四国の海・空・河の色だね。
+	テ１５：それで瀬戸大橋をかっ飛ばしたら、気持ちよさそう。
+	ラ０４：そのころアタシは、寒い新潟で雪と格闘してました。
+	テ１４：……そうだね。
+	">>
+	return
+}
+
+//------------------------------------
+DressUp_0_パノラマライナーサザンクロス
+{
+	<<"
+	ラ０５ｂ２：\_q%(Title('dressup'))\_b[image/picloco_0_11.png,inline,opaque]\f[height,10]\n\_a[http://ja.wikipedia.org/wiki/%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB:JR_KYUSYU_DE10_1131.jpg]License クリエイティブ・コモンズ by-sa 3.0\nPhoto by spaceaero2\_a\f[height,default]\n[half]\_q
+	ラ：JR九州のジョイフルトレインの塗装だね。
+	テ１２０：国鉄からJRへの移行期に改造された、展望を重視したイベント用客車「パノラマライナーサザンクロス」の専用機関車の色です。
+	ラ５１：ほら、この真っ赤な色。
+	ラ：「九州の熱い情熱と燃える太陽」のイメージだって。
+	テ１２２：JR九州の赤字体質…
+	ラ２１：それは言っちゃだめ～！！
+	">>
+	return
+}
+
+//------------------------------------
+DressUp_0_特急有明・水前寺乗入
+{
+	<<"
+	ラ００ｂ２：\_q%(Title('dressup'))\_b[image/picloco_0_12.png,inline,opaque]\f[height,10]\n\_a[http://ja.wikipedia.org/wiki/%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB:JR_KYUSYU_DE10_1755.jpg]License クリエイティブ・コモンズ by-sa 3.0\nPhoto by spaceaero2\_a\f[height,default]\_q
+	テ１２０：その昔、JRが誕生したころ、JR九州ではずいぶん無茶なことを考えていました。
+	テ：電車特急「有明」を、観光のため電化されていない水前寺駅まで運行できないか、と。
+	ラ０３：魔改造の予感……？
+	テ１５：それが、たいした改造はやってないの。
+	ラ０４：ということは、もしかしてこの服は…
+	テ：電気がなければ、ディーゼル機関車を持ってくればいいじゃない。
+	テ：ということで、そのへんに転がっていたDE10を用意して、無理やり引っ張りましたとさ。めでたしめでたし。
+	ラ２１：いくらなんでも無茶しすぎだよ！
+	">>
+	return
+}
+
+//------------------------------------
+DressUp_0_BSデジタル号
+{
+	<<"
+	ラ００ｂ２：\_q%(Title('dressup'))\_b[image/picloco_0_13.png,inline,opaque]\f[height,10]\n\_a[http://ja.wikipedia.org/wiki/%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB:JRKyushu_DL_DE101753.jpg]License クリエイティブ・コモンズ by-sa 3.0\nPhoto by Muyo\_a\f[height,default]\_q
+	テ１２０：BSデジタル放送の宣伝のために、九州の鉄道の旅をテーマにした番組が2010年に放送されました。
+	テ：これは、その時の専用牽引機関車の色です。
+	ラ０５：乗ったらどーもくんに頭をかじられるよ。
+	ラ：かじられたら厄除けになるんだって。
+	テ１４：嘘言わないで……。
+	">>
+	return
+}
+
+//------------------------------------
+DressUp_0_わたらせ渓谷鐡道
+{
+	<<"
+	ラ００ｂ２：\_q%(Title('dressup'))\_b[image/picloco_0_14.png,inline,opaque]\f[height,10]\n\_a[http://ja.wikipedia.org/wiki/%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB:Watarase_Railway_DE10-1537.jpg]License クリエイティブ・コモンズ by-sa 3.0\nPhoto by Sui-setz\_a\f[height,default]\_q
+	テ１２０：わたらせ渓谷鐵道のトロッコ列車、
+	テ：「トロッコわたらせ渓谷号」の牽引車の色です。
+	ラ５１：夏に涼しい渓谷の中を走り抜けるのって、気持ちいいだろうなあ。
+	テ１５：元々は足尾銅山の貨物目当ての路線だけどね。
+	">>
+	return
+}
+
+//------------------------------------
+DressUp_0_SL函館大沼号
+{
+	<<"
+	ラ０５ｂ２：\_q%(Title('dressup'))\_b[image/picloco_na.png,inline,opaque]\f[height,10]\n\_a[http://train.sakura.ne.jp/freight/photo/dl/de10/de10_1690.html]貨物列車と機関車の写真館■DE10 1690\_a\f[height,default]\_q
+	テ１２０：函館から大沼国定公園へと抜ける、夏のSL臨時列車「SL函館大沼号」の補助機関車の色です。
+	ラ５１：全身を濃紺で固めた、ちょっと中二病くさい服だよ。
+	テ１４：…単に黒っぽい蒸気とレトロ客車に合わせただけじゃないの？
+	">>
+	return
+}
+
+//------------------------------------
+DressUp_0_SL冬の湿原号
+{
+	<<"
+	ラ０５ｂ２：\_q%(Title('dressup'))\_b[image/picloco_0_16.png,inline,opaque]\f[height,10]\n\_a[http://ja.wikipedia.org/wiki/%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB:JRH_DE15_2510.jpg]License クリエイティブ・コモンズ by-sa 3.0\nPhoto by Chatama\_a\f[height,default]\n[half]\_q
+	ラ：冬の釧路湿原を駆ける、SL列車の補助機の色だよ。
+	テ１５：タンチョウなどの湿原の自然と、本物のレトロな車両が一気に楽しめる列車だね。
+	ラ０３：ところで、もしかしてこの「先頭が赤黒」って、タンチョウの色…？
+	テ１１０：そうなの……かな？
+	">>
+	return
+}
+
+//------------------------------------
+DressUp_0_シルフィード
+{
+	<<"
+	ラ０５ｂ２：\_q%(Title('dressup'))\_b[image/picloco_na.png,inline,opaque]\f[height,10]\n\_a[http://train.sakura.ne.jp/freight/photo/dl/de10/de10_1701.html]貨物列車と機関車の写真館■DE10 1701\_a\f[height,default]\_q
+	テ１２０：現在は「NO.DO.KA」という名前になっている、新潟の電車ジョイフルトレイン「シルフィード」の色です。
+	ラ１００１：でも、電車なんでしょ？なんでアタシたちが？
+	テ１００：電気のない区間を走る時は、姉さんの妹をくっつけて引っ張るんだって。
+	ラ０３：ま、まあ…わかりやすい解決方法かも……
+	テ１５：なお残念ながら、型番はFFR-31ではないです。
+	ラ０４：え？何の話？？
+	">>
+	return
+}
+
+//------------------------------------
+DressUp_0_HEAT281
+{
+	<<"
+	ラ０４ｂ２：\_q%(Title('dressup'))\_b[image/picloco_na.png,inline,opaque]\f[height,10]\n\_a[http://snowplow.web.fc2.com/out-of-service-train-naebo-2.html]Snow Plow Iwate - 写真館 - 苗穂工場入換機 - 2\_a\f[height,default]\_q
+	テ１２０：苗穂工場の入換機関車の色です。
+	テ：北海道の特急列車の色と同じなんだとか。
+	テ１５：メンテナンスを受け持つ工場ならではですね。
+	ラ：ねえ、これ絶対試し塗りでしょ。絶対そうでしょ。
+	テ１１０：まだ、ヘンな色になるよりいいと思うけど。
+	ラ１４：た、確かに……
+	">>
+}
+
+//------------------------------------
+DressUp_0_米子入換機1
+{
+	<<"
+	ラ５１ｂ２：\_q%(Title('dressup'))\_b[image/picloco_na.png,inline,opaque]\f[height,10]\n\_a[http://ch12913.sapolog.com/e291614.html]吉備國之鐵ヲタ活動記:DE10とカーラック\_a\f[height,default]\n[half]\_q
+	ラ：今年流行の新色登場！
+	ラ：黄色と黒のトラ縞で、あなたも今すぐ工事現場！
+	待ち多めラ２１：なんて言うと思ったか～！！
+	
+	">>
+	--
+	if ASEARCH('構内作業',着せ替え有効パーツリスト) >= 0 {
+		<<"
+		テ１５：うん、姉さんもおそろいだね♪
+		テ：二人で仲良く倉庫番♪
+		ラ０７：やらない！やらないもんね！！
+		">>
+	}
+	else {
+		<<"
+		テ１３：工事現場っぽい色が流行するのを想像しちゃった…
+		ラ０３：うん、アタシも……
+		">>
+	}
+}
+
+//------------------------------------
+DressUp_0_米子入換機2
+{
+	<<"
+	ラ０４ｂ２：\_q%(Title('dressup'))\_b[image/picloco_0_20.png,inline,opaque]\f[height,10]\n\_a[http://www.uraken.net/rail/train/tr_208.html]裏辺研究所/日本の旅・鉄道見聞録\nPhoto by リン\_a\f[height,default]\n[half]\_q
+	ラ：な、なにこの危険そうな色……
+	テ１２０：米子操車場の入換専用機の新色です。
+	テ１４：といっても、実は\_a[http://ja.wikipedia.org/wiki/%E5%9B%BD%E9%89%84EF67%E5%BD%A2%E9%9B%BB%E6%B0%97%E6%A9%9F%E9%96%A2%E8%BB%8A]EF67という電気機関車\_aと一緒ですけど。
+	ラ０３：もしかして、ペンキ余ってたとか何か…？
+	テ１１０：真相は分かりませんが、入換専用の作業機械扱いなので、色々適当に扱われることが多いみたい…
+	">>
+}
+
+//------------------------------------
+DressUp_0_富良野・美瑛ノロッコ
+{
+	<<"
+	ラ０５ｂ２：\_q%(Title('dressup'))\_b[image/picloco_0_21.png,inline,opaque]\f[height,10]\n\_a[http://ja.wikipedia.org/wiki/%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB:JR_hokkaido_Mashike_norokko_train.JPG]License クリエイティブ・コモンズ by-sa 3.0\nPhoto by 100yen\_a\f[height,default]\n[half]\_q
+	ラ：北海道のトロッコ列車、ノロッコ号シリーズ！
+	テ１２０：釧路で成功をおさめたトロッコ列車。
+	テ：新形車両への置き換えを機に、富良野への観光列車としても走りはじめました。
+	ラ５１：シーズン前には他のところにも臨時で行くよ！
+	テ１１０：実は、この「新形」客車も、いろいろゲテモノなんだけど…
+	ラ０４：あ～、それは気にしないほうがいいかも……
+	">>
+}
+
+//------------------------------------
+DressUp_0_関西フレートサービス
+{
+	<<"
+	ラ０７ｂ２：\_q%(Title('dressup'))\_b[image/picloco_na.png,inline,opaque]\f[height,10]\n\_a[http://ch12913.sapolog.com/e291933.html]吉備國之鐵ヲタ活動記 DE10-1014号機\_a\f[height,default]\_q
+	テ１２０：かつて、広島で働いていた機関車……
+	テ１４：の、貨物入換専用になったなれの果てです。
+	ラ：なれの果て言うな～！
+	テ１５：いいじゃない。元々の仕事に戻っただけだよ。
+	ラ０４：な、納得できない……
+	テ１４：この後、さらにオチがあります。「真岡鐵道部品取り」もどうぞ。
+	">>
+}
+
+//------------------------------------
+DressUp_0_奥出雲おろち号
+{
+	<<"
+	ラ０５ｂ２：\_q%(Title('dressup'))\_b[image/picloco_0_23.png,inline,opaque]\f[height,10]\n\_a[http://ja.wikipedia.org/wiki/%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB:DE15_2558.jpg]License クリエイティブ・コモンズ by-sa 3.0\nPhoto by Alt winmaerik\_a\f[height,default]\n[half]\_q
+	ラ：木次線のトロッコ列車「奥出雲おろち号」の色だよ。
+	テ１２０：谷間に無理やり作ったスイッチバック線で有名ですね。
+	テ１５：行ったり来たり、ジグザグに運行してまで、距離を稼いで坂をゆるくしないと、昔の列車は登れなかったんです。
+	ラ５１：ここは、隣を走る道路まで、坂をゆるくするために、ループ線になってるんだよ！
+	">>
+}
+
+//------------------------------------
+DressUp_0_ハイパーサルーン
+{
+	<<"
+	ラ０５ｂ２：\_q%(Title('dressup'))\_b[image/picloco_0_24.png,inline,opaque]\f[height,10]\n\_a[http://www.uraken.net/rail/alltrain/de10.html]裏辺研究所/日本の旅・鉄道見聞録\nPhoto by もこてん\_a\f[height,default]\n[half]\_q
+	テ１２０：JR九州 783系特急形電車「ハイパーサルーン」と同じ色です。
+	テ１５：具体的な経緯は、「特急有明・水前寺乗入」に着替えてみるとわかります。
+	ラ０４：ホントよくやるよねえ。
+	ラ：電線のない所にお客さんを乗せたまま電車を押し込もうなんて、普通は思いついてもやらないよ。
+	">>
+}
+
+//------------------------------------
+DressUp_0_旧型客車風
+{
+	<<"
+	ラ０５ｂ２：\_q%(Title('dressup'))\_b[image/picloco_0_25.png,inline,opaque]\f[height,10]\n\_a[http://www.uraken.net/rail/alltrain/de10.html]裏辺研究所/日本の旅・鉄道見聞録\nPhoto by 裏辺金好\_a\f[height,default]\n[half]\_q
+	テ１２０：JR東日本所属の、ぶどう色2号主体の塗色です。
+	テ：といっても、国鉄時代からこれですが。
+	ラ０３：…どう見ても、ぶどうじゃなくてチョコレートだよね。
+	ラ：なんでこの名前なんだろう。
+	テ１４：さあ…。茶錆色って言われるよりマシだからじゃ。
+	ラ０４：濃い紫色のつもりで「ぶどうの色」にしようとして、間違って茶色に塗っちゃった事件とかもあったし、ややこしいよね。
+	">>
+}
+
+//------------------------------------
+DressUp_0_旧ノロッコ
+{
+	<<"
+	ラ０５ｂ２：\_q%(Title('dressup'))\_b[image/picloco_0_26.png,inline,opaque]\f[height,10]\n\_a[http://ja.wikipedia.org/wiki/%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB:1st_shitsugen-norokko.jpg]License クリエイティブ・コモンズ by-sa 3.0\nPhoto by Kei365\_a\f[height,default]\n[half]\_q
+	ラ：ノロッコシリーズ、走り始めた一番最初の時の色だよ。
+	テ１２０：この時は、編成も色々とレアで、車掌車・貨車改造のトロッコ・旧型客車という、とてつもないデコボコ珍編成でした。
+	ラ１００１：なんで新しい改造車に変えちゃったんだろう。
+	テ１４：うん、さすがに、使った車両が古すぎたみたい…
+	テ：客車と車掌車は、戦後すぐの1950年代製だし…
+	ラ１４：うわ、そりゃ無理だね…
+	">>
+}
+
+//------------------------------------
+DressUp_0_松任工場入換機
+{
+	<<"
+	ラ０５ｂ２：\_q%(Title('dressup'))\_b[image/picloco_na.png,inline,opaque]\f[height,10]\n\_a[http://www.1999.co.jp/image/10076016a2/20/2]DE10-1548 松任工場 (鉄道模型) 商品画像2\_a\f[height,default]\_q
+	テ１２０：松任工場、現在のJR西日本金沢総合車両所で、1995年ごろに見られた、レア塗装です。
+	ラ：お花とイルカが描かれてるんだ。
+	テ１５：公募で選ばれた絵を塗ったんだって。
+	テ１４：でも、早々に潰されちゃったんだとか…
+	ラ０４：な、なんてもったいない…
+	">>
+}
+
+//------------------------------------
+DressUp_0_三井鉱山セメント田川工場専用線
+{
+	<<"
+	ラ２１ｂ２：\_q%(Title('dressup'))\_b[image/picloco_na.png,inline,opaque]\f[height,10]\n\_a[http://railscape.travel-way.net/n/sekinoyama/index.html]金見鉄道-三井鉱山セメント田川工場専用線\_a\f[height,default]\_q\n[half]
+	ラ：何これ！オレンジ色単色とかひどい！
+	テ１２０：九州の、三井鉱山セメント、田川工場専用線の牽引機の色です。
+	テ：工場の機械っぽい、愛想のない単色塗装に、No.6と先頭に大きく貼られたプレートが特徴です。
+	ラ０４：せめて…せめてアクセントに、白い帯くらい…
+	テ１１０：なお残念ながら、今は機関車も、路線も、そして「三井鉱山セメント」という会社名すらも現存しません。
+	">>
+}
+
+//------------------------------------
+DressUp_0_JR貨物中央研修センター
+{
+	<<"
+	ラ０４ｂ２：\_q%(Title('dressup'))\_b[image/picloco_na.png,inline,opaque]\f[height,10]\n車籍の無い\_a[http://blogs.yahoo.co.jp/mihajlo237/27233967.html]ディーゼル機関車　DE10 1511\_a\f[height,default]\_q
+	テ１２０：JR貨物の研修センター内に、「教材」として設置されている機関車の色です。
+	ラ：なんというか、ここまでいろいろひっぺがされちゃうと、いっそ清々しいね。
+	テ１００：教材だからね。エンジンとか見えるようにしないと。
+	ラ２１：メカグロ画像禁止！禁止だよ！
+	テ１４：め、めかぐろってなに……
+	ラ０５：あ、でも塗装はお気に入りなんだ。
+	ラ：電気機関車さんとおそろい♪
+	">>
+}
+
+//------------------------------------
+DressUp_0_2代目新更新色
+{
+	<<"
+	ラ０５ｂ２：\_q%(Title('dressup'))\_b[image/picloco_0_30.png,inline,opaque]\f[height,10]\nPhoto by twitter:rixyou0\f[height,default]\n[half]\_q
+	ラ：ふたりはキカンシャ！
+	テ１４：写真にヘンなタイトルつけないで…
+	テ１２０：あ、2代目の新更新色です。
+	テ：運転室部分が黒くなったのがチャームポイント。
+	ラ０４：そろそろ、どれが新しい塗装なのかわからない…
+	">>
+}
+
+//------------------------------------
+DressUp_0_真岡鐵道部品取り
+{
+	<<"
+	ラ４１ｂ２：\_q%(Title('dressup'))\_b[image/picloco_0_31.png,inline,opaque]\f[height,10]\n\_a[http://commons.wikimedia.org/wiki/File:Japanese-national-railways-DE10-1014-20140505.jpg]License クリエイティブ・コモンズ by-sa 3.0\nPhoto by LERK\_a\f[height,default]\n[half]\_q
+	他の機関車のために、部品を取られて捨てられるための備品…
+	ラ：とっても酷いよね…
+	テ１４：もう、部品を新たに作るより、廃車体から剥がしたほうが早いぐらいのオンボロなわけですが…
+	テ１３：なかなか、部品を引き剥がされる気分は良くないでしょうね。
+	">>
+}
+
+//------------------------------------
+DressUp_0_ななつ星in現実
+{
+	<<"
+	ラ０５ｂ２：\_q%(Title('dressup'))\_b[image/picloco_na.png,inline,opaque]\f[height,10]\n\_a[http://railf.jp/news/2014/03/19/130000.html]鉄道ニュース:DE10 1206が黒色塗装で出場\_a\f[height,default]\_q\n[half]
+	高級クルーズトレインと同じ色だやったー！
+	ラ０４：そんなふうに思っていた時期がアタシにもありました。
+	テ１２０：ななつ星in九州の回送等に使うための色です。
+	テ１００：九州のDE10はみんな黒くなったみたいですね。
+	ラ０３：一応手すりだけ金色だけど、なんだか世知辛いよね…
+	テ１２０：\_a["script:\![bind,外装色変更,{創}DF200 7000|ななつ星in九州]"]本来の機関車風の色は、こちらでどうぞ。\_a
+	">>
+}
+
+//------------------------------------
+DressUp_0_塩尻入換動車
+{
+	<<"
+	ラ０４ｂ２：\_q%(Title('dressup'))\_b[image/picloco_na.png,inline,opaque]\f[height,10]\n\_a[http://y-ob.cocolog-nifty.com/notebook/2005/06/de10_956b_6.html]ヒマな時の雑記帳-新塗色のDE10\_a\f[height,default]\_q\n[half]
+	この入換動車シリーズ、もうやめない？
+	テ１４：まあ、ただの備品扱いにしてしまえば、しょっちゅう検査しなくても済むし、仕方ないよね…
+	ラ２１：我々に！本線走行の権利を！
+	">>
+}
+
+//------------------------------------
+DressUp_0_KMDE101
+{
+	<<"
+	ラ０５ｂ２：\_q%(Title('dressup'))\_b[image/picloco_0_34.png,inline,opaque]\f[height,10]\n\_a[https://commons.wikimedia.org/wiki/File:Kamioka-railway-KM-DE101.jpg]License クリエイティブ・コモンズ by-sa 3.0\nPhoto by 国鉄５８３系\_a\f[height,default]\n[half]\_q
+	ラ：神岡鉄道の未来を背負って登場した「DREAM TRAIN 奥飛騨」の塗装…
+	ラ１００１：のはず？
+	テ１４：はずって何よ…
+	ラ０４：どこ調べても、タンク貨車引っ張ってたって話以外出てこなくて…
+	テ１１０：つまり、謎の派手塗装機関車ってこと…？
+	">>
+}
+
+//------------------------------------
+DressUp_0_TDE11_3
+{
+	<<"
+	ラ０５ｂ２：\_q%(Title('dressup'))\_b[image/picloco_na.png,inline,opaque]\f[height,10]\n\_a[http://www.geocities.jp/teamde10knight/rireki/de10500/de100545.html]Team DE10 - TDE11 3\_a\f[height,default]\_q\n[half]
+	ラ：樽見鉄道の機関車の色…
+	ラ１００１：なんだけど、なんでこの色に？
+	テ１００：当時まだあった客車列車のために、客車の色に似た塗装にしたのでは、と思ったのですが…
+	テ１４：正直、よくわかりません。
+	ラ０４：謎の塗り分けが多い機関車っていったい…
+	">>
+}
+
+//------------------------------------
+DressUp_0_TDE102
+{
+	<<"
+	ラ０５ｂ２：\_q%(Title('dressup'))\_b[image/picloco_na.png,inline,opaque]\f[height,10]\n\_a[http://www.geocities.jp/teamde10knight/rireki/copyki/ke652.html]Team DE10 - TDE10 2\_a\f[height,default]\_q\n[half]
+	ラ：樽見鉄道のトロッコ列車「うすずみファンタジア」号用の塗装だよ。
+	テ１２０：\_a[http://blogs.yahoo.co.jp/ozayo1965/31705713.html]白と青の装いのトロッコ列車\_aに合わせた塗装ですね。
+	ラ１００１：でも、なんで黄色ベースなんだろ？
+	テ１００：先頭の機関車は、危険防止のために目立たないといけないからではないかと思いますが。
+	">>
+}
+
+//------------------------------------
+DressUp_0_TDE101
+{
+	<<"
+	ラ１００１ｂ２：\_q%(Title('dressup'))\_b[image/picloco_na.png,inline,opaque]\f[height,10]\n\_a[http://www.geocities.jp/teamde10knight/rireki/copyki/tde101.html]Team DE10 - TDE10 1\_a\f[height,default]\_q\n[half]
+	ラ：他と違ってVのラインがワンポイントな、樽見鉄道の機関車の塗装だよ。
+	テ１２０：こちらは、樽見鉄道が自社の予算で新製したタイプになります。
+	テ１５：Vの字だけというちょっとした違いですが、「自社用」をアピールする大きな違いでもあります。
+	">>
+}
+
+//------------------------------------
+DressUp_0_DE65_2
+{
+	<<"
+	ラ１００１ｂ２：\_q%(Title('dressup'))\_b[image/picloco_na.png,inline,opaque]\f[height,10]\n\_a[http://rpw.sakura.ne.jp/album/sitetu-kama/de65-2.html]Railway Photo Works - 秋田臨海 DE65-2\_a\f[height,default]\_q\n[half]
+	ラ：新潟臨海鉄道専用の、帯が黄色になった塗装だね。
+	テ１２０：黄色1本の違いではありますが、所属する会社の違いを区別するための重要なものです。
+	ラ０４：今はもう、臨海鉄道ごとなくなっちゃったんだけどね…
+	テ１００：でも、塗装は一般的なものに戻りましたが、ちゃんと秋田臨海鉄道で現役です。
+	テ１５：復興支援のため、さらに仙台臨海鉄道に出張中ですね。
+	">>
+}
+
+//------------------------------------
+DressUp_0_シルフィードだったなにか
+{
+	<<"
+	ラ１００１ｂ２：\_q%(Title('dressup'))\_b[image/picloco_na.png,inline,opaque]\f[height,10]\n\_a[http://tomox.fc2web.com/html/naho.html]TOMOX車輌工場 2005年直江津運輸区公開\_a\f[height,default]\_q\n[half]
+	ラ：ジョイフルトレイン「シルフィード」が無くなって、ふつうの塗装に戻る…
+	ラ０４：えーと、途中の姿？
+	テ１４：なぜこうなったかよくわからず、『脱皮途中』など謎な言われ方をしています。
+	ラ０７：脱皮なんて言うな～！！
+	">>
+}
+
+//------------------------------------
+DressUp_0_日本製紙岩国DE10
+{
+	<<"
+	ラ０４ｂ２：\_q%(Title('dressup'))\_b[image/picloco_na.png,inline,opaque]\f[height,10]\n\_a[https://twitter.com/114514_yjsnpi/status/733281753763192834]大庭掃部助兵衛さんのツイート\_a\f[height,default]\_q\n[half]
+	ラ：なに、これ……
+	テ１５：日本製紙岩国工場の構内作業用の塗装です。
+	テ１５２：黄・黒のトラ縞スカートとパステルカラーで、あなたも注目の的！
+	テ１５：だそうです。
+	ラ４１：そんな注目、要らない……
+	">>
+}
+
+//------------------------------------
+DressUp_0_ふらの・びえいノロッコ
+{
+	<<"
+	ラ０４ｂ２：\_q%(Title('dressup'))\_b[image/picloco_na.png,inline,opaque]\f[height,10]\n\_a[https://2nd-train.net/topics/article/23689/]【JR北】DE15-1535がノロッコ新塗装に|2nd-train鉄道ニュース\_a\f[height,default]\_q\n[half]
+	テ１２０：富良野へ向かうトロッコ列車。
+	テ：すっかり定着した列車の機関車に、新色が登場しました。
+	ラ：まさか、42歳で新しい色になるなんて、思ってもみなかっただろうね…
+	テ１５：これで旭川所属だけで3両が専用塗装になりましたが、テコ入れかなにかあるといいですね。
+	ラ５１：がんばってお客さん呼んじゃうよ？
+	">>
+}
+
+//------------------------------------
+DressUp_0_RSCR_EDL15
+{
+	<<"
+	ラ０５ｂ２：\_q%(Title('dressup'))\_b[image/picloco_0_X1.png,inline,opaque]\f[height,10]\n\_a[http://commons.wikimedia.org/wiki/File:JNR_DE10_1702.JPG]License クリエイティブ・コモンズ by-sa 3.0\nPhoto by 100yen / Modified by 新形貨物ターミナル\_a\f[height,default]\n[half]\_q
+	ラ：緑ベースの落ち着いた色の服…
+	ラ０４：なんだけど、なんだっけこの服。
+	テ１２０：世界を繋ぐ鉄道「\_a[http://new-madogoya.doorblog.jp/]リオ・ストラトス連界鉄道\_a」標準塗色風の色です。
+	テ１５：かなりの方が、この落ち着いた色なんですよ。
+	ラ０５：そうそう。
+	ラ：あと、森の中専用の迷彩服にも使えるんだ。
+	テ１４：なんで迷彩しなきゃいけないの…
+	">>
+	return
+}
+
+//------------------------------------
+DressUp_0_ななつ星in九州
+{
+	<<"
+	ラ０５ｂ２：\_q%(Title('dressup'))\_b[image/picloco_0_X2.png,inline,opaque]\f[height,10]\n\_a[http://commons.wikimedia.org/wiki/File:Seven_Stars_in_Kyushu_at_Aso_Station_20131103.jpg]License クリエイティブ・コモンズ by-sa 3.0\nPhoto by Rsa\_a\f[height,default]\n[half]\_q
+	高級クルーズトレインと同じ色だやったー！
+	テ１２０：ななつ星in九州の機関車…
+	テ１００：『風の』色になります。
+	ラ０３：何それ。そんなに『風の』をはっきり言わなくても。
+	テ１４：\_a["script:\![bind,外装色変更,DE10 1206|ななつ星in現実]"]現実は、こんな感じでした。\_a
+	ラ０４：ああ、それは言わないで…
+	">>
+	return
+}
+
+//------------------------------------
+DressUp_0_HD300
+{
+	<<"
+	ラ０５ｂ２：\_q%(Title('dressup'))\_b[image/picloco_0_X3.png,inline,opaque]\f[height,10]\n\_a[http://ja.wikipedia.org/wiki/%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB:HD300-901_Shin-Akitsu_20100330.JPG]License クリエイティブ・コモンズ by-sa 3.0\nPhoto by DAJF\_a\f[height,default]\n[half]\_q
+	ラ：はいぶりっど！はいぶりっどに進化したよ！
+	テ１４：足回り駆動系全とっかえじゃない…
+	テ：魔改造にもほどがあるって。
+	ラ５１：これであと40年は戦える！
+	テ１２：そんな無茶な！
+	">>
+	return
+}
+
+//------------------------------------
+DressUp_0_京とれいん
+{
+	<<"
+	ラ００ｂ２：\_q%(Title('dressup'))\_b[image/picloco_na.png,inline,opaque]\f[height,10]\n\_a[http://www.hankyu.co.jp/area_info/arashiyama-navi/kyotrain.html]京とれいん｜和モダン列車\_a\f[height,default]\n[half]\_q
+	ラ：京とれいん色の服だって。
+	テ１２０：阪急6300系の京都観光向けリニューアル車です。
+	テ１４：機関車どころかディーゼルですらない電車がなぜ…
+	ラ１００１：なんか、とっても地味～な色だね？
+	テ１２０：この色は「マルーン」といい、阪急電鉄の伝統色です。
+	テ１１０：なので、あまり酷いことを言うと、阪急のファンの方から怒られます。
+	ラ０２：ま、待って！い、いい色だね！？
+	">>
+	return
+}
+
+//------------------------------------
+DressUp_0_12式地対艦ミサイル
+{
+	<<'
+	ラ０５：見てみてティセ、いいのをもらったよ！
+	テ１２０：地対艦ミサイルですね。
+	テ１５：これで敵艦も一発轟沈♪
+	ラ０４：…でもさ、マルウェア相手に一発カマすならともかく、船相手ってなにするんだろうね。
+	テ：ライバルの海運の邪魔じゃないかな。
+	ラ２１：物騒なこと禁止！！
+	'>>
+}
+DressUp_0_88式地対艦ミサイル
+{
+	DressUp_0_12式地対艦ミサイル
+}
+
+//==========================================================
+
+//------------------------------------
+DressUp_1_DD16基本色
+{
+	<<"
+	ラ５１ｂ２：\_q%(Title('dressup'))\_b[image/picloco_1_0.png,inline,opaque]\f[height,10]\nPhoto by \_a[http://twitter.com/hinoharu]hinoharu\_a\f[height,default]\_q
+	ラ：やっぱり、\f[height,20]\f[bold,true]\f[color,181,61,39]この色\f[color,default]\f[bold,default]\f[height,default]だよね！
+	テ１２０：国鉄時代、ディーゼル動車の基本色として決められた「朱色4号」と呼ばれる色です。
+	テ１５：いわゆる『朱色』と比べて、少し暗めの調合になっています。
+	ラ１００１：でもさ、ティセとアタシとか、微妙に違う色になってるよね。
+	テ１４：それは、ほら、赤っぽい色の塗料って褪せやすいから…
+	ラ０４：ああ、ティセのその色って、ボロくなったバージョン…
+	テ１７：ボロいって言わないで！
+	">>
+}
+
+
+//----------------------------------------------------------
+DressUp_1_電気化学工業
+{
+	<<"
+	ラ０５ｂ２：\_q%(Title('dressup'))\_b[image/picloco_1_1.png,inline,opaque]\f[height,10]\n\_a[http://ja.wikipedia.org/wiki/%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB:Ds-6.JPG]License: クリエイティブ・コモンズ by-sa 3.0\nPhoto by Alt winmaerik\_a\f[height,default]\n[half]\_q
+	ラ：電気化学工業っていう会社の専用機関車の塗装だよ。
+	ラ：クリーム色とトラ縞がアクセントだね。
+	テ１３：もうちょっと、かわいい服がほしい…
+	ラ０３：え～。真面目っぽくていいじゃない。
+	テ１４：う～ん……
+	">>
+	return
+}
+
+//----------------------------------------------------------
+DressUp_1_日本製紙岩国DD52
+{
+	<<"
+	ラ０５ｂ２：\_q%(Title('dressup'))\_b[image/picloco_1_2.png,inline,opaque]\f[height,10]\n\_a[http://ja.wikipedia.org/wiki/%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB:0903120506_iwakuni_nipponpaper_DD521_side.jpg]License: クリエイティブ・コモンズ by-sa 3.0\nPhoto by Alt winmaerik\_a\f[height,default]\_q
+	テ１３：なに、これ……
+	ラ０５：日本製紙岩国工場の構内作業用の塗装だって。
+	ラ５１：黄・黒のトラ縞スカートで、あなたも注目の的！
+	ラ０５：って言ってた。
+	テ１４：そんな注目、要らない……
+	">>
+	return
+}
+
+//----------------------------------------------------------
+DressUp_1_DD16_26
+{
+	<<"
+	ラ０５ｂ２：\_q%(Title('dressup'))\_b[image/picloco_1_3.png,inline,opaque]\f[height,10]\n\_a[http://blog.goo.ne.jp/komume1973/e/150cdf32546899a4d0dbcf4404814db7]苗穂工場の入換機（改定）\nPhoto by 札幌コムモデル (使用許可)\_a\f[height,default]\_q\n[half]
+	ラ：でっかく\f[bold,true]\f[height,20]JR\f[height,default]\f[bold,default]って書いた、自己主張の激しい塗装だよ。
+	テ１００：なんでこんな塗装に変わったんだろうね。
+	テ１５：かっこいいから良いんだけど。
+	ラ０４：今は解体されちゃって無いんだけどね…
+	テ１１０：作ってから13年でボツ…勿体無い…
+	">>
+	return
+}
+
+//----------------------------------------------------------
+DressUp_1_偽北斗星
+{
+	<<"
+	ラ０５ｂ２：\_q%(Title('dressup'))\_b[image/picloco_na.png,inline,opaque]\f[height,10]\n\_a[http://himitsu86.blogspot.jp/2010/10/94109.html]ひみつ86: 94.10.9 大宮工場公開\_a\f[height,default]\n[half]\_q
+	ラ０５：ティセ～、まだ服がないっていじけてるの？
+	テ１３：いじけてないわよ…
+	ラ：ほら、服。
+	テ１００：え…？これって…
+	ラ５１：伝説の大宮工場入れ替え仕様だよ！
+	テ１５：北斗星だ。ありがとう姉さん。大事に着るね。
+	">>
+	return
+}
+
+//----------------------------------------------------------
+DressUp_1_DD16_44②
+{
+	<<"
+	ラ１００１ｂ２：\_q%(Title('dressup'))\_b[image/picloco_na.png,inline,opaque]\f[height,10]\n\_a[http://blog.goo.ne.jp/komume1973/e/150cdf32546899a4d0dbcf4404814db7]鉄道模型工作記録帳 - 苗穂工場の入換機（改定）\_a\f[height,default]\n[half]\_q
+	ラ：苗穂工場の機関車って、本当にいろんな色になってるね。
+	テ１２０：その中で、DD16 44号機の色です。
+	ラ０５：やっぱりこの色も、北海道の特急と同じとか？
+	テ１１０：…それが、こんな色の特急は走った記録がなくて…
+	ラ０４：…えっ、完全オリジナル？
+	">>
+	return
+}
+
+//----------------------------------------------------------
+DressUp_1_DD16_48
+{
+	<<"
+	ラ１００１ｂ２：\_q%(Title('dressup'))\_b[image/picloco_na.png,inline,opaque]\f[height,10]\n\_a[http://blog.goo.ne.jp/komume1973/e/150cdf32546899a4d0dbcf4404814db7]鉄道模型工作記録帳 - 苗穂工場の入換機（改定）\_a\f[height,default]\n[half]\_q
+	ラ：苗穂工場の機関車って、本当にいろんな色になってるね。
+	テ１２０：その中で、DD16 48号機の色です。
+	ラ０５：\_a[http://ja.wikipedia.org/wiki/%E5%9B%BD%E9%89%84%E3%82%AD%E3%83%8F183%E7%B3%BB%E6%B0%97%E5%8B%95%E8%BB%8A#.E3.80.8C.E5.8C.97.E6.96.97.E3.80.8D.E5.90.91.E3.81.91.E6.94.B9.E9.80.A0]北海道の特急車、キハ183系\_aの色だね。
+	テ１５：特急色を機関車に塗るなんて、思い入れがあったのかな。
+	ラ０３：…ペンキ余ってただけじゃ？
+	テ１４：ひどい……
+	">>
+	return
+}
+
+//----------------------------------------------------------
+DressUp_1_DD16_44①
+{
+	<<"
+	ラ１００１ｂ２：\_q%(Title('dressup'))\_b[image/picloco_na.png,inline,opaque]\f[height,10]\n\_a[http://blogs.yahoo.co.jp/nyi_shiro1012/18172059.html]しろしろ鉄道－広く浅く－ - 北海道で無くなったものエトセトラ3つ\_a\f[height,default]\n[half]\_q
+	ラ：苗穂工場の機関車って、本当にいろんな色になってるね。
+	テ１２０：その中で、DD16 44号機の…
+	テ１４：何でしょうかこの色。
+	ラ０４：何か間違った女の子らしさのあるピンクだよね…
+	テ１３：そ、そんなこと言わないでよ…
+	">>
+	return
+}
+
+//----------------------------------------------------------
+DressUp_1_大宮緑北斗星
+{
+	<<"
+	ラ１００１ｂ２：\_q%(Title('dressup'))\_b[image/picloco_na.png,inline,opaque]\f[height,10]\n\_a[http://sky.geocities.jp/y_nagaoka0924/JR953-2_LIB-DD16.html]LOCO PHOTO - DD16\_a\f[height,default]\n[half]\_q
+	ラ：緑色の、ブルートレインのような…
+	ラ０３：何て言えばいいんだろ、グリーントレイン？
+	テ１００：トワイライトエクスプレス風…にしては、帯色が黄色ではなく金ですし、謎ですよね。
+	テ１５：でも、\_a["script:\1\![bind,外装色変更,{創}RSCR DDL16]"]とある連絡運輸先の塗装\_aと一緒の落ち着いた感じで、気に入っているんですよ。
+	">>
+	return
+}
+
+//----------------------------------------------------------
+DressUp_1_大宮赤
+{
+	<<"
+	ラ０ｂ２：\_q%(Title('dressup'))\_b[image/picloco_na.png,inline,opaque]\f[height,10]\n\_a[http://sky.geocities.jp/y_nagaoka0924/JR953-2_LIB-DD16.html]LOCO PHOTO - DD16\_a\f[height,default]\n[half]\_q
+	テ１２０：全身ほぼ真っ赤、台枠と手すりだけ白の、謎の塗装です。
+	ラ０３：…もしかして、塗料代ケチった？
+	テ１３：ではないと思いたいんだけどね…。
+	ラ０５：やっぱり、白い帯ってあったほうがいいよね。
+	">>
+	return
+}
+
+//----------------------------------------------------------
+DressUp_1_台湾高鉄入換機
+{
+	<<"
+	ラ０ｂ２：\_q%(Title('dressup'))\_b[image/picloco_1_10.png,inline,opaque]\f[height,10]\n\_a[https://commons.wikimedia.org/wiki/File:DD16_20_THSRMWS_1.jpg?uselang=ja]License: クリエイティブ・コモンズ by-sa 2.0\nPhoto by Shih-Han Lin\_a\f[height,default]\n[half]\_q
+	テ１５：見て姉さん、お揃いの服ができました！
+	ラ０５：おっ、白帯もきっちり締めていいじゃない。
+	ラ１００１：…で、その色、いったいどこのが元ネタなの？
+	テ１２０：台湾高速鉄道、いわゆる台湾に輸出された新幹線の、車輌基地で作業用として働く私の妹の塗装です。
+	テ１５１：初の新幹線の輸出という重責を担えて、とても光栄ですね。
+	">>
+	return
+}
+
+//----------------------------------------------------------
+DressUp_1_大宮白・青
+{
+	<<"
+	ラ０ｂ２：\_q%(Title('dressup'))\_b[image/picloco_na.png,inline,opaque]\f[height,10]\n\_a[http://sky.geocities.jp/y_nagaoka0924/JR953-2_LIB-DD16.html]LOCO PHOTO - DD16\_a\f[height,default]\n[half]\_q
+	テ１２０：ボンネットが青で、運転室が白の、DD16ではあまり見かけないパターンの塗装です。
+	ラ１００１：塗り分け方が違うだけでも、けっこう雰囲気が違って見えるよね。
+	テ１２２：姉さんはこんな感じの服いっぱい持ってるよね。うらやましい。
+	ラ：んー……
+	ラ５１：今度何とかして作ってあげるよ！
+	テ１５：ん、ありがと。
+	">>
+	return
+}
+
+
+
+//----------------------------------------------------------
+DressUp_1_京阪8000系
+{
+	<<"
+	ラ００ｂ２：\_q%(Title('dressup'))\_b[image/picloco_1_X2.png,inline,opaque]\f[height,10]\n\_a[https://commons.wikimedia.org/wiki/File:Keihan8000_Premium_car_connection.jpg]License クリエイティブ・コモンズ by-sa 4.0\nPhoto by 日根野\_a\f[height,default]\_q
+	テ１２０：\_a[https://www.keihan.co.jp/]京阪\_aの特急車両、8000系の新塗色…
+	テ１５：の、\_a[https://www.keihan.co.jp/traffic/premiumcar/]プレミアムカー\_a風の色です。
+	ラ５３：たぶん、基本無料の特急車両で一番豪華なんじゃないかな。
+	テ１４：基本無料って、なんかブラウザゲームみたいなこと言わないで…
+	ラ０３：いやほら、プレミアムカーは座席指定料金が要るし。
+	テ１１０：実は、運賃より座席指定料金のほうが高かったりするんですけど…
+	テ１５２：たとえそれでも、十分価値のある車両だと思いますよ。
+	">>
+	return
+}
+
+
+//----------------------------------------------------------
+DressUp_1_RSCR_DDL16
+{
+	<<"
+	ラ００ｂ２：\_q%(Title('dressup'))\_b[image/picloco_1_X1.png,inline,opaque]\f[height,10]\n\_a[http://ja.wikipedia.org/wiki/%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB:JRE-DD1611-01.jpg]License クリエイティブ・コモンズ by-sa 3.0\nPhoto by Rs1421 / Modified by 新形貨物ターミナル\_a\f[height,default]\_q
+	テ１５：世界を繋ぐ鉄道「\_a[http://new-madogoya.doorblog.jp/]リオ・ストラトス連界鉄道\_a」標準塗色風の色です。
+	ラ０５：リスペクトして塗ってみた…
+	ラ０４：のはいいんだけど、線路の幅が違うとかなんとかで、アタシたちはあんまりいろんなところへ行けないんだって。
+	テ１１０：…線路の幅関係あったっけ…
+	テ１５：でも、私は標準軌に改造した例があるからなんとか。
+	ラ２１：こうなったら、アタシもフリーゲージ対応できるよう掛けあってくる！
+	テ１２：ちょっと姉さん、それとてつもない魔改造だから！
+	">>
+	return
+}
+
+//----------------------------------------------------------
+DressUp_1_46サンチ3連砲
+{
+	<<'
+	ラ０３：ティセ……なにそれ。背中のでっかいの。
+	テ１５：46cm砲です。
+	ラ０４：いや、そうじゃなくて、なんで鉄道車両が…
+	待ち無しテ１２０：あの「大和」が搭載していた、超巨大主砲です。
+	テ１５：これで、マルウェアも一撃爆散なのです♪
+	ラ：ぜったい、線路もまとめて吹っ飛ばすよね、それ。
+	'>>
+}
+
+//----------------------------------------------------------
+DressUp_1_90式艦対艦ミサイル
+{
+	<<'
+	ラ１００１：ティセ、なんかスカートのところに、ミサイルが…
+	テ１２０：90式艦対艦ミサイルです。
+	テ１５：これで、艦隊戦もばっちりです♪
+	ラ０４：艦隊……戦……？？？
+	'>>
+}
+
+//==========================================================
+
+//----------------------------------------------------------
+DressUp_0_サンタ帽
+{
+	if (month() == 12) && ( (day() == 24) || (day() == 25) ) {
+		<<"
+		テ１５ラ５１二人：メリークリスマス！
+		ラ０５：サンタさんだよ～！
+		テ：普段、サンタカラーだとか言われてるけど、この時だけは役に立つよね。
+		ラ：うん、帽子かぶれば済むもんね！
+		">>
+	}
+	else {
+		<<"
+		ラ０４：い、いや……
+		ラ：時期的にサンタさんとかいいのかな……？
+		テ１２０：元々サンタカラーだし、いいんじゃないの？
+		ラ０７：誰がサンタカラーだっ！！
+		">>
+	}
+}
+
+//----------------------------------------------------------
+DressUp_0_首輪
+{
+	<<"
+	ラ０２：く、首輪！なにこれ！
+	テ１１０：入換で馬車馬のように働けって事かしら…
+	ラ２１：ふん、アタシ達は馬なんかに負けないよッ！
+	テ１４：…いやいやいや。
+	テ：そこ張り合うところじゃないでしょう。
+	ラ５１：わんっ！
+	">>
+}
+DressUp_1_首輪
+{
+	<<"
+	テ１１：首輪……ですか。
+	テ１５５：わかりました、（ユーザー）区長さん。
+	テ：これからも、ずっと貴方のお側に。
+	ラ１００１：へー。それって、そんな意味だったんだ。
+	テ１００：……さあ？
+	ラ０４：さあって……
+	">>
+}
+
+//----------------------------------------------------------
+DressUp_0_ディスプレイ
+{
+	<<'
+	ラ１００１：多目的情報表示ディスプレイ…だって。
+	ラ：何だろこれ。
+	テ１２０：進路情報や、輸送障害の情報、運用変更など、視界内に役に立つ情報をリアルタイム表示する優れ物です。
+	テ１５：ついでに、敵の戦闘力も出ます。
+	ラ１３：それ、強い敵を見たら、ボンッ、って爆発するんじゃ…
+	テ：戦闘力表示は、用法用量を守って、正しくお使い下さい♪
+	ラ１４：やっぱり……？
+	'>>
+}
+DressUp_1_ディスプレイ
+{
+	DressUp_0_ディスプレイ
+}

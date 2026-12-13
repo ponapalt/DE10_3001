@@ -1,0 +1,6 @@
+charset,UTF-8
+type,ghost
+name,とらふぃっく☆とれいん
+directory,DE10_3001
+balloon.directory,freight
+balloon.source.directory,freight

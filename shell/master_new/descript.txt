@@ -1,0 +1,170 @@
+charset,Shift_JIS
+
+name,master (season 6-)
+type,shell
+
+sakura.balloon.offsetx,30
+sakura.balloon.offsety,-140
+kero.balloon.offsetx,30
+kero.balloon.offsety,80
+
+seriko.alignmenttodesktop,free
+
+//メニュー定義
+menu.background.bitmap.filename,misc/menu_background.png
+menu.background.alignment,lefttop
+
+menu.foreground.bitmap.filename,misc/menu_foreground.png
+menu.foreground.alignment,lefttop
+
+menu.sidebar.bitmap.filename,misc/menu_sidebar.png
+menu.sidebar.alignment,bottom
+
+menu.background.font.color.r,0
+menu.background.font.color.g,0
+menu.background.font.color.b,0
+
+menu.disable.font.color.r,133
+menu.disable.font.color.g,133
+menu.disable.font.color.b,161
+
+menu.foreground.font.color.r,255
+menu.foreground.font.color.g,255
+menu.foreground.font.color.b,255
+
+menu.separator.color.r,133
+menu.separator.color.g,133
+menu.separator.color.b,161
+
+
+//着せ替え定義
+//ラーシェ
+sakura.bindgroup0999999.name,外装色変更,DE10 3001|DE10基本色,misc/thumb_0_0.png
+sakura.bindgroup0999999.default,1
+sakura.bindgroup1000000.name,外装色変更,DE10 1152|きのくにシーサイド,misc/thumb_0_1.png
+sakura.bindgroup1000000.default,0
+sakura.bindgroup1010000.name,外装色変更,DE10 1104|嵯峨野観光鉄道,misc/thumb_0_2.png
+sakura.bindgroup1010000.default,0
+sakura.bindgroup1020000.name,外装色変更,DE10 1558|門司入換動車,misc/thumb_0_3.png
+sakura.bindgroup1020000.default,0
+sakura.bindgroup1030000.name,外装色変更,DE10 1733①|旧更新色,misc/thumb_0_4.png
+sakura.bindgroup1030000.default,0
+sakura.bindgroup1040000.name,外装色変更,DE10 1073|1代目新更新色,misc/thumb_0_5.png
+sakura.bindgroup1040000.default,0
+sakura.bindgroup1050000.name,外装色変更,DE11 2001|低騒音重入換機関車,misc/thumb_0_6.png
+sakura.bindgroup1050000.default,0
+sakura.bindgroup1060000.name,外装色変更,DE15 2516|DMV,misc/thumb_0_7.png
+sakura.bindgroup1060000.default,0
+sakura.bindgroup1070000.name,外装色変更,DE10 1660②|ノロッコ号,misc/thumb_0_8.png
+sakura.bindgroup1070000.default,0
+sakura.bindgroup1080000.name,外装色変更,DE10 1204|ノスタルジック・ビュー・トレイン,misc/thumb_0_9.png
+sakura.bindgroup1080000.default,0
+sakura.bindgroup1090000.name,外装色変更,DE10 1036|アイランドエクスプレス四国,misc/thumb_0_10.png
+sakura.bindgroup1090000.default,0
+sakura.bindgroup1100000.name,外装色変更,DE10 1131|パノラマライナーサザンクロス,misc/thumb_0_11.png
+sakura.bindgroup1100000.default,0
+sakura.bindgroup1110000.name,外装色変更,DE10 1755|特急有明・水前寺乗入,misc/thumb_0_12.png
+sakura.bindgroup1110000.default,0
+sakura.bindgroup1120000.name,外装色変更,DE10 1753|BSデジタル号,misc/thumb_0_13.png
+sakura.bindgroup1120000.default,0
+sakura.bindgroup1130000.name,外装色変更,DE10 1537|わたらせ渓谷鐡道,misc/thumb_0_14.png
+sakura.bindgroup1130000.default,0
+sakura.bindgroup1140000.name,外装色変更,DE10 1690|SL函館大沼号,misc/thumb_0_15.png
+sakura.bindgroup1140000.default,0
+sakura.bindgroup1150000.name,外装色変更,DE15 2510|SL冬の湿原号,misc/thumb_0_16.png
+sakura.bindgroup1150000.default,0
+sakura.bindgroup1160000.name,外装色変更,DE10 1701①|シルフィード,misc/thumb_0_17.png
+sakura.bindgroup1160000.default,0
+sakura.bindgroup1170000.name,外装色変更,DE10 1741|HEAT281,misc/thumb_0_18.png
+sakura.bindgroup1170000.default,0
+sakura.bindgroup1180000.name,外装色変更,DE10 1049①|米子入換機1,misc/thumb_0_19.png
+sakura.bindgroup1180000.default,0
+sakura.bindgroup1190000.name,外装色変更,DE10 1049②|米子入換機2,misc/thumb_0_200.png
+sakura.bindgroup1190000.default,0
+sakura.bindgroup1200000.name,外装色変更,DE15 1534|富良野・美瑛ノロッコ,misc/thumb_0_21.png
+sakura.bindgroup1200000.default,0
+sakura.bindgroup1210000.name,外装色変更,DE10 1014①|関西フレートサービス,misc/thumb_0_22.png
+sakura.bindgroup1210000.default,0
+sakura.bindgroup1220000.name,外装色変更,DE15 2558|奥出雲おろち号,misc/thumb_0_23.png
+sakura.bindgroup1220000.default,0
+sakura.bindgroup1230000.name,外装色変更,DE10 1756|ハイパーサルーン,misc/thumb_0_24.png
+sakura.bindgroup1230000.default,0
+sakura.bindgroup1240000.name,外装色変更,DE10 1705|旧型客車風,misc/thumb_0_25.png
+sakura.bindgroup1240000.default,0
+sakura.bindgroup1250000.name,外装色変更,DE10 1660①|旧ノロッコ,misc/thumb_0_26.png
+sakura.bindgroup1250000.default,0
+sakura.bindgroup1260000.name,外装色変更,DE10 1548|松任工場入換機,misc/thumb_0_27.png
+sakura.bindgroup1260000.default,0
+sakura.bindgroup1270000.name,外装色変更,DE-10 No.6|三井鉱山セメント田川工場専用線,misc/thumb_0_28.png
+sakura.bindgroup1270000.default,0
+sakura.bindgroup1280000.name,外装色変更,DE10 1511|JR貨物中央研修センター,misc/thumb_0_29.png
+sakura.bindgroup1280000.default,0
+sakura.bindgroup1290000.name,外装色変更,DE10 1733②|2代目新更新色,misc/thumb_0_300.png
+sakura.bindgroup1290000.default,0
+sakura.bindgroup1300000.name,外装色変更,DE10 1014②|真岡鐵道部品取り,misc/thumb_0_31.png
+sakura.bindgroup1300000.default,0
+sakura.bindgroup1310000.name,外装色変更,DE10 1206|ななつ星in現実,misc/thumb_0_32.png
+sakura.bindgroup1310000.default,0
+sakura.bindgroup1320000.name,外装色変更,DE10 1526|塩尻入換動車,misc/thumb_0_33.png
+sakura.bindgroup1320000.default,0
+sakura.bindgroup1330000.name,外装色変更,KMDE101|神岡鉄道,misc/thumb_0_34.png
+sakura.bindgroup1330000.default,0
+sakura.bindgroup1340000.name,外装色変更,TDE11 3|樽見鉄道,misc/thumb_0_35.png
+sakura.bindgroup1340000.default,0
+sakura.bindgroup1350000.name,外装色変更,TDE102|樽見鉄道,misc/thumb_0_36.png
+sakura.bindgroup1350000.default,0
+sakura.bindgroup1360000.name,外装色変更,TDE101|樽見鉄道,misc/thumb_0_37.png
+sakura.bindgroup1360000.default,0
+sakura.bindgroup1370000.name,外装色変更,DE65 2|新潟臨海鉄道,misc/thumb_0_38.png
+sakura.bindgroup1370000.default,0
+sakura.bindgroup1380000.name,外装色変更,DE10 1701②|シルフィードだったなにか,misc/thumb_0_39.png
+sakura.bindgroup1380000.default,0
+sakura.bindgroup1390000.name,外装色変更,DE10 1668|日本製紙岩国DE10,misc/thumb_0_400.png
+sakura.bindgroup1390000.default,0
+sakura.bindgroup1400000.name,外装色変更,DE15 1535|ふらの・びえいノロッコ2代目,misc/thumb_0_41.png
+sakura.bindgroup1400000.default,0
+
+sakura.bindgroup1960000.name,外装色変更,{創}京とれいん|阪急色,misc/thumb_0_X4.png
+sakura.bindgroup1960000.default,0
+sakura.bindgroup1970000.name,外装色変更,{創}HD300-901|HD300,misc/thumb_0_X3.png
+sakura.bindgroup1970000.default,0
+sakura.bindgroup1980000.name,外装色変更,{創}DF200 7000|ななつ星in九州,misc/thumb_0_X2.png
+sakura.bindgroup1980000.default,0
+sakura.bindgroup1990000.name,外装色変更,{創}EDL15 1001|RSCR EDL15,misc/thumb_0_X1.png
+sakura.bindgroup1990000.default,0
+
+sakura.menu,auto
+
+//ティセ
+kero.bindgroup1999999.name,外装色変更,DD16 303|DD16基本色,misc/thumb_1_0.png
+kero.bindgroup1999999.default,1
+kero.bindgroup2000000.name,外装色変更,DS-6|電気化学工業,misc/thumb_1_1.png
+kero.bindgroup2000000.default,0
+kero.bindgroup2010000.name,外装色変更,DD52 1|日本製紙岩国DD52,misc/thumb_1_2.png
+kero.bindgroup2010000.default,0
+kero.bindgroup2020000.name,外装色変更,DD16 26|苗穂1,misc/thumb_1_3.png
+kero.bindgroup2020000.default,0
+kero.bindgroup2030000.name,外装色変更,DD16 20②|大宮偽北斗星,misc/thumb_1_4.png
+kero.bindgroup2030000.default,0
+kero.bindgroup2040000.name,外装色変更,DD16 44②|苗穂3,misc/thumb_1_5.png
+kero.bindgroup2040000.default,0
+kero.bindgroup2050000.name,外装色変更,DD16 48|苗穂4,misc/thumb_1_6.png
+kero.bindgroup2050000.default,0
+kero.bindgroup2060000.name,外装色変更,DD16 44①|苗穂2,misc/thumb_1_7.png
+kero.bindgroup2060000.default,0
+kero.bindgroup2070000.name,外装色変更,DD16 36①|大宮緑北斗星,misc/thumb_1_8.png
+kero.bindgroup2070000.default,0
+kero.bindgroup2080000.name,外装色変更,DD16 36②|大宮赤,misc/thumb_1_9.png
+kero.bindgroup2080000.default,0
+kero.bindgroup2090000.name,外装色変更,DD16 20③|台湾高鉄入換機,misc/thumb_1_100.png
+kero.bindgroup2090000.default,0
+kero.bindgroup2100000.name,外装色変更,DD16 20①|大宮白・青,misc/thumb_1_11.png
+kero.bindgroup2100000.default,0
+
+//kero.bindgroup2980000.name,外装色変更,{創}京阪8000系|プレミアムカー,misc/thumb_1_X2.png
+//kero.bindgroup2980000.default,0
+kero.bindgroup2990000.name,外装色変更,{創}RSCR DDL16,misc/thumb_1_X1.png
+kero.bindgroup2990000.default,0
+
+kero.menu,auto
+

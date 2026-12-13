@@ -1,0 +1,26 @@
+# 作業環境のローカル設定
+/.claude/
+
+# SSP・SHIORI が実行時に作るファイル
+Thumbs.db
+ngm.dat
+*.bak
+*.spx
+*.log
+*.pdb
+updates.txt
+updates2.dau
+yaya_variable.cfg
+/ghost/master/ssp_shiori_log.txt
+/ghost/master/profile/
+/ghost/master/var/
+/ghost/master/tmp/
+/ghost/master/bs/
+/ghost/master/devkit-balloon-*/
+profile/
+
+# テスト用シェル(shell/master 以外)
+/shell/*
+!/shell/master/
+!/shell/master_new/
+!/shell/master_revocated/

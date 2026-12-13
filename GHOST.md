@@ -1,0 +1,96 @@
+# GHOST.md
+
+このゴーストに固有の情報です。AI エージェントは、作業の前に `AGENTS.md` とあわせて読みます。
+作者が自由に書き換えるファイルで、開発キットの更新（`tools/update-devkit.ps1`）で上書きされることはありません。
+
+## このゴーストについて
+
+- 名前（`ghost/master/descript.txt` の `name`）: とらふぃっく☆とれいん（`install.txt` の `directory`: `DE10_3001`）
+- キャラクター（`sakura.name` / `kero.name`）: ラーシェ（DE10 3001）/ ティセ（DD16 303）
+- 作者: [SSPBT/GL08]Team 仙台総合鉄道部
+- 配布先: http://3001.de10.moe/railway.html（`craftmanurl`）
+- ネットワーク更新の URL: http://ms.shillest.net/ghost/DE10_3001/（`descript.txt` の `homeurl` と `yaya_homeurl.txt` の `On_homeurl`）
+- 元にしたテンプレートやゴースト: YAYA ゴーストテンプレート「文」、かんたん文スクリプト「あやりりす」「あやりりす/EX」
+- バージョン管理: SVN（git ではない）
+- metainfo（Web アプリ向けのゴースト情報）: ルートの `.ukagaka/`（`descript.txt`、`icon.png`、`preview/sakura.png`・`kero.png`）。公開先は `http://ms.shillest.net/ghost/DE10_3001/.ukagaka/` で、`ghost/master/descript.txt` の `metainfo` に書いてある。UUID（`.ukagaka/descript.txt` の `uuid`）はこの URL から決まるので、URL を変えるときは計算し直す。`.narignore` に `/.ukagaka/` があり、nar とネットワーク更新（`updates2.dau`）には入らない。`preview/` はシェルの `surface0`（`\0`）と `surface10`（`\1`）を SSP で描いたもの。シェルの立ち絵を変えたら入れ替える。`icon.png` は `ghost/master/icon.ico`（16px）を 64px に拡大したもの。
+
+## ライセンス
+
+- `readme.txt` の「ゴースト著作権意識についての質問」のとおり（伺かの歴史的な形式）。
+  - 二次創作物の配布、追加シェル・バルーンの配布: ◎
+  - マスターシェル・バルーンを改変した物の配布: ○
+  - 18禁二次創作: △（R-18G 不可）
+  - 中身を改変した上でウェブ上で再配布: ×
+- 辞書・シェルとも、上の表のほかに個別の条件はない。
+
+## 辞書の構成
+
+- 読み込む辞書（`ghost/master/yaya.txt`）:
+  1. `include, system_config.txt`（`dicdir, system/yaya_base` と `yaya_config.txt`）
+  2. `include, lilith_config.txt`（`aya_lilith_config.dic`、`aya_lilith_ex_config.dic`、`dicdir, system/aya_lilith`）
+  3. `yaya_tips.txt`、`aya_battery.dic`、`yaya_homeurl.txt`、`yaya_word.txt`、`yaya_string.txt`、`yaya_aitalk.txt`、`yaya_bootend.txt`、`yaya_change.txt`、`yaya_mouse.txt`、`yaya_menu.txt`、`yaya_etc.txt`、`yaya_dressup.txt`、`yaya_anchor_lib.txt`、`yaya_anchor.txt`、`yaya_func.txt`
+- 緊急モード（`yaya_emerg.txt`）: `system_config.txt`、`yaya_homeurl.txt`、`yaya_emerg_dic.txt`
+- システム辞書: `ghost/master/system/`（yaya-dic。`yaya_base` と `aya_lilith`）。テンプレートの `ghost/master/dic/system/` ではない。各フォルダの `_loading_order.txt` で UTF-8 を指定して読み込んでいる。
+  - 以前は svn:externals（`ponapalt/yaya-dic`）だったが、いまはこのリポジトリに直接入っている。
+  - 上流 https://github.com/YAYA-shiori/yaya-dic の `c2e788f`（2026-10-29）に合わせてある。上流から持ってくるのは `.github/`・`.vscode/` を除いたファイル（`docs/` を含む）で、改行は上流のまま LF を保つ。
+
+## イベントと辞書ファイルの対応
+
+| ファイル | 主な中身 |
+|---|---|
+| `yaya_aitalk.txt` | ランダムトーク（鉄分レベル別の配列「新規追加ランダムトークレベル薄口／中濃／濃口」） |
+| `yaya_bootend.txt` | 起動・終了トーク、初回起動（起動メール、ヤード名・ユーザー名の入力）、着せ替えの紹介 |
+| `yaya_change.txt` | 切り替えトーク |
+| `yaya_mouse.txt` | なで反応など（`なでなで0Bust` 等）、OnMouseEnter / OnMouseLeave |
+| `yaya_menu.txt` | メニュー、名前の変更、トーク間隔、自己紹介 |
+| `yaya_etc.txt` | インストール、消滅、BIFF、ネットワーク更新、ヘッドライン、SNTP、nar 作成、Infocon など |
+| `yaya_dressup.txt` | 着せ替え（OnDressupChanged、サムネイルメニュー） |
+| `yaya_anchor_lib.txt` / `yaya_anchor.txt` | 用語解説アンカー |
+| `yaya_func.txt` | ネットワークツール（ping、tracert、DNS、whois、RAS） |
+| `yaya_string.txt` | On_username、ボタンのキャプション、メニュー画像などのリソース |
+| `yaya_word.txt` | 単語辞書 |
+| `yaya_tips.txt` | OnTranslateInternal の前処理・後処理、ツールチップ |
+| `aya_battery.dic` | バッテリー通知 |
+| `aya_lilith_config.dic` | あやりりすの設定（なで感度、日付イベント、名前入力の敬称） |
+| `aya_lilith_ex_config.dic` | あやりりす/EX の設定（話者ヘッダ、標準表情、サーフェス番号の変換） |
+
+新しいイベントに反応させるときに書く場所: `yaya_etc.txt`（`yaya.txt` のコメントでは「種々のイベント辞書」）
+
+## キャラクターとサーフェス
+
+| スコープ | キャラクター | 人物像（一人称、口調、性格） | 使えるサーフェス |
+|---|---|---|---|
+| `\0` | ラーシェ（DE10 3001、狼。ティセの姉） | 一人称「アタシ／あたし」。くだけた口調のボケ役。鉄道ネタ・ダジャレ好きで食いしん坊（軽油） | 0 素 / 1 恥 / 2 驚き / 3 えー / 4 落ち込み / 5 笑 / 6 目閉じ / 7 怒 / 9 恥怒 / 20 驚/紅有り / 21 驚姿勢で怒 / 40 落ち込み/紅有り / 41 ぐすん / 50 到着 / 51 笑身振り有 / 52 バグざんまい / 53 どぎまぎ / 54 後ろ見せ / 55 後ろ見せ/微笑 / 90 恥怒/紅なし / 1001 恥/紅なし |
+| `\1` | ティセ（DD16 303） | 一人称「私」。ラーシェを「姉さん」と呼ぶツッコミ役。古いトークは「〜よ／〜わよ」、新しいトークは「〜だよ」寄り | 10 素 / 11 恥 / 12 驚き / 13 えー / 14 落ち込み / 15 笑 / 16 目閉じ / 17 怒 / 100 素身振り有 / 110 恥(紅なし) / 120 説明(指) / 121 驚/紅有り / 122 驚姿勢で素 / 150 到着 / 151 畏まりました / 152 畏まりウインク / 155 笑/紅あり / 160 後ろ見せ / 161 後ろ見せ/紅有り / 170 おねむ |
+
+- 当たり判定（`surfaces.txt` の `collision`）: Head / Face / Bust / Skirt / AR / EarL / EarR。衣装によっては Tail もある。5000（起動メール）は全面が `email`
+- トークで使わないサーフェス: `shell/master/surfacetable.txt` の `__disabled` グループ（着せ替えなどのパーツ）
+
+## トークの書き方
+
+- あやりりす/EX の記法で書く。書き方の一覧は `ghost/master/system/aya_lilith/aya_lilith_ex.dic` 冒頭のコメントにある。
+  - `ラ０５：` は `\0` のサーフェス 5、`テ１４：` は `\1` のサーフェス 14。数字は全角
+  - 番号の変換（`aya_lilith_ex_config.dic`）: `\0` で 10〜19 は −10（`ラ１４` → 4）、`\1` で 0〜9 は +10（`テ０５` → 15）
+  - 表情を変えないときは `ラ：` や `ラ　　：`。同じ人の続きの行は `　　　：`
+  - 行頭の修飾: `待ち無し`、`クリック待ち` など。`＠設定：クイックセクション` などの設定行もある
+- ランダムトークは `<<' … '>>'`、それ以外は `<<" … ">>"`（`%()` が展開される）
+- ランダムトーク配列の先頭の要素は日付文字列（例 `'2024/12/18-1'`）。これをキーにして、新規追加のトークを優先して喋らせている。
+- 例:
+
+```
+<<'
+ラ０３：突込線はあるけど、ボケ線はないのって、問題だと思うんだ…
+テ１４：姉さんの頭のほうが問題よ。
+'>>
+```
+
+## 独自のルール
+
+- 文字コードと改行（AGENTS.md の「UTF-8・LF」より優先）
+  - `ghost/master` の辞書・設定、`shell/master`、`freight`、ルートの `install.txt` / `readme.txt` は UTF-8（BOM なし）・CRLF。CRLF を LF に変えない。
+  - 各 `descript.txt` / `install.txt` / `surfaces.txt` / `surfacetable.txt` の `charset` と、`yaya.txt` / `yaya_emerg.txt` の `charset.dic` は UTF-8。readme は `readme.charset,UTF-8`（ゴーストは `ghost/master/descript.txt`、バルーンは `freight/descript.txt`）。
+  - `ghost/master/kneel.txt`、`ghost/master/mop/*.txt`、`work/` は Shift_JIS のまま。
+  - `yaya_change.txt` の `OnMinamoSaveDataRead` は、ほかのゴーストのセーブデータを `FCHARSET(0)`（Shift_JIS）で読んでいる。これは読み込み先の都合なので変えない。
+- `shell/` は `shell/master` だけを扱う。それ以外のシェルは大量のテスト用なので触らない。
+- `ghost/master/system/` は編集しない。
+- `ghost/master/updates.txt` / `updates2.dau` は SSP が作るファイルなので、手で編集しない。

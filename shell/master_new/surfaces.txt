@@ -1,0 +1,2288 @@
+charset,Shift_JIS
+
+//******************************************************************************************
+//***************************************** ヘッダ *****************************************
+//******************************************************************************************
+
+descript
+{
+animation-sort,descend
+collision-sort,ascend
+version,1
+}
+
+kero.cursor
+{
+mousedown0,Skirt,system:hand
+mousedown1,Head,system:finger
+mouseup0,Skirt,system:hand
+mouseup1,Head,system:hand
+}
+
+sakura.cursor
+{
+mousedown0,Skirt,system:hand
+mousedown1,Skirt_Tail,system:arrow
+mousedown2,Head,system:finger
+mousedown3,EarL,system:grip
+mousedown4,EarR,system:grip
+mousedown5,Bust,system:grip
+mousedown6,AR,system:arrow
+mouseup0,Skirt,system:hand
+mouseup1,Skirt_Tail,system:arrow
+mouseup2,Head,system:hand
+mouseup3,EarL,system:hand
+mouseup4,EarR,system:hand
+mouseup5,Bust,system:hand
+mouseup6,AR,system:arrow
+}
+
+//******************************************************************************************
+//**************************************** 個別定義 ****************************************
+//******************************************************************************************
+
+surface0
+{
+element0,overlay,surface0000000.png,0,0
+
+animation100.interval,random,14
+animation100.pattern0,overlay,2000,90,147,96
+animation100.pattern1,overlay,2001,90,147,96
+animation100.pattern2,overlay,2000,90,147,96
+animation100.pattern3,overlay,-1,90,0,0
+
+animation110.interval,random,14
+animation110.pattern0,overlay,2000,90,147,96
+animation110.pattern1,overlay,2001,90,147,96
+animation110.pattern2,overlay,2000,90,147,96
+animation110.pattern3,overlay,-1,90,0,0
+animation110.pattern4,overlay,2000,90,147,96
+animation110.pattern5,overlay,2001,90,147,96
+animation110.pattern6,overlay,2000,90,147,96
+animation110.pattern7,overlay,-1,90,0,0
+
+animation200.interval,talk,2
+animation200.pattern0,overlay,3000,90,177,135
+animation200.pattern1,overlay,-1,90,0,0
+}
+
+surface1
+{
+element0,overlay,surface0000004.png,0,0
+element1,overlay,element0000001a.png,143,83
+element2,overlay,element0000001b.png,147,124
+
+animation100.interval,random,14
+animation100.pattern0,overlay,2002,90,145,93
+animation100.pattern1,overlay,2003,90,145,93
+animation100.pattern2,overlay,2002,90,145,93
+animation100.pattern3,overlay,-1,90,0,0
+
+animation200.interval,talk,2
+animation200.pattern0,overlay,3000,90,175,132
+animation200.pattern1,overlay,-1,90,0,0
+}
+
+surface2
+{
+element0,overlay,surface0000002.png,0,0
+
+animation100.interval,random,14
+animation100.pattern0,overlay,2000,50,148,125
+animation100.pattern1,overlay,2001,50,148,125
+animation100.pattern2,overlay,2000,50,148,125
+animation100.pattern3,overlay,-1,50,0,0
+
+animation110.interval,random,14
+animation110.pattern0,overlay,2000,40,148,125
+animation110.pattern1,overlay,2001,40,148,125
+animation110.pattern2,overlay,2000,40,148,125
+animation110.pattern3,overlay,-1,40,0,0
+animation110.pattern4,overlay,2000,40,148,125
+animation110.pattern5,overlay,2001,40,148,125
+animation110.pattern6,overlay,2000,40,148,125
+animation110.pattern7,overlay,-1,40,0,0
+
+animation200.interval,talk,2
+animation200.pattern0,overlay,3003,40,168,156
+animation200.pattern1,overlay,-1,90,0,0
+
+animation500.interval,always
+animation500.pattern0,overlay,9007,0,85,168
+animation500.pattern1,overlay,9008,300,85,168
+animation500.pattern2,overlay,9007,300,85,168
+}
+
+surface3
+{
+element0,overlay,surface0000003.png,0,0
+
+animation100.interval,random,14
+animation100.pattern0,overlay,2006,80,149,102
+animation100.pattern1,overlay,2007,80,149,102
+animation100.pattern2,overlay,2006,80,149,102
+animation100.pattern3,overlay,-1,80,0,0
+
+animation200.interval,talk,2
+animation200.pattern0,overlay,3004,90,172,142
+animation200.pattern1,overlay,-1,100,0,0
+}
+
+surface4
+{
+element0,overlay,surface0000004.png,0,0
+
+animation200.interval,talk,2
+animation200.pattern0,overlay,3006,90,170,133
+animation200.pattern1,overlay,-1,90,0,0
+
+animation500.interval,runonce
+animation500.pattern0,overlay,9006,100,200,118
+animation500.pattern1,overlay,9006,100,200,119
+animation500.pattern2,overlay,9006,100,200,120
+animation500.pattern3,overlay,9006,100,200,121
+animation500.pattern4,overlay,9006,100,200,122
+}
+
+surface5
+{
+element0,overlay,surface0000005.png,0,0
+
+animation200.interval,talk,2
+animation200.pattern0,overlay,3007,40,134,132
+animation200.pattern1,overlay,-1,90,0,0
+
+animation300.interval,always
+animation300.pattern0,overlay,9002,0,18,80
+animation300.pattern1,overlay,9003,400,18,80
+animation300.pattern2,overlay,9002,400,18,80
+}
+
+surface6
+{
+element0,overlay,surface0000000.png,0,0
+element1,overlay,element0000006.png,147,96
+element2,overlay,surface0003000,177,135
+
+animation200.interval,talk,2
+animation200.pattern0,overlay,3001,90,177,136
+animation200.pattern1,overlay,-1,100,0,0
+}
+
+surface7
+{
+element0,overlay,surface0000007.png,0,0
+
+animation100.interval,random,14
+animation100.pattern0,overlay,2000,80,134,96
+animation100.pattern1,overlay,2001,80,134,96
+animation100.pattern2,overlay,2000,80,134,96
+animation100.pattern3,overlay,-1,80,0,0
+
+animation200.interval,talk,2
+animation200.pattern0,overlay,3009,40,155,131
+animation200.pattern1,overlay,3010,40,155,131
+animation200.pattern2,overlay,-1,90,0,0
+
+animation300.interval,always
+animation300.pattern0,overlay,9009,0,143,13
+animation300.pattern1,overlay,9010,80,143,5
+animation300.pattern2,overlay,9011,80,136,4
+animation300.pattern3,overlay,9012,80,136,0
+animation300.pattern5,overlay,-1,400,0,0
+}
+
+surface9
+{
+element0,overlay,surface0000009.png,0,0
+element1,overlay,element0000008.png,128,125
+
+animation100.interval,random,14
+animation100.pattern0,overlay,2010,80,122,95
+animation100.pattern1,overlay,2011,80,122,95
+animation100.pattern2,overlay,2010,80,122,95
+animation100.pattern3,overlay,-1,80,0,0
+
+animation200.interval,talk,2
+animation200.pattern0,overlay,3011,40,120,136
+animation200.pattern1,overlay,-1,90,0,0
+}
+
+surface10
+{
+element0,overlay,surface0000010.png,0,0
+
+animation100.interval,random,14
+animation100.pattern0,overlay,2500,90,138,152
+animation100.pattern1,overlay,2501,90,138,152
+animation100.pattern2,overlay,2500,90,138,152
+animation100.pattern3,overlay,-1,90,0,0
+
+animation200.interval,talk,2
+animation200.pattern0,overlay,3500,40,166,194
+animation200.pattern1,overlay,-1,90,0,0
+}
+
+surface11
+{
+element0,overlay,surface0000011.png,0,0
+element1,overlay,element0000011.png,141,185
+
+animation100.interval,random,14
+animation100.pattern0,overlay,2502,90,141,161
+animation100.pattern1,overlay,2503,90,141,161
+animation100.pattern2,overlay,2502,90,141,161
+animation100.pattern3,overlay,-1,90,0,0
+
+animation200.interval,talk,2
+animation200.pattern0,overlay,3501,40,166,194
+animation200.pattern1,overlay,-1,90,0,0
+}
+
+surface12
+{
+element0,overlay,surface0000012.png,0,0
+
+animation100.interval,random,14
+animation100.pattern0,overlay,2504,90,144,149
+animation100.pattern1,overlay,2505,90,144,149
+animation100.pattern2,overlay,2504,90,144,149
+animation100.pattern3,overlay,-1,90,0,0
+
+animation110.interval,random,14
+animation110.pattern0,overlay,2504,40,144,149
+animation110.pattern1,overlay,2505,40,144,149
+animation110.pattern2,overlay,2504,40,144,149
+animation110.pattern3,overlay,-1,40,0,0
+animation110.pattern4,overlay,2504,40,144,149
+animation110.pattern5,overlay,2505,40,144,149
+animation110.pattern6,overlay,2504,40,144,149
+animation110.pattern7,overlay,-1,40,0,0
+
+animation200.interval,talk,2
+animation200.pattern0,overlay,3502,40,171,189
+animation200.pattern1,overlay,-1,90,0,0
+}
+
+surface13
+{
+element0,overlay,surface0000013.png,0,0
+
+animation100.interval,random,14
+animation100.pattern0,overlay,2517,90,136,163
+animation100.pattern1,overlay,2518,90,136,163
+animation100.pattern2,overlay,2517,90,136,163
+animation100.pattern3,overlay,-1,50,0,0
+
+animation110.interval,random,14
+animation110.pattern0,overlay,2517,50,136,163
+animation110.pattern1,overlay,2518,50,136,163
+animation110.pattern2,overlay,2517,50,136,163
+animation110.pattern3,overlay,-1,50,0,0
+animation110.pattern4,overlay,2517,50,136,163
+animation110.pattern5,overlay,2518,50,136,163
+animation110.pattern6,overlay,2517,50,136,163
+animation110.pattern7,overlay,-1,50,0,0
+
+animation200.interval,talk,2
+animation200.pattern0,overlay,3509,90,153,203
+animation200.pattern1,overlay,-1,90,0,0
+}
+
+surface14
+{
+element0,overlay,surface0000011.png,0,0
+element1,overlay,surface0002503.png,141,161
+
+animation100.interval,talk,2
+animation100.pattern0,overlay,3501,40,166,194
+animation100.pattern1,overlay,-1,90,0,0
+}
+
+surface15
+{
+element0,overlay,surface0000015.png,0,0
+
+animation200.interval,talk,2
+animation200.pattern0,overlay,3503,40,169,194
+animation200.pattern1,overlay,-1,90,0,0
+
+animation500.interval,always
+animation500.pattern0,overlay,9004,0,40,150
+animation500.pattern1,overlay,9005,200,40,150
+animation500.pattern2,overlay,9004,200,40,150
+}
+
+surface16
+{
+element0,overlay,surface0000010.png,0,0
+element1,overlay,element0000016.png,137,140
+
+animation200.interval,talk,2
+animation200.pattern0,overlay,3500,40,166,194
+animation200.pattern1,overlay,-1,90,0,0
+}
+
+surface17
+{
+element0,overlay,surface0000017.png,0,0
+
+animation100.interval,random,14
+animation100.pattern0,overlay,2506,60,123,165
+animation100.pattern1,overlay,2507,60,123,165
+animation100.pattern2,overlay,2506,60,123,165
+animation100.pattern3,overlay,-1,60,0,0
+
+animation200.interval,talk,2
+animation200.pattern0,overlay,3502,80,152,205
+animation200.pattern1,overlay,-1,80,0,0
+}
+
+surface20
+{
+element0,overlay,surface0000002.png,0,0
+element1,overlay,element0000001b.png,148,155
+
+animation100.interval,random,14
+animation100.pattern0,overlay,2000,90,148,125
+animation100.pattern1,overlay,2001,90,148,125
+animation100.pattern2,overlay,2000,90,148,125
+animation100.pattern3,overlay,-1,90,0,0
+
+animation110.interval,random,14
+animation110.pattern0,overlay,2000,70,148,125
+animation110.pattern1,overlay,2001,70,148,125
+animation110.pattern2,overlay,2000,70,148,125
+animation110.pattern3,overlay,-1,70,0,0
+animation110.pattern4,overlay,2000,70,148,125
+animation110.pattern5,overlay,2001,70,148,125
+animation110.pattern6,overlay,2000,70,148,125
+animation110.pattern7,overlay,-1,70,0,0
+
+animation200.interval,talk,2
+animation200.pattern0,overlay,3003,80,168,156
+animation200.pattern1,overlay,-1,90,0,0
+}
+
+surface21
+{
+element0,overlay,surface0000002.png,0,0
+element1,overlay,element0000021.png,148,110
+
+animation100.interval,random,14
+animation100.pattern0,overlay,2000,50,148,125
+animation100.pattern1,overlay,2001,50,148,125
+animation100.pattern2,overlay,2000,50,148,125
+animation100.pattern3,overlay,-1,50,0,0
+
+animation110.interval,random,14
+animation110.pattern0,overlay,2000,40,148,125
+animation110.pattern1,overlay,2001,40,148,125
+animation110.pattern2,overlay,2000,40,148,125
+animation110.pattern3,overlay,-1,40,0,0
+animation110.pattern4,overlay,2000,40,148,125
+animation110.pattern5,overlay,2001,40,148,125
+animation110.pattern6,overlay,2000,40,148,125
+animation110.pattern7,overlay,-1,40,0,0
+
+animation200.interval,talk,2
+animation200.pattern0,overlay,3003,80,168,156
+animation200.pattern1,overlay,-1,90,0,0
+}
+
+surface40
+{
+element0,overlay,surface0000004.png,0,0
+element1,overlay,element0000001b.png,147,124
+
+animation200.interval,talk,2
+animation200.pattern0,overlay,3006,90,170,133
+animation200.pattern1,overlay,-1,90,0,0
+}
+
+surface41
+{
+element0,overlay,surface0000004.png,0,0
+element1,overlay,element0000041.png,146,113
+
+animation200.interval,talk,2
+animation200.pattern0,overlay,3001,90,173,134
+animation200.pattern1,overlay,-1,90,0,0
+}
+
+surface50
+{
+element0,overlay,surface0000050.png,0,0
+
+animation100.interval,random,14
+animation100.pattern0,overlay,2013,80,94,114
+animation100.pattern1,overlay,2014,80,94,114
+animation100.pattern2,overlay,2013,80,94,114
+animation100.pattern3,overlay,-1,80,0,0
+
+animation200.interval,talk,2
+animation200.pattern0,overlay,3000,90,120,155
+animation200.pattern1,overlay,-1,90,0,0
+}
+
+surface51
+{
+element0,overlay,surface0000051.png,0,0
+
+animation100.interval,random,14
+animation100.pattern0,overlay,2015,90,133,92
+animation100.pattern1,overlay,2016,90,133,92
+animation100.pattern2,overlay,2015,90,133,92
+animation100.pattern3,overlay,-1,80,0,0
+
+animation200.interval,talk,2
+animation200.pattern0,overlay,3013,70,151,127
+animation200.pattern1,overlay,-1,70,0,0
+}
+
+surface52
+{
+element0,overlay,surface0000052.png,0,0
+
+animation100.interval,random,14
+animation100.pattern0,overlay,2017,90,181,98
+animation100.pattern1,overlay,2018,90,181,98
+animation100.pattern2,overlay,2017,90,181,98
+animation100.pattern3,overlay,-1,90,0,0
+
+animation200.interval,talk,2
+animation200.pattern0,overlay,3014,70,200,137
+animation200.pattern1,overlay,-1,70,0,0
+}
+
+surface53
+{
+element0,overlay,surface0000053.png,0,0
+
+animation100.interval,random,14
+animation100.pattern0,overlay,2019,90,184,94
+animation100.pattern1,overlay,2020,90,184,94
+animation100.pattern2,overlay,2019,90,184,94
+animation100.pattern3,overlay,-1,90,0,0
+
+animation200.interval,talk,2
+animation200.pattern0,overlay,3000,90,210,133
+animation200.pattern1,overlay,-1,90,0,0
+}
+
+surface54
+{
+element0,overlay,surface0000054.png,0,0
+
+animation200.interval,talk,2
+animation200.pattern0,overlay,3022,100,155,136
+animation200.pattern1,overlay,-1,100,0,0
+}
+
+surface55
+{
+element0,overlay,surface0000054.png,0,0
+element1,overlay,surface0003022.png,155,136
+
+animation200.interval,talk,2
+animation200.pattern0,overlay,3023,100,155,136
+animation200.pattern2,overlay,-1,150,0,0
+}
+
+surface54,55
+{
+animation100.interval,random,14
+animation100.pattern0,overlay,2021,90,140,95
+animation100.pattern1,overlay,2022,90,140,95
+animation100.pattern2,overlay,2021,90,140,95
+animation100.pattern3,overlay,-1,90,0,0
+}
+
+surface90
+{
+element0,overlay,surface0000009.png,0,0
+
+animation100.interval,random,14
+animation100.pattern0,overlay,2010,80,122,95
+animation100.pattern1,overlay,2011,80,122,95
+animation100.pattern2,overlay,2010,80,122,95
+animation100.pattern3,overlay,-1,80,0,0
+
+animation200.interval,talk,2
+animation200.pattern0,overlay,3011,40,120,136
+animation200.pattern1,overlay,-1,90,0,0
+}
+
+surface100
+{
+element0,overlay,surface0000100.png,0,0
+
+animation100.interval,random,14
+animation100.pattern0,overlay,2508,80,147,150
+animation100.pattern1,overlay,2509,80,147,150
+animation100.pattern2,overlay,2508,80,147,150
+animation100.pattern3,overlay,-1,80,0,0
+
+animation200.interval,talk,2
+animation200.pattern0,overlay,3022,90,167,191
+animation200.pattern1,overlay,-1,90,0,0
+}
+
+surface110
+{
+element0,overlay,surface0000011.png,0,0
+
+animation100.interval,random,14
+animation100.pattern0,overlay,2502,90,141,161
+animation100.pattern1,overlay,2503,90,141,161
+animation100.pattern2,overlay,2502,90,141,161
+animation100.pattern3,overlay,-1,90,0,0
+
+animation200.interval,talk,2
+animation200.pattern0,overlay,3501,40,166,194
+animation200.pattern1,overlay,-1,90,0,0
+}
+
+surface120
+{
+element0,overlay,surface0000120.png,0,0
+
+animation100.interval,random,14
+animation100.pattern0,overlay,2519,90,147,150
+animation100.pattern1,overlay,2509,90,147,150
+animation100.pattern2,overlay,2519,90,147,150
+animation100.pattern3,overlay,-1,90,0,0
+
+animation200.interval,talk,2
+animation200.pattern0,overlay,3022,90,167,191
+animation200.pattern1,overlay,-1,90,0,0
+}
+
+surface121
+{
+element0,overlay,surface0000012.png,0,0
+element1,overlay,element0000121.png,149,181
+
+animation100.interval,random,14
+animation100.pattern0,overlay,2504,90,144,149
+animation100.pattern1,overlay,2505,90,144,149
+animation100.pattern2,overlay,2504,90,144,149
+animation100.pattern3,overlay,-1,90,0,0
+
+animation110.interval,random,14
+animation110.pattern0,overlay,2504,40,144,149
+animation110.pattern1,overlay,2505,40,144,149
+animation110.pattern2,overlay,2504,40,144,149
+animation110.pattern3,overlay,-1,40,0,0
+animation110.pattern4,overlay,2504,40,144,149
+animation110.pattern5,overlay,2505,40,144,149
+animation110.pattern6,overlay,2504,40,144,149
+animation110.pattern7,overlay,-1,40,0,0
+
+animation200.interval,talk,2
+animation200.pattern0,overlay,3502,40,171,189
+animation200.pattern1,overlay,-1,90,0,0
+}
+
+surface122
+{
+element0,overlay,surface0000012.png,0,0
+element1,overlay,element0000122.png,144,133
+element2,overlay,surface0003502.png,171,189
+
+animation100.interval,random,14
+animation100.pattern0,overlay,2504,90,144,149
+animation100.pattern1,overlay,2505,90,144,149
+animation100.pattern2,overlay,2504,90,144,149
+animation100.pattern3,overlay,-1,90,0,0
+
+animation110.interval,random,14
+animation110.pattern0,overlay,2504,40,144,149
+animation110.pattern1,overlay,2505,40,144,149
+animation110.pattern2,overlay,2504,40,144,149
+animation110.pattern3,overlay,-1,40,0,0
+animation110.pattern4,overlay,2504,40,144,149
+animation110.pattern5,overlay,2505,40,144,149
+animation110.pattern6,overlay,2504,40,144,149
+animation110.pattern7,overlay,-1,40,0,0
+
+animation200.interval,talk,2
+animation200.pattern0,overlay,3501,40,170,190
+animation200.pattern1,overlay,-1,90,0,0
+}
+
+surface150
+{
+element0,overlay,surface0000150.png,0,0
+
+animation100.interval,random,14
+animation100.pattern0,overlay,2500,90,146,156
+animation100.pattern1,overlay,2501,90,146,156
+animation100.pattern2,overlay,2500,90,146,156
+animation100.pattern3,overlay,-1,90,0,0
+
+animation200.interval,talk,2
+animation200.pattern0,overlay,3507,90,172,195
+animation200.pattern1,overlay,-1,90,0,0
+}
+
+surface151
+{
+element0,overlay,surface0000151.png,0,0
+
+animation100.interval,random,14
+animation100.pattern0,overlay,2500,90,142,155
+animation100.pattern1,overlay,2501,90,142,155
+animation100.pattern2,overlay,2500,90,142,155
+animation100.pattern3,overlay,-1,90,0,0
+
+
+animation200.interval,talk,2
+animation200.pattern0,overlay,3503,90,170,198
+animation200.pattern1,overlay,-1,90,0,0
+}
+
+surface152
+{
+element0,overlay,surface0000151.png,0,0
+element1,overlay,element0000123.png,180,155
+
+animation200.interval,talk,2
+animation200.pattern0,overlay,3503,90,170,198
+animation200.pattern1,overlay,-1,90,0,0
+}
+
+surface155
+{
+element0,overlay,surface0000015.png,0,0
+element1,overlay,element0000121.png,147,184
+
+animation200.interval,talk,2
+animation200.pattern0,overlay,3503,40,169,194
+animation200.pattern1,overlay,-1,90,0,0
+
+animation500.interval,always
+animation500.pattern0,overlay,9004,0,40,150
+animation500.pattern1,overlay,9005,200,40,150
+animation500.pattern2,overlay,9004,200,40,150
+}
+
+surface160
+{
+element0,overlay,surface0000160.png,0,0
+}
+
+surface161
+{
+element0,overlay,surface0000160.png,0,0
+element1,overlay,element0000161.png,156,187
+}
+
+surface160,161
+{
+animation100.interval,random,14
+animation100.pattern0,overlay,2515,90,155,154
+animation100.pattern1,overlay,2516,90,155,154
+animation100.pattern2,overlay,2515,90,155,154
+animation100.pattern3,overlay,-1,90,0,0
+
+animation200.interval,talk,2
+animation200.pattern0,overlay,3510,40,174,200
+animation200.pattern1,overlay,-1,90,0,0
+}
+
+surface170
+{
+element0,overlay,surface0000170.png,0,0
+
+animation100.interval,random,14
+animation100.pattern0,overlay,2520,100,195,177
+animation100.pattern1,overlay,2521,100,195,177
+animation100.pattern2,overlay,2520,100,195,177
+animation100.pattern3,overlay,-1,100,0,0
+
+animation200.interval,talk,2
+animation200.pattern0,overlay,3511,90,175,199
+animation200.pattern1,overlay,-1,90,0,0
+}
+
+surface1001
+{
+element0,overlay,surface0000004.png,0,0
+element1,overlay,element0000001a.png,143,83
+
+animation100.interval,random,14
+animation100.pattern0,overlay,2002,90,145,93
+animation100.pattern1,overlay,2003,90,145,93
+animation100.pattern2,overlay,2002,90,145,93
+animation100.pattern3,overlay,-1,90,0,0
+
+animation200.interval,talk,2
+animation200.pattern0,overlay,3000,90,175,132
+animation200.pattern1,overlay,-1,90,0,0
+}
+
+surface5000
+{
+collision0,0,0,320,420,email
+}
+
+//******************************************************************************************
+//**************************************** 共通定義 ****************************************
+//******************************************************************************************
+
+//======================================== ラーシェ ========================================
+
+//-------------------- 0,6 ---------------------
+surface.append0,6
+{
+//---------- 当たり判定 ----------
+
+collisionex0,Head,poly,138,91,163,75,158,69,178,60,202,66,196,74,218,89,181,91
+collisionex1,Face,poly,149,114,159,98,173,113,189,120,182,94,208,109,210,132,184,149,152,137
+collisionex2,Bust,poly,159,200,161,159,213,160,217,200
+collisionex3,AR,poly,144,293,164,269,176,279,175,306,146,309
+collisionex4,AR,poly,195,283,208,272,226,293,227,308,196,310
+collisionex5,Skirt,poly,74,347,134,271,145,241,225,240,245,282,304,350,235,305,209,271,187,285,165,272
+collisionex6,EarL,poly,133,92,126,74,126,37,160,75
+collisionex7,EarR,poly,199,72,226,37,229,69,222,95
+
+//---------- 耳 ----------
+animation70.interval,random,20
+animation70.pattern0,replace,7000,0,190,35
+animation70.pattern1,overlay,-1,80,0,0
+
+animation71.interval,random,20
+animation71.pattern0,replace,7001,0,100,35
+animation71.pattern1,overlay,-1,80,0,0
+
+animation80.interval,never
+animation80.pattern0,replace,7000,0,190,35
+
+animation81.interval,never
+animation81.pattern0,replace,7001,0,100,35
+
+animation8900000.interval,runonce
+animation8900000.pattern0,interpolate,8900000,0,190,35
+
+//---------- 着せ替え ----------
+//---------- 車体色
+animation0999999.interval,bind
+animation0999999.pattern0,overlayfast,9999999,0,0,0
+animation1000000.interval,bind
+animation1000000.pattern0,overlayfast,1000000,0,0,0
+animation1010000.interval,bind
+animation1010000.pattern0,overlayfast,1010000,0,0,0
+animation1020000.interval,bind
+animation1020000.pattern0,overlayfast,1020000,0,0,0
+animation1030000.interval,bind
+animation1030000.pattern0,overlayfast,1030000,0,0,0
+animation1040000.interval,bind
+animation1040000.pattern0,overlayfast,1040000,0,0,0
+animation1050000.interval,bind
+animation1050000.pattern0,overlay,1050000,0,0,100,--clipping=(0,100,350,450)
+animation1050000.pattern1,overlay,1050000,0,150,50,--clipping=(150,50,190,90)
+animation1050000.pattern1,interpolate,1050000,0,190,50,--clipping=(190,50,225,90)
+animation1060000.interval,bind
+animation1060000.pattern0,overlayfast,1060000,0,0,0
+animation1070000.interval,bind
+animation1070000.pattern0,overlayfast,1070000,0,0,0
+animation1080000.interval,bind
+animation1080000.pattern0,overlayfast,1080000,0,0,0
+animation1090000.interval,bind
+animation1090000.pattern0,overlayfast,1090000,0,0,0
+animation1100000.interval,bind
+animation1100000.pattern0,overlayfast,1100000,0,0,0
+animation1110000.interval,bind
+animation1110000.pattern0,overlayfast,1110000,0,0,0
+animation1120000.interval,bind
+animation1120000.pattern0,overlayfast,1120000,0,0,0
+animation1130000.interval,bind
+animation1130000.pattern0,overlayfast,1130000,0,0,0
+animation1140000.interval,bind
+animation1140000.pattern0,overlayfast,1140000,0,0,0
+animation1150000.interval,bind
+animation1150000.pattern0,overlayfast,1150000,0,0,0
+animation1160000.interval,bind
+animation1160000.pattern0,overlayfast,1160000,0,0,0
+animation1170000.interval,bind
+animation1170000.pattern0,overlayfast,1170000,0,0,0
+animation1180000.interval,bind
+animation1180000.pattern0,overlayfast,1180000,0,0,0
+animation1190000.interval,bind
+animation1190000.pattern0,overlayfast,1190000,0,0,0
+animation1200000.interval,bind
+animation1200000.pattern0,overlayfast,1200000,0,0,0
+animation1210000.interval,bind
+animation1210000.pattern0,overlayfast,1210000,0,0,0
+animation1220000.interval,bind
+animation1220000.pattern0,overlayfast,1220000,0,0,0
+animation1230000.interval,bind
+animation1230000.pattern0,overlayfast,1230000,0,0,0
+animation1240000.interval,bind
+animation1240000.pattern0,overlayfast,1240000,0,0,0
+animation1250000.interval,bind
+animation1250000.pattern0,overlayfast,1250000,0,0,0
+animation1260000.interval,bind
+animation1260000.pattern0,overlayfast,1260000,0,0,0
+animation1270000.interval,bind
+animation1270000.pattern0,overlayfast,1270000,0,0,0
+animation1280000.interval,bind
+animation1280000.pattern0,overlayfast,1280000,0,0,0
+animation1290000.interval,bind
+animation1290000.pattern0,overlayfast,1290000,0,0,0
+animation1300000.interval,bind
+animation1300000.pattern0,overlayfast,1300000,0,0,0
+animation1310000.interval,bind
+animation1310000.pattern0,overlayfast,1310000,0,0,0
+animation1320000.interval,bind
+animation1320000.pattern0,overlayfast,1320000,0,0,0
+animation1330000.interval,bind
+animation1330000.pattern0,overlayfast,1330000,0,0,0
+animation1340000.interval,bind
+animation1340000.pattern0,overlayfast,1340000,0,0,0
+animation1350000.interval,bind
+animation1350000.pattern0,overlayfast,1350000,0,0,0
+animation1360000.interval,bind
+animation1360000.pattern0,overlayfast,1360000,0,0,0
+animation1370000.interval,bind
+animation1370000.pattern0,overlayfast,1370000,0,0,0
+animation1380000.interval,bind
+animation1380000.pattern0,overlayfast,1380000,0,0,0
+animation1390000.interval,bind
+animation1390000.pattern0,overlayfast,1390000,0,0,0
+animation1400000.interval,bind
+animation1400000.pattern0,overlayfast,1400000,0,0,0
+
+animation1960000.interval,bind
+animation1960000.pattern0,overlayfast,1960000,0,0,0
+animation1970000.interval,bind
+animation1970000.pattern0,overlayfast,1970000,0,0,0
+animation1980000.interval,bind
+animation1980000.pattern0,overlayfast,1980000,0,0,0
+animation1990000.interval,bind
+animation1990000.pattern0,overlayfast,1990000,0,0,0
+
+//---------- メガネ
+
+
+//---------- サンタ帽、ヘルメット
+
+
+//---------- 首輪
+
+
+//---------- アンテナ
+
+//---------- 腕章
+
+
+//---------- 艦砲
+
+
+//---------- 爆装
+
+}
+
+//-------------------- 1,1001,4,40,41 ---------------------
+surface.append1,4,40,41,1001
+{
+//---------- 当たり判定 ----------
+collision0,160,57,195,94,Head
+collision1,143,94,214,141,Face
+collision2,156,169,205,223,Bust
+collision3,149,266,180,300,AR
+collision4,155,236,192,282,Skirt
+collision5,102,68,162,93,EarL
+collision6,197,64,261,97,EarR
+
+//---------- 耳 ----------
+animation70.interval,random,20
+animation70.pattern0,replace,7002,0,216,69
+animation70.pattern1,replace,-1,80,0,0
+
+animation71.interval,random,20
+animation71.pattern0,replace,7003,0,95,68
+animation71.pattern1,replace,-1,80,0,0
+
+animation80.interval,never
+animation80.pattern0,replace,7002,0,216,69
+
+animation81.interval,never
+animation81.pattern0,replace,7003,0,95,68
+
+//---------- 着せ替え ----------
+//---------- 車体色
+//---------- メガネ
+
+//---------- サンタ帽、ヘルメット
+
+//---------- 首輪
+
+//---------- アンテナ
+
+//---------- 腕章
+
+//---------- 艦砲
+
+//---------- 爆装
+
+}
+
+
+surface.append2,20
+{
+//---------- 耳 ----------
+animation70.interval,random,20
+animation70.pattern0,replace,7004,0,194,59
+animation70.pattern1,overlay,-1,60,0,0
+
+animation71.interval,random,20
+animation71.pattern0,replace,7005,0,109,55
+animation71.pattern1,overlay,-1,60,0,0
+
+animation80.interval,never
+animation80.pattern0,replace,7004,0,194,59
+
+animation81.interval,never
+animation81.pattern0,replace,7005,0,109,55
+}
+
+surface.append21
+{
+//---------- 耳 ----------
+animation70.interval,random,20
+animation70.pattern0,replace,7006,0,194,59
+animation70.pattern1,overlay,-1,60,0,0
+
+animation71.interval,random,20
+animation71.pattern0,replace,7007,0,109,55
+animation71.pattern1,overlay,-1,60,0,0
+
+animation80.interval,never
+animation80.pattern0,replace,7006,0,194,59
+
+animation81.interval,never
+animation81.pattern0,replace,7007,0,109,55
+}
+
+surface.append2,20,21
+{
+//---------- 当たり判定 ----------
+collision0,162,96,197,123,Haed
+collision1,147,123,215,171,Face
+collision2,139,280,174,305,AR
+collision3,198,282,230,303,AR
+collision4,151,245,218,287,Skirt
+collision5,129,60,163,122,EarL
+collision6,198,61,231,123,EarR
+
+//---------- 耳 ----------
+animation8900000.interval,runonce
+animation8900000.pattern0,interpolate,8900002,0,194,59
+
+//---------- しっぽ ----------
+animation400.interval,runonce
+animation400.pattern0,overlay,9100,60,58,260
+animation400.pattern1,overlay,9101,60,51,249
+animation400.pattern2,overlay,9100,60,58,260
+animation400.pattern3,overlay,-1,60,0,0
+
+animation410.interval,random,20
+animation410.pattern0,overlay,9100,60,58,260
+animation410.pattern1,overlay,9101,60,51,249
+animation410.pattern2,overlay,9100,60,58,260
+animation410.pattern3,overlay,-1,60,0,0
+
+//---------- 着せ替え ----------
+//---------- 車体色
+animation0999999.interval,bind
+animation0999999.pattern0,overlayfast,9999999,0,0,0
+
+animation1050000.interval,bind
+animation1050000.pattern0,overlay,1050020,0,0,140,--clipping=(0,140,350,450)
+animation1050000.pattern1,overlay,1050020,0,150,70,--clipping=(150,70,194,110)
+animation1050000.pattern1,interpolate,1050020,0,194,70,--clipping=(194,70,230,110)
+
+//---------- メガネ
+
+//---------- サンタ帽、ヘルメット
+
+//---------- 首輪
+
+//---------- アンテナ
+
+//---------- 腕章
+
+//---------- 艦砲
+
+//---------- 爆装
+
+}
+
+surface.append3
+{
+//---------- 当たり判定 ----------
+collision0,158,69,199,97,Head
+collision1,150,97,212,153,Face
+collision2,165,164,209,208,Bust
+collision3,147,279,181,307,AR
+collision4,197,277,227,308,AR
+collision5,157,248,217,285,Skirt
+collision6,104,65,158,105,EarL
+collision7,201,64,252,103,EarR
+
+//---------- 耳 ----------
+animation70.interval,random,20
+animation70.pattern0,replace,7008,0,215,72
+animation70.pattern1,overlay,-1,60,0,0
+
+animation71.interval,random,20
+animation71.pattern0,replace,7009,0,95,73
+animation71.pattern1,overlay,-1,60,0,0
+
+animation80.interval,never
+animation80.pattern0,replace,7008,0,215,72
+
+animation81.interval,never
+animation81.pattern0,replace,7009,0,95,73
+
+//---------- しっぽ ----------
+animation400.interval,sometimes
+animation400.pattern0,overlay,9102,80,231,253
+animation400.pattern1,overlay,9103,80,233,253
+animation400.pattern2,overlay,-1,80,0,0
+
+//---------- 着せ替え ----------
+//---------- 車体色
+animation0999999.interval,bind
+animation0999999.pattern0,overlayfast,9999999,0,0,0
+
+animation1050000.interval,bind
+animation1050000.pattern0,overlay,1050030,0,0,100,--clipping=(0,100,350,450)
+animation1050000.pattern1,overlay,1050030,0,150,50,--clipping=(150,50,190,90)
+animation1050000.pattern1,interpolate,1050030,0,190,50,--clipping=(190,50,225,90)
+
+
+//---------- メガネ
+
+//---------- サンタ帽、ヘルメット
+
+//---------- 首輪
+
+//---------- アンテナ
+
+//---------- 腕章
+
+//---------- 艦砲
+
+//---------- 爆装
+
+}
+
+surface.append5
+{
+//---------- 当たり判定 ----------
+collision0,123,68,151,103,Haed
+collision1,115,98,179,143,Face
+collision2,132,161,172,209,Bust
+collision3,125,277,157,310,AR
+collision4,165,278,202,313,AR
+collision5,128,236,185,285,Skirt
+collision6,73,51,123,92,EarL
+collision7,145,32,185,104,EarR
+
+//---------- 耳 ----------
+animation70.interval,random,20
+animation70.pattern0,replace,7010,0,144,28
+animation70.pattern1,overlay,-1,80,0,0
+
+animation71.interval,random,20
+animation71.pattern0,replace,7011,0,64,51
+animation71.pattern1,overlay,-1,80,0,0
+
+animation80.interval,never
+animation80.pattern0,replace,7010,0,144,28
+
+animation81.interval,never
+animation81.pattern0,replace,7011,0,64,51
+
+//---------- しっぽ ----------
+animation400.interval,sometimes
+animation400.pattern0,overlay,9104,50,203,260
+animation400.pattern1,overlay,9105,50,200,255
+animation400.pattern2,overlay,9104,100,203,260
+animation400.pattern3,overlay,-1,50,0,0
+animation400.pattern4,overlay,9108,50,163,373
+animation400.pattern5,overlay,-1,50,0,0
+animation400.pattern6,overlay,9106,50,29,360
+animation400.pattern7,overlay,9107,50,30,257
+animation400.pattern8,overlay,9106,100,29,360
+animation400.pattern9,overlay,-1,50,0,0
+animation400.pattern10,overlay,9108,50,163,373
+animation400.pattern11,overlay,-1,50,0,0
+animation400.pattern12,overlay,9104,50,203,260
+animation400.pattern13,overlay,9105,50,200,255
+animation400.pattern14,overlay,9104,100,203,260
+animation400.pattern15,overlay,-1,50,0,0
+animation400.pattern16,overlay,9108,50,163,373
+animation400.pattern17,overlay,-1,50,0,0
+animation400.pattern18,overlay,9106,50,29,360
+animation400.pattern19,overlay,9107,50,30,257
+animation400.pattern20,overlay,9106,100,29,360
+animation400.pattern21,overlay,-1,50,0,0
+animation400.pattern22,overlay,9108,50,163,373
+animation400.pattern23,overlay,-1,50,0,0
+
+//---------- 着せ替え ----------
+//---------- 車体色
+
+//---------- メガネ
+
+//---------- サンタ帽
+
+//---------- 首輪
+
+//---------- アンテナ
+
+//---------- 腕章
+
+//---------- 艦砲
+
+//---------- 爆装
+
+}
+
+surface.append7
+{
+//---------- 当たり判定 ----------
+collision0,149,64,182,95,Head
+collision1,135,94,199,143,Face
+collision2,148,160,202,208,Bust
+collision3,134,271,167,310,AR
+collision4,183,272,218,307,AR
+collision5,139,230,205,279,Skirt
+collision6,88,58,148,95,EarL
+collision7,184,55,248,99,EarR
+
+//---------- 耳 ----------
+animation70.interval,random,20
+animation70.pattern0,replace,7012,0,180,55
+animation70.pattern1,overlay,-1,80,0,0
+
+animation71.interval,random,20
+animation71.pattern0,replace,7013,0,80,60
+animation71.pattern1,overlay,-1,80,0,0
+
+animation80.interval,never
+animation80.pattern0,replace,7012,0,180,55
+
+animation81.interval,never
+animation81.pattern0,replace,7013,0,80,60
+
+//---------- しっぽ ----------
+animation400.interval,random,20
+animation400.pattern1,overlay,9109,0,237,275
+animation400.pattern2,overlay,9110,100,238,267
+animation400.pattern3,overlay,-1,100,0,0
+
+//---------- 着せ替え ----------
+//---------- 車体色
+
+//---------- メガネ
+
+//---------- サンタ帽、ヘルメット
+
+//---------- 首輪
+
+//---------- アンテナ
+
+//---------- 腕章
+
+//---------- 艦砲
+
+//---------- 爆装
+
+}
+
+surface.append9,90
+{
+//---------- 当たり判定 ----------
+collision0,98,66,200,94,Head
+collision1,111,95,161,144,Face
+collision2,130,271,170,308,AR
+collision3,121,239,142,280,Skirt
+collision4,129,31,144,73,EarL
+collision5,147,25,170,74,EarR
+
+//---------- 耳 ----------
+animation70.interval,random,20
+animation70.pattern0,replace,7015,0,117,25
+animation70.pattern1,overlay,-1,80,0,0
+
+//animation71.interval,random,20
+//animation71.pattern0,replace,7015,0,117,25
+//animation71.pattern1,overlay,-1,80,0,0
+
+animation80.interval,never
+animation80.pattern1,replace,7015,0,117,25
+
+animation81.interval,never
+animation81.pattern0,replace,7015,0,117,25
+
+//---------- しっぽ ----------
+animation400.interval,runonce
+animation400.pattern0,overlay,9111,0,191,236
+animation400.pattern1,overlay,9113,110,192,243
+animation400.pattern2,overlay,9112,110,194,233
+animation400.pattern3,overlay,9111,110,191,236
+animation400.pattern4,start,410
+animation400.pattern5,overlay,-1,110,0,0
+
+animation410.interval,random,20
+animation410.pattern0,overlay,9111,110,191,236
+animation410.pattern1,overlay,9113,110,192,243
+animation410.pattern2,overlay,9112,110,194,233
+animation410.pattern3,overlay,9111,110,191,236
+
+//---------- 着せ替え ----------
+//---------- 車体色
+
+//---------- メガネ
+
+//---------- サンタ帽、ヘルメット
+
+//---------- 首輪
+
+//---------- アンテナ
+
+//---------- 腕章
+
+//---------- 艦砲
+
+//---------- 爆装
+
+}
+
+surface.append50
+{
+//---------- 当たり判定 ----------
+collision0,104,77,145,118,Head
+collision1,94,116,156,165,Face
+collision2,125,175,154,236,Bust
+collision3,115,286,159,321,AR
+collision4,118,241,183,301,Skirt
+collision5,67,67,114,109,EarL
+collision6,130,43,174,119,EarR
+
+//---------- 耳 ----------
+animation70.interval,random,20
+animation70.pattern0,replace,7017,0,124,42
+animation70.pattern1,overlay,-1,80,0,0
+
+animation71.interval,random,20
+animation71.pattern0,replace,7018,0,58,65
+animation71.pattern1,overlay,-1,80,0,0
+
+animation80.interval,never
+animation80.pattern0,replace,7017,0,124,42
+
+animation81.interval,never
+animation81.pattern0,replace,7018,0,58,65
+
+//---------- しっぽ ----------
+animation400.interval,runonce
+animation400.pattern0,overlay,9116,0,204,262
+animation400.pattern1,overlay,9115,90,204,261
+animation400.pattern2,overlay,9114,90,201,231
+animation400.pattern3,overlay,9115,100,204,261
+animation400.pattern4,overlay,9116,90,204,262
+animation400.pattern5,overlay,-1,90,0,0
+
+//---------- 着せ替え ----------
+//---------- 車体色
+
+//---------- メガネ
+
+//---------- サンタ帽、ヘルメット
+
+//---------- 首輪
+
+//---------- アンテナ
+
+//---------- 腕章
+
+//---------- 艦砲
+
+//---------- 爆装
+
+}
+
+surface.append51
+{
+//---------- 当たり判定 ----------
+collision0,135,65,192,93,Head
+collision1,132,94,198,138,Face
+collision2,139,153,192,195,Bust
+collision3,115,263,151,297,AR
+collision4,169,261,201,298,AR
+collision5,115,228,207,274,Skirt
+collision6,107,39,146,88,EarL
+collision7,185,56,233,100,EarR
+
+//---------- 耳 ----------
+animation70.interval,random,20
+animation70.pattern0,replace,7019,0,180,55
+animation70.pattern1,overlay,-1,80,0,0
+
+animation71.interval,random,20
+animation71.pattern0,replace,7020,0,90,35
+animation71.pattern1,overlay,-1,80,0,0
+
+animation80.interval,never
+animation80.pattern0,replace,7019,0,180,55
+
+animation81.interval,never
+animation81.pattern0,replace,7020,0,90,35
+
+//---------- しっぽ ----------
+animation400.interval,random,20
+animation400.pattern0,overlay,9117,0,264,355
+animation400.pattern1,overlay,9118,70,205,234
+animation400.pattern2,overlay,9119,70,200,201
+animation400.pattern3,overlay,9118,130,205,234
+animation400.pattern4,overlay,9117,70,264,355
+animation400.pattern5,overlay,-1,70,0,0
+
+animation410.interval,random,20
+animation410.pattern0,overlay,9117,0,264,355
+animation410.pattern1,overlay,9118,70,205,234
+animation410.pattern2,overlay,9119,70,200,201
+animation410.pattern3,overlay,9118,130,205,234
+animation410.pattern4,overlay,9117,70,264,355
+animation410.pattern5,overlay,-1,70,0,0
+animation410.pattern6,overlay,9117,200,264,355
+animation410.pattern7,overlay,9118,70,205,234
+animation410.pattern8,overlay,9119,70,200,201
+animation410.pattern9,overlay,9118,130,205,234
+animation410.pattern10,overlay,9117,70,264,355
+animation410.pattern11,overlay,-1,70,0,0
+
+//---------- 着せ替え ----------
+//---------- 車体色
+
+//---------- メガネ
+
+//---------- サンタ帽、ヘルメット
+
+//---------- 首輪
+
+//---------- アンテナ
+
+//---------- 腕章
+
+//---------- 艦砲
+
+//---------- 爆装
+
+}
+
+surface.append52
+{
+//---------- 当たり判定 ----------
+collision0,185,67,238,100,Head
+collision1,180,104,241,148,Face
+collision2,180,157,228,204,Bust
+collision3,172,269,231,309,AR
+collision4,161,227,245,275,Skirt
+collision5,169,29,205,88,EarL
+collision6,220,27,263,97,EarR
+
+//---------- 耳 ----------
+animation70.interval,random,20
+animation70.pattern0,replace,7021,0,215,20
+animation70.pattern1,overlay,-1,80,0,0
+
+animation71.interval,random,20
+animation71.pattern0,replace,7022,0,150,25
+animation71.pattern1,overlay,-1,80,0,0
+
+animation80.interval,never
+animation80.pattern0,replace,7021,0,215,20
+
+animation81.interval,never
+animation81.pattern0,replace,7022,0,150,25
+
+//---------- しっぽ ----------
+animation400.interval,random,20
+animation400.pattern0,overlay,9130,0,250,257
+animation400.pattern1,overlay,9128,90,231,227
+animation400.pattern2,overlay,9129,90,265,304
+animation400.pattern3,overlay,-1,90,0,0
+
+animation410.interval,random,20
+animation410.pattern0,overlay,9130,0,250,257
+animation410.pattern1,overlay,9128,70,231,227
+animation410.pattern2,overlay,9129,70,265,304
+animation410.pattern3,overlay,-1,70,0,0
+animation410.pattern4,overlay,9130,300,250,257
+animation410.pattern5,overlay,9128,70,231,227
+animation410.pattern6,overlay,9129,70,265,304
+animation410.pattern7,overlay,-1,70,0,0
+
+//---------- 着せ替え ----------
+//---------- 車体色
+
+//---------- メガネ
+
+//---------- サンタ帽、ヘルメット
+
+//---------- 首輪
+
+//---------- アンテナ
+
+//---------- 腕章
+
+//---------- 艦砲
+
+//---------- 爆装
+
+}
+
+surface.append53
+{
+//---------- 当たり判定 ----------
+collision0,185,65,237,100,Head
+collision1,186,99,246,144,Face
+collision2,202,151,237,201,Bust
+collision3,177,267,233,301,AR
+collision4,175,233,249,281,Skirt
+collision5,152,45,192,94,EarL
+collision6,211,24,253,94,EarR
+
+//---------- 耳 ----------
+animation70.interval,random,20
+animation70.pattern0,replace,7023,0,210,20
+animation70.pattern1,overlay,-1,80,0,0
+
+animation71.interval,random,20
+animation71.pattern0,replace,7024,0,140,45
+animation71.pattern1,overlay,-1,80,0,0
+
+animation80.interval,never
+animation80.pattern0,replace,7023,0,210,20
+
+animation81.interval,never
+animation81.pattern0,replace,7024,0,140,45
+
+//---------- しっぽ ----------
+animation400.interval,random,20
+animation400.pattern0,overlay,9131,0,264,255
+animation400.pattern1,overlay,9132,70,269,263
+animation400.pattern2,overlay,9133,70,312,325
+animation400.pattern3,overlay,-1,70,0,0
+
+animation410.interval,random,20
+animation410.pattern0,overlay,9131,0,264,255
+animation410.pattern1,overlay,9132,70,269,263
+animation410.pattern2,overlay,9133,70,312,325
+animation410.pattern3,overlay,-1,70,0,0
+animation410.pattern4,overlay,9131,500,264,255
+animation410.pattern5,overlay,9132,70,269,263
+animation410.pattern6,overlay,9133,70,312,325
+animation410.pattern7,overlay,-1,70,0,0
+
+//---------- 着せ替え ----------
+//---------- 車体色
+
+//---------- メガネ
+
+//---------- サンタ帽、ヘルメット
+
+//---------- 首輪
+
+//---------- アンテナ
+
+//---------- 腕章
+
+//---------- 艦砲
+
+//---------- 爆装
+
+}
+
+surface.append54,55
+{
+//---------- 当たり判定 ----------
+collision0,144,67,195,100,Head
+collision1,137,101,197,146,Face
+collision2,87,315,272,392,Skirt
+collision3,124,30,159,87,EarL
+collision4,183,27,217,103,EarR
+
+//---------- 耳 ----------
+animation70.interval,random,20
+animation70.pattern0,replace,7025,0,175,20
+animation70.pattern1,overlay,-1,80,0,0
+
+animation71.interval,random,20
+animation71.pattern0,replace,7026,0,110,25
+animation71.pattern1,overlay,-1,80,0,0
+
+animation80.interval,never
+animation80.pattern0,replace,7025,0,175,20
+
+animation81.interval,never
+animation81.pattern0,replace,7026,0,110,25
+
+//---------- 車体色
+
+//---------- しっぽ ----------
+animation99400.interval,runonce
+animation99400.pattern0,overlay,9134,0,138,233
+animation99400.pattern1,overlay,9135,80,138,233
+animation99400.pattern2,overlay,9136,150,138,233
+animation99400.pattern3,overlay,9137,80,138,233
+animation99400.pattern4,overlay,9138,80,138,233
+animation99400.pattern5,overlay,9134,150,138,233
+animation99400.pattern6,start,99410
+animation99400.pattern7,overlay,-1,10,0,0
+
+animation99410.interval,random,20
+animation99410.pattern0,overlay,9134,0,138,233
+animation99410.pattern1,overlay,9135,80,138,233
+animation99410.pattern2,overlay,9136,150,138,233
+animation99410.pattern3,overlay,9137,80,138,233
+animation99410.pattern4,overlay,9138,80,138,233
+animation99410.pattern5,overlay,9134,150,138,233
+
+//---------- メガネ
+
+//---------- サンタ帽、ヘルメット
+
+//---------- 首輪
+
+//---------- アンテナ
+
+//---------- 腕章
+
+//---------- 艦砲
+
+//---------- 爆装
+
+}
+
+//======================================== ティセ ========================================
+surface.append10,16
+{
+//---------- 当たり判定 ----------
+collision0,136,119,201,152,Head
+collision1,136,153,202,200,Face
+collision2,85,295,259,406,Skirt
+collision3,128,85,155,140,EarL
+collision4,187,83,216,151,EarR
+
+//---------- 耳 ----------
+animation70.interval,random,20
+animation70.pattern0,replace,7500,0,175,75
+animation70.pattern1,overlay,-1,80,0,0
+
+animation71.interval,random,20
+animation71.pattern0,replace,7501,0,105,80
+animation71.pattern1,overlay,-1,80,0,0
+
+animation80.interval,never
+animation80.pattern0,replace,7500,0,175,75
+
+animation81.interval,never
+animation81.pattern0,replace,7501,0,105,80
+
+//---------- 着せ替え ----------
+//---------- 車体色
+animation1999999.interval,bind
+animation1999999.pattern0,overlayfast,9999999,0,0,0
+animation2000000.interval,bind
+animation2000000.pattern0,overlayfast,2000010,0,0,0
+animation2010000.interval,bind
+animation2010000.pattern0,overlayfast,2010010,0,0,0
+animation2020000.interval,bind
+animation2020000.pattern0,overlayfast,2020010,0,0,0
+animation2030000.interval,bind
+animation2030000.pattern0,overlayfast,2030010,0,0,0
+animation2040000.interval,bind
+animation2040000.pattern0,overlayfast,2040010,0,0,0
+animation2050000.interval,bind
+animation2050000.pattern0,overlayfast,2050010,0,0,0
+animation2060000.interval,bind
+animation2060000.pattern0,overlayfast,2060010,0,0,0
+animation2070000.interval,bind
+animation2070000.pattern0,overlayfast,2070010,0,0,0
+animation2080000.interval,bind
+animation2080000.pattern0,overlayfast,2080010,0,0,0
+animation2090000.interval,bind
+animation2090000.pattern0,overlayfast,2090010,0,0,0
+animation2100000.interval,bind
+animation2100000.pattern0,overlayfast,2100010,0,0,0
+
+//animation2980000.interval,bind
+//animation2980000.pattern0,overlayfast,2980010,0,0,0
+animation2990000.interval,bind
+animation2990000.pattern0,overlayfast,2990010,0,0,0
+
+//---------- メガネ
+
+//---------- ヘルメット
+
+//---------- 首輪
+
+//---------- アンテナ
+
+//---------- 腕章
+
+//---------- 艦砲
+
+//---------- 爆装
+
+}
+
+surface.append11,14,110
+{
+//---------- 耳 ----------
+animation70.interval,random,20
+animation70.pattern0,replace,7502,0,170,115
+animation70.pattern1,overlay,-1,80,0,0
+
+animation71.interval,random,20
+animation71.pattern0,replace,7503,0,85,125
+animation71.pattern1,overlay,-1,80,0,0
+
+animation80.interval,never
+animation80.pattern0,replace,7502,0,170,115
+
+animation81.interval,never
+animation81.pattern0,replace,7503,0,85,125
+
+//---------- 当たり判定 ----------
+collision0,139,119,197,157,Head
+collision1,141,158,202,202,Face
+collision2,162,222,187,259,Bust
+collision3,96,328,263,409,Skirt
+collision4,91,123,138,158,EarL
+collision5,198,122,249,157,EarR
+
+//---------- 着せ替え ----------
+//---------- 車体色
+
+//---------- メガネ
+
+//---------- ヘルメット
+
+//---------- 首輪
+
+//---------- アンテナ
+
+//---------- 腕章
+
+//---------- 艦砲
+
+//---------- 爆装
+
+}
+
+
+surface.append12,121
+{
+//---------- 耳 ----------
+animation70.interval,random,20
+animation70.pattern0,replace,7504,0,180,70
+animation70.pattern1,overlay,-1,80,0,0
+
+animation71.interval,random,20
+animation71.pattern0,replace,7505,0,115,75
+animation71.pattern1,overlay,-1,80,0,0
+
+animation80.interval,never
+animation80.pattern0,replace,7504,0,180,70
+
+animation81.interval,never
+animation81.pattern0,replace,7505,0,115,75
+}
+
+surface.append122
+{
+//---------- 耳 ----------
+animation70.interval,random,20
+animation70.pattern0,replace,7506,0,180,70
+animation70.pattern1,overlay,-1,80,0,0
+
+animation71.interval,random,20
+animation71.pattern0,replace,7505,0,115,75
+animation71.pattern1,overlay,-1,80,0,0
+
+animation80.interval,never
+animation80.pattern0,replace,7506,0,180,70
+
+animation81.interval,never
+animation81.pattern0,replace,7505,0,115,75
+}
+
+surface.append12,121,122
+{
+//---------- 当たり判定 ----------
+collision0,142,118,201,147,Head
+collision1,144,150,208,199,Face
+collision2,69,303,267,395,Skirt
+collision3,132,76,161,134,EarL
+collision4,183,73,218,144,EarR
+
+//---------- しっぽ ----------
+animation400.interval,runonce
+animation400.pattern0,overlay,9500,0,190,246
+animation400.pattern1,overlay,9501,60,190,246
+animation400.pattern2,overlay,9500,60,190,246
+animation400.pattern3,overlay,-1,60,0,0
+
+animation410.interval,runonce
+animation410.pattern0,overlay,9500,0,190,246
+animation410.pattern1,overlay,9501,60,190,246
+animation410.pattern2,overlay,9500,60,190,246
+animation410.pattern3,overlay,-1,60,0,0
+animation410.pattern4,overlay,9500,150,190,246
+animation410.pattern5,overlay,9501,60,190,246
+animation410.pattern6,overlay,9500,60,190,246
+animation410.pattern7,overlay,-1,60,0,0
+
+//---------- 着せ替え ----------
+//---------- 車体色
+
+//---------- メガネ
+
+//---------- ヘルメット
+
+//---------- 首輪
+
+//---------- アンテナ
+
+//---------- 腕章
+
+//---------- 艦砲
+
+//---------- 爆装
+
+}
+
+surface.append13
+{
+//---------- 当たり判定 ----------
+collision0,138,141,195,170,Head
+collision1,134,172,192,214,Face
+collision2,154,224,182,270,Bust
+collision3,81,311,263,405,Skirt
+collision4,104,104,146,157,EarL
+collision5,172,88,208,161,EarR
+
+//---------- 耳 ----------
+animation70.interval,random,20
+animation70.pattern0,replace,7508,0,170,85
+animation70.pattern1,overlay,-1,80,0,0
+
+animation71.interval,random,20
+animation71.pattern0,replace,7509,0,90,100
+animation71.pattern1,overlay,-1,80,0,0
+
+animation80.interval,never
+animation80.pattern0,replace,7508,0,170,85
+
+animation81.interval,never
+animation81.pattern0,replace,7509,0,90,100
+
+//---------- しっぽ ----------
+animation400.interval,random,14
+animation400.pattern0,overlay,9517,0,200,275
+animation400.pattern1,overlay,9518,80,200,276
+animation400.pattern2,overlay,9519,100,201,275
+animation400.pattern3,overlay,-1,80,0,0
+//---------- 着せ替え ----------
+//---------- 車体色
+
+//---------- メガネ
+
+//---------- ヘルメット
+
+//---------- 首輪
+
+//---------- アンテナ
+
+//---------- 腕章
+
+//---------- 艦砲
+
+//---------- 爆装
+
+}
+
+surface.append15,155
+{
+//---------- 当たり判定 ----------
+collision0,144,123,200,156,Head
+collision1,143,157,205,203,Face
+collision2,159,216,189,261,Bust
+collision3,90,335,259,407,Skirt
+collision4,111,99,157,142,EarL
+collision5,186,104,246,153,EarR
+
+//---------- 耳 ----------
+animation70.interval,random,20
+animation70.pattern0,replace,7510,0,180,100
+animation70.pattern1,overlay,-1,80,0,0
+
+animation71.interval,random,20
+animation71.pattern0,replace,7511,0,100,95
+animation71.pattern1,overlay,-1,80,0,0
+
+animation80.interval,never
+animation80.pattern0,replace,7510,0,180,100
+
+animation81.interval,never
+animation81.pattern0,replace,7511,0,100,95
+
+//---------- しっぽ ----------
+animation400.interval,sometimes
+animation400.pattern0,overlay,9505,0,85,309
+animation400.pattern1,overlay,9504,50,58,260
+animation400.pattern2,overlay,9505,120,85,309
+animation400.pattern3,overlay,-1,50,0,0
+animation400.pattern4,overlay,9503,50,217,300
+animation400.pattern5,overlay,9502,50,216,264
+animation400.pattern6,overlay,9503,120,217,300
+animation400.pattern7,overlay,-1,50,0,0
+animation400.pattern8,overlay,9505,50,85,309
+animation400.pattern9,overlay,9504,50,58,260
+animation400.pattern10,overlay,9505,120,85,309
+animation400.pattern11,overlay,-1,50,0,0
+animation400.pattern12,overlay,9503,50,217,300
+animation400.pattern13,overlay,9502,50,216,264
+animation400.pattern14,overlay,9503,120,217,300
+animation400.pattern15,overlay,-1,50,0,0
+
+//---------- 着せ替え ----------
+//---------- 車体色
+
+//---------- メガネ
+
+//---------- ヘルメット
+
+//---------- 首輪
+
+//---------- アンテナ
+
+//---------- 腕章
+
+//---------- 艦砲
+
+//---------- 爆装
+
+}
+
+surface.append17
+{
+//---------- 当たり判定 ----------
+collision0,123,131,188,164,Head
+collision1,124,168,189,214,Face
+collision2,145,224,187,257,Bust
+collision3,39,314,251,402,Skirt
+collision4,71,127,133,158,EarL
+collision5,166,118,228,162,EarR
+
+//---------- 耳 ----------
+animation70.interval,random,20
+animation70.pattern0,replace,7512,0,160,115
+animation70.pattern1,overlay,-1,80,0,0
+
+animation71.interval,random,20
+animation71.pattern0,replace,7513,0,70,120
+animation71.pattern1,overlay,-1,80,0,0
+
+animation80.interval,never
+animation80.pattern0,replace,7512,0,160,115
+
+animation81.interval,never
+animation81.pattern0,replace,7513,0,70,120
+
+//---------- しっぽ ----------
+animation400.interval,runonce
+animation400.pattern0,overlay,-1,0,0,0
+animation400.pattern1,overlay,-1,300,0,0
+animation400.pattern2,overlay,9507,40,40,287
+animation400.pattern3,overlay,9506,40,44,248
+
+//---------- 着せ替え ----------
+//---------- 車体色
+
+//---------- メガネ
+
+//---------- ヘルメット
+
+//---------- 首輪
+
+//---------- アンテナ
+
+//---------- 腕章
+
+//---------- 艦砲
+
+//---------- 爆装
+
+}
+
+surface.append100
+{
+//---------- 当たり判定 ----------
+collision0,148,121,213,151,Head
+collision1,145,150,209,199,Face
+collision2,146,209,196,255,Bust
+collision3,84,313,260,408,Skirt
+collision4,117,88,170,142,EarL
+collision5,191,87,234,149,EarR
+
+//---------- 耳 ----------
+animation70.interval,random,20
+animation70.pattern0,replace,7514,0,185,85
+animation70.pattern1,overlay,-1,80,0,0
+
+animation71.interval,random,20
+animation71.pattern0,replace,7515,0,105,90
+animation71.pattern1,overlay,-1,80,0,0
+
+animation80.interval,never
+animation80.pattern1,replace,7514,0,185,85
+
+animation81.interval,never
+animation81.pattern0,replace,7515,0,105,90
+
+//---------- しっぽ ----------
+animation400.interval,runonce
+animation400.pattern0,overlay,9508,0,229,311
+animation400.pattern1,overlay,9509,100,246,295
+animation400.pattern2,overlay,9508,100,229,311
+animation400.pattern3,overlay,9510,100,229,323
+animation400.pattern4,overlay,9508,100,229,311
+animation400.pattern5,start,410
+animation400.pattern6,overlay,-1,100,0,0
+
+animation410.interval,random,20
+animation410.pattern0,overlay,9508,0,229,311
+animation410.pattern1,overlay,9509,100,246,295
+animation410.pattern2,overlay,9508,100,229,311
+animation410.pattern3,overlay,9510,100,229,323
+animation410.pattern4,overlay,9508,100,229,311
+animation410.pattern5,overlay,9509,100,246,295
+animation410.pattern6,overlay,9508,100,229,311
+animation410.pattern7,overlay,9510,100,229,323
+animation410.pattern8,overlay,9508,100,229,311
+
+//---------- 着せ替え ----------
+//---------- 車体色
+
+//---------- メガネ
+
+//---------- ヘルメット
+
+//---------- 首輪
+
+//---------- アンテナ
+
+//---------- 腕章
+
+//---------- 艦砲
+
+//---------- 爆装
+
+}
+
+surface.append120
+{
+//---------- 当たり判定 ----------
+collision0,148,118,208,156,Head
+collision1,146,159,207,200,Face
+collision2,146,208,191,249,Bust
+collision3,79,314,264,409,Skirt
+collision4,120,92,169,138,EarL
+collision5,192,108,251,157,EarR
+
+//---------- 耳 ----------
+animation70.interval,random,20
+animation70.pattern0,replace,7516,0,185,110
+animation70.pattern1,overlay,-1,80,0,0
+
+animation71.interval,random,20
+animation71.pattern0,replace,7517,0,100,90
+animation71.pattern1,overlay,-1,80,0,0
+
+animation80.interval,never
+animation80.pattern1,replace,7516,0,185,110
+
+animation81.interval,never
+animation81.pattern0,replace,7517,0,100,90
+
+//---------- しっぽ ----------
+animation400.interval,random,20
+animation400.pattern0,overlay,9511,0,215,299
+animation400.pattern1,overlay,9512,80,210,279
+animation400.pattern2,overlay,9511,130,215,299
+animation400.pattern3,overlay,-1,80,0,0
+
+animation410.interval,random,20
+animation410.pattern0,overlay,9511,0,215,299
+animation410.pattern1,overlay,9512,60,210,279
+animation410.pattern2,overlay,9511,130,215,299
+animation410.pattern3,overlay,-1,60,0,0
+animation410.pattern4,overlay,9511,200,215,299
+animation410.pattern5,overlay,9512,60,210,279
+animation410.pattern6,overlay,9511,130,215,299
+animation410.pattern7,overlay,-1,60,0,0
+
+//---------- 着せ替え ----------
+//---------- 車体色
+
+//---------- メガネ
+
+//---------- ヘルメット
+
+//---------- 首輪
+
+//---------- アンテナ
+
+//---------- 腕章
+
+//---------- 艦砲
+
+//---------- 爆装
+
+}
+
+surface.append150
+{
+//---------- 当たり判定 ----------
+collision0,149,129,205,156,Head
+collision1,144,158,210,204,Face
+collision2,157,213,203,261,Bust
+collision3,49,310,276,402,Skirt
+collision4,115,104,162,151,EarL
+collision5,194,105,247,158,EarR
+
+//---------- 耳 ----------
+animation70.interval,random,20
+animation70.pattern0,replace,7518,0,185,105
+animation70.pattern1,overlay,-1,80,0,0
+
+animation71.interval,random,20
+animation71.pattern0,replace,7519,0,100,100
+animation71.pattern1,overlay,-1,80,0,0
+
+animation80.interval,never
+animation80.pattern0,replace,7518,0,185,105
+
+animation81.interval,never
+animation81.pattern0,replace,7519,0,100,100
+
+//---------- しっぽ ----------
+animation400.interval,runonce
+animation400.pattern0,overlay,-1,0,0,0
+animation400.pattern1,overlay,-1,150,0,0
+animation400.pattern2,overlay,9513,0,188,236
+animation400.pattern3,overlay,9514,40,188,237
+animation400.pattern4,overlay,9513,150,188,236
+animation400.pattern5,overlay,-1,40,0,0
+
+animation410.interval,random,20
+animation410.pattern0,overlay,9513,0,188,236
+animation410.pattern1,overlay,9514,40,188,237
+animation410.pattern2,overlay,9513,150,188,236
+animation410.pattern3,overlay,-1,40,0,0
+
+//---------- 着せ替え ----------
+//---------- 車体色
+
+//---------- メガネ
+
+//---------- ヘルメット
+
+//---------- 首輪
+
+//---------- アンテナ
+
+//---------- 腕章
+
+//---------- 艦砲
+
+//---------- 爆装
+
+}
+
+surface.append151,152
+{
+//---------- 当たり判定 ----------
+collision0,145,128,198,155,Head
+collision1,142,156,206,206,Face
+collision2,172,215,202,267,Bust
+collision3,89,312,263,410,Skirt
+collision4,133,86,163,142,EarL
+collision5,185,84,220,152,EarR
+
+//---------- 耳 ----------
+animation70.interval,random,20
+animation70.pattern0,replace,7520,0,180,80
+animation70.pattern1,overlay,-1,80,0,0
+
+animation71.interval,random,20
+animation71.pattern0,replace,7521,0,95,80
+animation71.pattern1,overlay,-1,80,0,0
+
+animation80.interval,never
+animation80.pattern1,replace,7520,0,180,80
+
+animation81.interval,never
+animation81.pattern0,replace,7521,0,95,80
+
+
+//---------- 着せ替え ----------
+//---------- 車体色
+
+//---------- メガネ
+
+//---------- ヘルメット
+
+//---------- 首輪
+
+//---------- アンテナ
+
+//---------- 腕章
+
+//---------- 艦砲
+
+//---------- 爆装
+
+}
+
+surface.append160,161
+{
+//---------- 当たり判定 ----------
+collision0,158,125,214,162,Head
+collision1,152,165,214,208,Face
+collision2,91,330,242,414,Skirt
+collision3,139,88,170,142,EarL
+collision4,200,114,254,155,EarR
+
+//---------- 耳 ----------
+animation70.interval,random,20
+animation70.pattern0,replace,7522,0,190,115
+animation70.pattern1,overlay,-1,80,0,0
+
+animation71.interval,random,20
+animation71.pattern0,replace,7523,0,115,80
+animation71.pattern1,overlay,-1,80,0,0
+
+animation80.interval,never
+animation80.pattern0,replace,7522,0,190,115
+
+animation81.interval,never
+animation81.pattern0,replace,7523,0,115,80
+
+//---------- しっぽ ----------
+animation400.interval,runonce
+animation400.pattern0,overlay,9515,0,226,255
+animation400.pattern1,overlay,9516,40,223,256
+animation400.pattern2,overlay,9515,40,226,255
+animation400.pattern3,overlay,9515,40,226,255
+animation400.pattern4,overlay,9516,40,223,256
+animation400.pattern5,overlay,9515,40,226,255
+animation400.pattern6,start,410
+animation400.pattern7,overlay,-1,40,0,0
+
+animation410.interval,random,20
+animation410.pattern0,overlay,9515,0,226,255
+animation410.pattern1,overlay,9516,40,223,256
+animation410.pattern2,overlay,9515,40,226,255
+animation410.pattern3,overlay,9515,40,226,255
+
+//---------- 着せ替え ----------
+//---------- 車体色
+
+//---------- メガネ
+
+//---------- ヘルメット
+
+//---------- 首輪
+
+//---------- アンテナ
+
+//---------- 腕章
+
+//---------- 艦砲
+
+//---------- 爆装
+
+}
+
+
+surface.append170
+{
+//---------- 当たり判定 ----------
+collision0,169,133,224,171,Head
+collision1,159,170,217,210,Face
+collision2,150,216,195,254,Bust
+collision3,82,318,254,411,Skirt
+collision4,162,79,198,140,EarL
+collision5,214,100,251,170,EarR
+
+//---------- 耳 ----------
+animation70.interval,random,20
+animation70.pattern0,replace,7524,0,210,95
+animation70.pattern1,overlay,-1,80,0,0
+
+animation71.interval,random,20
+animation71.pattern0,replace,7525,0,140,75
+animation71.pattern1,overlay,-1,80,0,0
+
+animation80.interval,never
+animation80.pattern0,replace,7524,0,210,95
+
+animation81.interval,never
+animation81.pattern0,replace,7525,0,140,75
+
+//---------- しっぽ ----------
+animation400.interval,runonce
+animation400.pattern0,overlay,9520,0,99,299
+animation400.pattern1,overlay,9521,90,82,280
+animation400.pattern2,overlay,9522,90,78,303
+animation400.pattern3,overlay,-1,90,0,0
+
+animation410.interval,random,20
+animation410.pattern0,overlay,9520,0,99,299
+animation410.pattern1,overlay,9521,90,82,280
+animation410.pattern2,overlay,9522,90,78,303
+animation410.pattern3,overlay,-1,90,0,0
+animation410.pattern4,overlay,9520,150,99,299
+animation410.pattern5,overlay,9521,90,82,280
+animation410.pattern6,overlay,9522,90,78,303
+animation410.pattern7,overlay,-1,90,0,0
+
+//---------- 着せ替え ----------
+//---------- 車体色
+
+//---------- メガネ
+
+//---------- ヘルメット
+
+//---------- 首輪
+
+//---------- アンテナ
+
+//---------- 腕章
+
+//---------- 艦砲
+
+//---------- 爆装
+
+}

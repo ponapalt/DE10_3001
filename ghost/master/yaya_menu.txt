@@ -1,0 +1,868 @@
+//******************************************************************************
+// YAYA　メニュー処理辞書
+//******************************************************************************
+OnSystemLoad.MENU
+{
+	if ISVAR('鉄分レベル') == 0 {
+		//0あまりない 50ほどほど 100いっぱい
+		鉄分レベル = 50
+	}
+}
+
+//------------------------------------------------------------------------------
+//メインメニュー展開
+//------------------------------------------------------------------------------
+OpenMenu
+{
+	_chr_id = 0
+	if _argc >= 1 {
+		_chr_id = TOINT(_argv[0])
+	}
+	
+	"\0\![set,choicetimeout,0]" + Title('main')
+	--
+	if _argc >= 2 {
+		_argv[1]
+	}
+	else {
+		"\s[5]%(username)区長さん、なにかな？"
+	}
+	--
+	DummyMenu("v1","お手")
+	--
+	"\_q"
+	--
+	"\n\n[half]"
+	--
+	半分メニュー開始
+	--
+	半分メニュー("なんか話して","Menu_AITALK")
+	--
+	if ( STRLEN(SHIORI3FW.LastAITalk) > 0 ) {
+		半分メニュー("さっきの話は？","Menu_LASTTALK")
+	}
+	else {
+		"\f[color,128,128,128]×さっきの話は？\f[color,default]"
+	}
+	--
+	半分メニュー終了
+	--
+	半分メニュー開始
+	--
+	半分メニュー("鉄道謎用語集","アンカー単語リスト表示_呼び出し")
+	--
+	if STRSTR(CHAIN.Script,'犬は喜び庭かけまわり',0) < 0 { //初期自己紹介中はカット
+		半分メニュー("自己紹介","OnSelfIntroduceList")
+	}
+	--
+	半分メニュー("しゃべり頻度を変えて","Menu_TALKINTERVAL")
+	--
+	半分メニュー("各種設定変更","Menu_CONFIG")
+	--
+	半分メニュー("呼び方を変えて","Menu_ChangeName")
+	--
+	半分メニュー("着替えて","OnDressupThumbMenu","0")
+	--
+	半分メニュー("ネットワークツール","Menu_NetworkTool")
+	--
+	半分メニュー終了
+	--
+	"\n[half]"
+	--
+	"\__q[Menu_InfoCon]\_b[image/infocon_%(infocon_status).png,inline,opaque]\__q"
+	--
+	"\_b[image/sep2.png,inline,opaque]"
+	--
+	"\__q[Menu_CloseNoTalk]\_b[image/close.png,inline,opaque]\__q"
+	--
+	"\_q"
+	
+	_w = 週番号
+	marker = "%(_w[0])W%(_w[1]) "
+	marker += "%(行路番号)行路/%(列車番号)レ/%(速度種別)"
+	if ISVAR('バッテリー残り割合') && バッテリー残り割合 >= 0 {
+		marker += "/燃料残%(バッテリー残り割合)％"
+	}
+	--
+	if _chr_id == 1 {
+		"\1\n\n[half]"
+		--
+		メニュー("着替えて","OnDressupThumbMenu","1")
+	}
+}
+
+OpenMenu1
+{
+	"\1\s[15]はい、戻りました。\w9\0"
+	--
+	OpenMenu(1)
+}
+
+//------------------------------------------------------------------------------
+//メニュー選択タイムアウト
+//------------------------------------------------------------------------------
+/*OnChoiceTimeout
+{
+
+}*/
+
+
+//******************************************************************************
+//各項目の処理内容
+//******************************************************************************
+ONOFFメニュー
+{
+	_var = _argv[0]
+	_str = _argv[1]
+
+	_flag = 0
+	if SUBSTR(_var,0,1) == '!' {
+		_var = ERASE(_var,0,1)
+		if TOINT(EVAL(_var)) == 0 {
+			アイコンメニュー('state2','[ON ]' + _str,'On_MenuOnOffFlagChanger',_var)
+		}
+		else {
+			アイコンメニュー('state1','[OFF]' + _str,'On_MenuOnOffFlagChanger',_var)
+		}
+	}
+	else {
+		if TOINT(EVAL(_var)) != 0 {
+			アイコンメニュー('state2','[ON ]' + _str,'On_MenuOnOffFlagChanger',_var)
+		}
+		else {
+			アイコンメニュー('state1','[OFF]' + _str,'On_MenuOnOffFlagChanger',_var)
+		}
+	}
+}
+
+On_MenuOnOffFlagChanger
+{
+	_e = TOINT(EVAL(reference[0]))
+	void EVAL("%(reference[0]) = !_e")
+	
+	Menu_CONFIG(1)
+}
+
+アイコンメニュー
+{
+	_arg = _argv
+	_img = _arg[0]
+	_arg[0] = IARRAY
+	
+	_scr = メニュー(_arg)
+	REPLACE(_scr,'\![*]',"\_b[image/%(_img).png,inline]")
+}
+
+Menu_CONFIG
+{
+	"\0\![set,choicetimeout,0]" + Title('config')
+	--
+	if _argv[0] {
+		"\_q"
+	}
+	--
+	"\s[5]各種設定だよ。\n\n[half]"
+	--
+	if ! _argv[0] {
+		"\_q"
+	}
+	--
+	ONOFFメニュー("!サウンド抑止","サウンド再生") + '\n'
+	--
+	ONOFFメニュー("!バッテリー状態通知無効","バッテリー状態アイコン表示") + '\n'
+	--
+	if 鉄分レベル >= 100 {
+		アイコンメニュー('state3',"[Lv3]鉄分補給量を変えて","Menu_FeSlider") + '\n'
+	}
+	elseif 鉄分レベル >= 50 {
+		アイコンメニュー('state2',"[Lv2]鉄分補給量を変えて","Menu_FeSlider") + '\n'
+	}
+	else {
+		アイコンメニュー('state1',"[Lv1]鉄分補給量を変えて","Menu_FeSlider") + '\n'
+	}
+	--
+	'　\n[half]'
+	--
+	"\__q[OpenMenu]\_b[image/return.png,inline,opaque]\__q"
+	--
+	"\_b[image/sep2.png,inline,opaque]"
+	--
+	"\__q[Menu_CloseNoTalk]\_b[image/close.png,inline,opaque]\__q"
+	--
+	"\_q"
+}
+
+//---- 何か話して
+Menu_AITALK
+{
+	//---- 明示的にAIトーク開始を指示
+	"\C\![raise,OnAITalk]"
+}
+
+//---- さっきの話は
+Menu_LASTTALK
+{
+	SHIORI3FW.LastAITalk
+}
+
+//*******************************************************************************
+
+Menu_FeSlider
+{
+	if _argc {
+		"\_q"
+	}
+	--
+	"\0\![set,choicetimeout,0]" + Title('level')
+	--
+	"\0\s[0]どのくらいがいいのかな？"
+	--
+	if ! _argc {
+		"\_q"
+	}
+	--
+	"\n\n[half]"
+	--
+	if 鉄分レベル >= 100 {
+		"\__q[OnMenuFeSlider,1]\_b[image/lv1.png,inline,opaque]\__q"
+		--
+		"\_b[image/sep1.png,inline,opaque]"
+		--
+		"\__q[OnMenuFeSlider,2]\_b[image/lv2.png,inline,opaque]\__q"
+		--
+		"\_b[image/sep1.png,inline,opaque]"
+		--
+		"\_b[image/lv3r.png,inline,opaque]"
+	}
+	elseif 鉄分レベル >= 50 {
+		"\__q[OnMenuFeSlider,1]\_b[image/lv1.png,inline,opaque]\__q"
+		--
+		"\_b[image/sep1.png,inline,opaque]"
+		--
+		"\_b[image/lv2r.png,inline,opaque]"
+		--
+		"\_b[image/sep1.png,inline,opaque]"
+		--
+		"\__q[OnMenuFeSlider,3]\_b[image/lv3.png,inline,opaque]\__q"
+	}
+	else {
+		"\_b[image/lv1r.png,inline,opaque]"
+		--
+		"\_b[image/sep1.png,inline,opaque]"
+		--
+		"\__q[OnMenuFeSlider,2]\_b[image/lv2.png,inline,opaque]\__q"
+		--
+		"\_b[image/sep1.png,inline,opaque]"
+		--
+		"\__q[OnMenuFeSlider,3]\_b[image/lv3.png,inline,opaque]\__q"
+	}
+	--
+	'\n　\n[half]'
+	--
+	"\__q[Menu_CONFIG]\_b[image/return.png,inline,opaque]\__q"
+	--
+	"\_b[image/sep2.png,inline,opaque]"
+	--
+	"\__q[Menu_CloseNoTalk]\_b[image/close.png,inline,opaque]\__q"
+	--
+	"\_q"
+}
+
+Menu_CloseNoTalk
+{
+}
+
+Menu_CloseInputNoTalk
+{
+	"\0\![close,inputbox,__SYSTEM_ALL_INPUT__]\b[-1]"
+}
+
+OnMenuFeSlider
+{
+	if reference[0] == '3' {
+		鉄分レベル = 100
+		Menu_FeSlider(1)
+		return
+	}
+	if reference[0] == '2' {
+		鉄分レベル = 50
+		Menu_FeSlider(1)
+		return
+	}
+	if reference[0] == '1' {
+		鉄分レベル = 0
+		Menu_FeSlider(1)
+		return
+	}
+}
+
+バルーンツールチップOnMenuFeSlider
+{
+	_lv1 = ARRAYSIZE(ランダムトークレベル薄口())
+	if ISFUNC('新規追加ランダムトークレベル薄口') {
+		_lv1 += ARRAYSIZE(新規追加ランダムトークレベル薄口())
+	}
+	_lv2 = ARRAYSIZE(ランダムトークレベル中濃())
+	if ISFUNC('新規追加ランダムトークレベル中濃') {
+		_lv2 += ARRAYSIZE(新規追加ランダムトークレベル中濃())
+	}
+	_lv3 = ARRAYSIZE(ランダムトークレベル濃口())
+	if ISFUNC('新規追加ランダムトークレベル濃口') {
+		_lv3 += ARRAYSIZE(新規追加ランダムトークレベル濃口())
+	}
+	
+	if reference[2] == '3' {
+		"ラーシェとティセの元ネタ写真をだいたい想像できる、「違いがわかる人向け」レベルです。\n初級・中級のトークを含み、全てを話します。\n現在%(_lv1+_lv2+_lv3)トーク。"
+		return
+	}
+	if reference[2] == '2' {
+		"例えば線路の幅の違いに気づいた人向けの、ちょっとそれっぽい内容のレベルです。\n初級のトークを含みます。\n現在%(_lv1+_lv2)トーク。"
+		return
+	}
+	if reference[2] == '1' {
+		"鉄道を一度でも利用したことのある人なら、だいたい分かるレベルです。\n現在%(_lv1)トーク。"
+		return
+	}
+}
+
+//*******************************************************************************
+
+Menu_ChangeNameFunc
+{
+	_t = _argv[0]
+	if STRLEN(_t) == 0 {
+		_t = _argv[1]
+	}
+	else {
+		_t = エスケープ(_t)
+	}
+	_t
+}
+
+Menu_ChangeName
+{
+	"\0\![set,choicetimeout,0]" + Title('name')
+	--
+	"\s[5]それじゃ、名前をもう一度教えてね。"
+	--
+	'\n　\n[half]'
+	--
+	"\f[height,18]\q[%(Menu_ChangeNameFunc(機関区名,'(機関区名)')),OnMenuChangeYardName]\_l[@4,@5]\f[height,12]機関区\f[height,default]"
+	--
+	"\n\n[half]"
+	--
+	"\f[height,18]\q[%(Menu_ChangeNameFunc(ユーザ名,'(ユーザ名)')),OnMenuChangeUserName]\_l[@4,@5]\f[height,12]区長\f[height,default]"
+	--
+	'\n　\n[half]'
+	--
+	"\__q[OpenMenu]\_b[image/return.png,inline,opaque]\__q"
+	--
+	"\_b[image/sep2.png,inline,opaque]"
+	--
+	"\__q[Menu_CloseNoTalk]\_b[image/close.png,inline,opaque]\__q"
+	--
+	"\_q"
+	--
+	"\w9\w9\1\s[10]それぞれの名前を選択すると、\w5変更できます。"
+}
+
+OnMenuChangeYardName
+{
+	<<"
+	テ１５１：\![open,inputbox,OnMenuInputYardName,0,(機関区名)]それでは、新しい機関区名を教えて下さい。
+	">>
+}
+
+OnMenuChangeUserName
+{
+	<<"
+	テ１５１：\![open,inputbox,OnMenuInputUserName,0,(お名前)]それでは、新しいお名前を教えて下さい。
+	">>
+}
+
+OnMenuInputYardName
+{
+	_var = さくらスクリプト無効化(reference[0])
+	if STRLEN(_var) == 0 || _var == '(機関区名)' {
+		<<"
+		ラ０５：了解、%(機関区名)機関区で、そのままにしておくよ。
+		テ１５２：いつでも変更できますので、その際はお申し付け下さい。
+		">>
+		return
+	}
+	機関区名 = _var
+
+	<<"
+	テ１２０：%(機関区名)機関区ですね。了解しました。
+	ラ０５：ちゃんと覚えなおしたよ。たぶん。
+	テ１４：たぶんって、姉さん……
+	">>
+}
+
+OnMenuInputUserName
+{
+	_var = KeisyouCutter(さくらスクリプト無効化(reference[0]))
+	
+	if STRLEN(_var) == 0 || _var == '(お名前)' {
+		<<"
+		ラ０５：了解、%(ユーザ名)区長さんで、そのままにしておくよ。
+		テ１５：いつでも変更できますので、その際はお申し付け下さい。
+		">>
+		return
+	}
+	ユーザ名 = _var
+	username = ユーザ名
+
+	<<"
+	テ１２０：%(ユーザ名)区長さんですね。了解しました。
+	ラ０５：ちゃんと覚えなおしたよ。たぶん。
+	テ１４：たぶんって、姉さん……
+	">>
+}
+
+//*******************************************************************************
+
+//---- トーク頻度の調整
+Menu_TALKINTERVAL
+{
+	if _argc {
+		"\_q"
+	}
+	--
+	"\0\![set,choicetimeout,0]" + Title('talk')
+	--
+	"どのくらいがいいのかな？"
+	--
+	if !_argc {
+		"\_q"
+	}
+	--
+	"\n\n[half]"
+	--
+	if aitalkinterval <= 0 {
+		"\__q[OnMenuTalkInterval,max]\_b[image/15sec.png,inline,opaque]\__q"
+		--
+		"\_b[image/sep1.png,inline,opaque]"
+		--
+		"\__q[OnMenuTalkInterval,normal]\_b[image/3min.png,inline,opaque]\__q"
+		--
+		"\_b[image/sep1.png,inline,opaque]"
+		--
+		"\__q[OnMenuTalkInterval,poor]\_b[image/5min.png,inline,opaque]\__q"
+		--
+		"\n"
+		--
+		"\_b[image/ruinedr.png,inline,opaque]"
+	}
+	elseif aitalkinterval <= 15 {
+		"\_b[image/15secr.png,inline,opaque]"
+		--
+		"\_b[image/sep1.png,inline,opaque]"
+		--
+		"\__q[OnMenuTalkInterval,normal]\_b[image/3min.png,inline,opaque]\__q"
+		--
+		"\_b[image/sep1.png,inline,opaque]"
+		--
+		"\__q[OnMenuTalkInterval,poor]\_b[image/5min.png,inline,opaque]\__q"
+		--
+		"\n"
+		--
+		"\__q[OnMenuTalkInterval,none]\_b[image/ruined.png,inline,opaque]\__q"
+	}
+	elseif aitalkinterval <= 180 {
+		"\__q[OnMenuTalkInterval,max]\_b[image/15sec.png,inline,opaque]\__q"
+		--
+		"\_b[image/sep1.png,inline,opaque]"
+		--
+		"\_b[image/3minr.png,inline,opaque]"
+		--
+		"\_b[image/sep1.png,inline,opaque]"
+		--
+		"\__q[OnMenuTalkInterval,poor]\_b[image/5min.png,inline,opaque]\__q"
+		--
+		"\n"
+		--
+		"\__q[OnMenuTalkInterval,none]\_b[image/ruined.png,inline,opaque]\__q"
+	}
+	elseif aitalkinterval <= 300 {
+		"\__q[OnMenuTalkInterval,max]\_b[image/15sec.png,inline,opaque]\__q"
+		--
+		"\_b[image/sep1.png,inline,opaque]"
+		--
+		"\__q[OnMenuTalkInterval,normal]\_b[image/3min.png,inline,opaque]\__q"
+		--
+		"\_b[image/sep1.png,inline,opaque]"
+		--
+		"\_b[image/5minr.png,inline,opaque]"
+		--
+		"\n"
+		--
+		"\__q[OnMenuTalkInterval,none]\_b[image/ruined.png,inline,opaque]\__q"
+	}
+	--
+	'\n　\n[half]'
+	--
+	"\__q[OpenMenu]\_b[image/return.png,inline,opaque]\__q"
+	--
+	"\_b[image/sep2.png,inline,opaque]"
+	--
+	"\__q[Menu_CloseNoTalk]\_b[image/close.png,inline,opaque]\__q"
+	--
+	"\_q"
+}
+
+OnMenuTalkInterval
+{
+	if reference[0] == 'max' {
+		//---- うるさく話す(15秒間隔)
+		aitalkinterval = 15
+		Menu_TALKINTERVAL(1)
+		return
+	}
+	if reference[0] == 'normal' {
+		//---- ふつうに話す(3分間隔)
+		aitalkinterval = 180
+		Menu_TALKINTERVAL(1)
+		return
+	}
+	if reference[0] == 'poor' {
+		//---- 静かに話す(5分間隔)
+		aitalkinterval = 300
+		Menu_TALKINTERVAL(1)
+		return
+	}
+	if reference[0] == 'none' {
+	//---- 話さない
+		aitalkinterval = 0
+		Menu_TALKINTERVAL(1)
+		return
+	}
+}
+
+//*******************************************************************************
+
+InfoCon_Status_Trans
+{
+	if _argv[0] == 'green' {
+		"進行(GREEN)"
+	}
+	elseif _argv[0] == 'yellow' {
+		"注意(YELLOW)"
+	}
+	elseif _argv[0] == 'orange' {
+		"警戒(ORANGE)"
+	}
+	elseif _argv[0] == 'red' {
+		"停止(RED)"
+	}
+	else { //unknown
+		"情報未取得"
+	}
+}
+InfoCon_Color_Trans
+{
+	if _argv[0] == 'green' {
+		'0,192,0'
+	}
+	elseif _argv[0] == 'yellow' {
+		"192,192,0"
+	}
+	elseif _argv[0] == 'orange' {
+		"255,160,0"
+	}
+	elseif _argv[0] == 'red' {
+		"255,0,0"
+	}
+	else { //unknown
+		"128,128,128"
+	}
+}
+
+Menu_InfoCon
+{
+	_utext = '(未更新)'
+	if ISVAR('last_infocon_success') {
+		_utime = GETTIME(last_infocon_success)
+		_utext = STRFORM("$04d/$02d/$02d $02d:$02d:$02d",TOINT(_utime[0]),TOINT(_utime[1]),TOINT(_utime[2]),TOINT(_utime[4]),TOINT(_utime[5]),TOINT(_utime[6]))
+	}
+	
+	_offset = 35
+	
+	"\0\![set,choicetimeout,0]%(Title('infocon'))\_q\_b[image/signal_%(infocon_status).png,inline]"
+	--
+	"\_l[%(_offset)]\_a[http://isc.sans.edu/infocon.html]SANS ISC Infocon\_a : \f[bold,true]\f[color,%(InfoCon_Color_Trans(infocon_status))]%(InfoCon_Status_Trans(infocon_status))\f[color,default]\f[bold,default]\n\n[half]"
+	--
+	"\_l[%(_offset)]発信：\_a[http://isc.sans.org/]SANS Internet Storm Center (英文)\_a\n"
+	--
+	"\_l[%(_offset)]更新：%(_utext)\n\n[half]"
+	--
+	"\_q"
+	--
+	if infocon_status == 'green' {
+		"\s[5]\_l[%(_offset)]特に異常はないみたいだね。\w9\w9\1\s[120]インターネットの接続状況に影響を及ぼすレベルの問題はありません。\w9\nただし、\w5個々のセキュリティ対策はまた別の話ですので、\w5注意して下さい。"
+	}
+	elseif infocon_status == 'yellow' {
+		"\s[3]\_l[%(_offset)]うーん、\w5何かまずいことが起こりつつあるみたい。\w9\w9\1\s[120]Infoconは、\w51年にせいぜい数回程度しか黄色以上になることはありません。\w9\n裏返せば、\w5今はネット上でそこまでの問題が起きるかもしれない状態だ、\w5ということです。"
+	}
+	elseif infocon_status == 'orange' {
+		"\s[3]\_l[%(_offset)]えっ、\w5これ、\w5やばくない？\w9\w9\1\s[13]インターネット上で、\w5稀にしか起きないようなレベルの、\w5何か大きな問題が起きていることを示します。\w9\nどのような原因にしろ、\w5かなり注意して下さい。"
+	}
+	elseif infocon_status == 'red' {
+		"\s[2]\_l[%(_offset)]赤レベルなんて見たことないよ！\w9\w9\1\s[13]今までに無いレベルの、\w5凄まじい問題が発生し、\w5インターネットの仕組みが半壊状態です。\w9\n色々覚悟して下さい。"
+	}
+	else { //unknown
+		"\s[0]まだ何も情報を取れてないみたいだね。\w9\w9\1\s[120]しばらく待つか、\w5インターネットに接続できているか確かめてみて下さい。"
+	}
+	--
+	"\0\_q\_l[0,110]"
+	--
+	"\__q[OpenMenu]\_b[image/return.png,inline,opaque]\__q"
+	--
+	"\_b[image/sep2.png,inline,opaque]"
+	--
+	"\__q[Menu_CloseNoTalk]\_b[image/close.png,inline,opaque]\__q"
+	--
+	"\_q"
+}
+
+//*******************************************************************************
+
+OnSelfIntroduceList
+{
+	'\0' + Title('intro')
+	--
+	if TOINT(reference[0]) { //戻る
+		'\_q\s[5]自己紹介のコーナー！'
+	}
+	else { //メニュー
+		'\s[5]自己紹介のコーナー！\_q'
+	}
+	--
+	'\n\n[half]'
+	--
+	半分メニュー開始
+	--
+	_a = GETFUNCLIST('自己紹介')
+	_scr = ""
+	_n = ARRAYSIZE(_a)
+	for _i = 0 ; _i < _n ; _i++ {
+		_lvl = EVAL('タイトル' + _a[_i])
+		_jmp = ERASE(_a[_i],0,4)
+		_scr += 半分メニュー(_lvl,'OnSelfIntroduceMenu',_jmp)
+	}
+	_scr
+	--
+	半分メニュー終了
+	--
+	'　\n[half]'
+	--
+	"\__q[OpenMenu]\_b[image/return.png,inline,opaque]\__q"
+	--
+	"\_b[image/sep2.png,inline,opaque]"
+	--
+	"\__q[Menu_CloseNoTalk]\_b[image/close.png,inline,opaque]\__q"
+	--
+	"\_q"
+}
+
+OnSelfIntroduceMenu
+{
+	'\0' + Title('intro')
+	--
+	_txt = EVAL('自己紹介' + reference[0])
+	_txt = OnTranslateInternal.AAA_AYLEX(_txt)
+	_txt = REPLACE(_txt,'\e','')
+	_txt = REPLACE(_txt,'\x','\x' + Title('intro'))
+	_txt
+	--
+	'\_q\0\n　\n[half]'
+	--
+	"\__q[OnSelfIntroduceList,1]\_b[image/return.png,inline,opaque]\__q"
+	--
+	"\_b[image/sep2.png,inline,opaque]"
+	--
+	"\__q[Menu_CloseNoTalk]\_b[image/close.png,inline,opaque]\__q"
+	--
+	"\_q"
+}
+
+タイトル自己紹介1
+{
+	"名前は？"
+}
+
+自己紹介1
+{
+	<<"
+	ラ０５：改めて……アタシはラーシェ。
+	ラ　　：DE10 3001っていう正式名称もあるけど、いちいちでぃーい～なんとかって呼ぶのも大変なので、きちんとしないといけない場合以外はそう呼んでもらってるよ。
+	テ１５：私はティセと申します。
+	テ　　：同じくDD16 303という名前もありますけど、ティセ、って呼んでもらえるほうが嬉しいです。
+	ラ５１：よろしくね♪
+	テ　　：よろしくお願いします。
+	">>
+}
+
+タイトル自己紹介2
+{
+	"何しにきたの？"
+}
+
+自己紹介2
+{
+	<<"
+	テ１２０：私たちは、日々増大するネットワークの規模やトラフィックに対応するため、2042年に世界初のインテリジェント・ネットワーク・エージェントとして…
+	ラ０３：ねえティセ。
+	テ　　：説明の途中なのに、何？
+	ラ　　：カタカナでいっぱい喋られても、なんのことかわかんない。主にアタシが。
+	テ１１０：うーん、そう言われても……
+	ラ０５：未来から来ました！あなたのWeb生活を応援します！よろしくね♪
+	ラ５１：こんな感じでいいんじゃないかな。
+	テ１４：いいのかな……そんな適当で……
+	">>
+}
+
+タイトル自己紹介3
+{
+	"その姿は何？"
+}
+
+自己紹介3
+{
+	<<"
+	ラ０５：知ってる人は知ってるんだけど、アタシたち、こんな姿だけど、ディーゼル機関車です！
+	テ１２０：DE10、や、DD16、の最初のDが、ディーゼルを示しています。
+	ラ５１：だけど、いろいろあって、この姿なんだよ。
+	テ１５：ネットワーク上で、自分で判断して活動するにあたり、このような人のような姿をもらいました。
+	ラ０３：でも、元の車両の要らないところまで反映されたせいで、ティセより体重が重いし足も太いし…
+	テ１１０：換算1両が10kgなので、姉さんは空腹で60kg、満腹で65kg…
+	待ち無しラ０７：余計なこと言うな～～～！！！
+	">>
+}
+
+タイトル自己紹介4
+{
+	"元の姿はどうしたの"
+}
+
+自己紹介4
+{
+	<<"
+	テ１２０：未来では、元の体はすでに解体処分されてもおかしくないレベルです。
+	テ　　　：研究所が廃車寸前の私達を買い取り、いろいろ解析して情報空間に転送されました。
+	ラ０５：最終処分価格でのご奉仕なので、なんと今なら驚きの一万円！
+	テ　　：送料は別払いみたいだったらしいけど、鉄道模型よりも安いかもね。
+	ラ５１：さらに今ならティセもセットで二万円！
+	テ１４：私の末路は鉄屑の価格よりも安かったのは悲しいかな？
+	ラ０７：はっきり言って本体よりも送料の方が遥かに高い！
+	テ１５：ジャパネット価格なら送料はオマケでないと。
+	ラ０５：お支払いはお得なジンバブエドルで。
+	テ１４：姉さん。それは紙屑だよ？
+	クリック待ちテ１０ラ１００１：ジンバブエドルだとアタシは幾らだったんだろう？
+	テ１０：公式で100兆のお札が出回ってたくらいだもの、桁違いの額だと思うけど？
+	ラ０５：じゃあ、ガバス換算で……。
+	テ１４：もう、姉さん、まっとうなお金で計算してよ。
+	ラ５１：じゃあ、チロルチョコ1000個？
+	テ１２：駄菓子屋換算！？
+	クリック待ちラ００テ１４：姉さん……さすがにチョコ換算はやめて。
+	ラ０５：もう、しょうがないな。じゃあ１本60円のガリガリ君でいいや。
+	テ　　：姉さんの価値観って凄くズレてる所があるよね？
+	ラ　　：だって安いし、美味しいし、当たり付きでお得だよ？
+	テ１０：まさか当たり棒を集めてたりしないよね？
+	ラ０２：ギクッ！！
+	クリック待ちラ００テ１２０：ところで、最近研究所の酔狂な技術屋さんたちが、元の体もレストアして復旧したんだって。
+	ラ０２：えっ、サビサビのボロボロでエンジンもまともに回らない状況だったのに！？
+	テ１５：この間試運転のお願いがあって戻ってきたんだけど、完璧だったよ。
+	ラ２１：それは凄い！今度アタシも戻ってみないと！
+	テ１４：でも、何だか怪しい装置もいっぱいついてて、時々違和感が……
+	ラ０４：何つけられたんだろうね……
+	">>
+}
+
+タイトル自己紹介5
+{
+	"何でワンコ？"
+}
+
+自己紹介5
+{
+	<<"
+	ラ０９：女の子でワンコな姿なのは、システム開発者さんの趣味だとか、これからはアニメの時代だとかなんとか勘違いした人のしわざだというウワサが…
+	テ１２：姉さん、それ言っちゃだめ！
+	ラ０５：まあ、この姿も気に入ってるからいいよ。
+	テ１５：動きまわりやすいし、線路に縛られることもないですしね。
+	ラ５１：ワンコなのはほら、さ、元除雪車だから、『犬は喜び庭かけまわり～♪』って。
+	テ１２０：猫だとこたつで丸くなって動かなくなるわけですね。
+	ラ０４：でもね、この姿、実はワンコじゃなくてオオカミさんなんだって。
+	テ１４：……まあ、狼も犬も、たいして変わらないといえば変わらないんだけど。
+	">>
+}
+
+//*******************************************************************************
+
+//DummyMenu("v1","お手")
+
+DummyMenu
+{
+	"\f[height,2]\__v[disable]\f[anchorfontcolor,#ffffff]\f[anchorvisitedfontcolor,#ffffff]\f[anchornotselectfontcolor,#ffffff]\f[anchorstyle,none]\f[anchornotselectstyle,none]\f[anchorvisitedstyle,none]"
+	--
+	"\_a[OnVoiceControlTest,%(_argv[0])]%(_argv[1])\_a"
+	--
+	"\f[anchorfontcolor,default]\f[anchornotselectfontcolor,default]\f[anchorvisitedfontcolor,default]\f[anchorstyle,default]\f[anchornotselectstyle,default]\f[anchorvisitedstyle,default]\__v\f[height,default]"
+}
+
+OnVoiceControlTest
+{
+	if reference[0] == 'v1' {
+		<<"
+		＠設定：タイムクリティカル
+		ラ０５：ワンっ！%(DummyMenu('v2','おかわり'))
+		テ１４：狼って自覚、ついになくなってる…
+		">>
+	}
+	elseif reference[0] == 'v2' {
+		<<"
+		＠設定：タイムクリティカル
+		ラ５１：もういっぱいちょうだい！もういっぱい！%(DummyMenu('v3','ちんちん'))
+		テ１１０：おかわりってそういう意味じゃないと思うんだけど？
+		">>
+	}
+	elseif reference[0] == 'v3' {
+		<<"
+		＠設定：タイムクリティカル
+		ラ０７：ついてないッ！%(DummyMenu('va1','しり'))%(DummyMenu('va2','おーけーぐーぐる'))%(DummyMenu('va3','こるたなさん'))
+		テ１２０：2017年イグノーベル賞、生物学賞で、メスについていてオスにはめる虫が紹介されていて…
+		ラ０９：まじめに解説まで入れるなッ！
+		">>
+	}
+	elseif reference[0] == 'va1' {
+		<<"
+		＠設定：タイムクリティカル
+		ラ０９：さわったね！？おしりさわったね！%(DummyMenu('va2','おーけーぐーぐる'))%(DummyMenu('va3','こるたなさん'))%(DummyMenu('vbx','ありがとう'))
+		テ１３：破廉恥すぎると思います…
+		">>
+	}
+	elseif reference[0] == 'va2' {
+		<<"
+		＠設定：タイムクリティカル
+		ラ４１：のっとおっけーだよ…%(DummyMenu('va1','しり'))%(DummyMenu('va3','こるたなさん'))%(DummyMenu('vbx','ありがとう'))
+		テ１１０：気の利いた検索機能はありません、すいません…
+		">>
+	}
+	elseif reference[0] == 'va3' {
+		<<"
+		＠設定：タイムクリティカル
+		ラ０５：ういんどうずのコルタナさん、出番だよ！%(DummyMenu('va1','しり'))%(DummyMenu('va2','おーけーぐーぐる'))%(DummyMenu('vbx','ありがとう'))
+		テ１２０：説明しよう。姉さんはそんなに賢くないので丸投げなのだ。
+		ラ４１：はいはいそうですよかしこくないですよ…
+		">>
+	}
+	elseif reference[0] == 'vbx' {
+		<<"
+		ラ０５ｂ２：以上、鉄道わんこ1号、DE10 3001ことラーシェと\n\n\_b[image/picloco_0_0.png,inline,opaque]
+		テ１５ｂ２：鉄道わんこ2号、DD16 303ことティセが\n\n\_b[image/picloco_1_0.png,inline,opaque]
+		ラ：お送りしました～
+		">>
+	}
+
+}

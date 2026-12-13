@@ -1,0 +1,233 @@
+charset,Shift_JIS
+
+name,master (廃)
+type,shell
+
+sakura.balloon.offsetx,30
+sakura.balloon.offsety,-140
+kero.balloon.offsetx,30
+kero.balloon.offsety,80
+
+seriko.alignmenttodesktop,free
+
+//メニュー定義
+menu.background.bitmap.filename,misc/menu_background.png
+menu.background.alignment,lefttop
+
+menu.foreground.bitmap.filename,misc/menu_foreground.png
+menu.foreground.alignment,lefttop
+
+menu.sidebar.bitmap.filename,misc/menu_sidebar.png
+menu.sidebar.alignment,bottom
+
+menu.background.font.color.r,0
+menu.background.font.color.g,0
+menu.background.font.color.b,0
+
+menu.disable.font.color.r,133
+menu.disable.font.color.g,133
+menu.disable.font.color.b,161
+
+menu.foreground.font.color.r,255
+menu.foreground.font.color.g,255
+menu.foreground.font.color.b,255
+
+menu.separator.color.r,133
+menu.separator.color.g,133
+menu.separator.color.b,161
+
+
+//着せ替え定義
+//ラーシェ
+sakura.bindgroup99999.name,外装色変更,DE10 3001|DE10基本色,misc/thumb_0_0.png
+sakura.bindgroup99999.default,1
+sakura.bindgroup10000.name,外装色変更,DE10 1152|きのくにシーサイド,misc/thumb_0_1.png
+sakura.bindgroup10000.default,0
+sakura.bindgroup11000.name,外装色変更,DE10 1104|嵯峨野観光鉄道,misc/thumb_0_2.png
+sakura.bindgroup11000.default,0
+sakura.bindgroup12000.name,外装色変更,DE10 1558|門司入換動車,misc/thumb_0_3.png
+sakura.bindgroup12000.default,0
+sakura.bindgroup13000.name,外装色変更,DE10 1733①|旧更新色,misc/thumb_0_4.png
+sakura.bindgroup13000.default,0
+sakura.bindgroup14000.name,外装色変更,DE10 1073|1代目新更新色,misc/thumb_0_5.png
+sakura.bindgroup14000.default,0
+sakura.bindgroup15000.name,外装色変更,DE11 2001|低騒音重入換機関車,misc/thumb_0_6.png
+sakura.bindgroup15000.default,0
+sakura.bindgroup16000.name,外装色変更,DE15 2516|DMV,misc/thumb_0_7.png
+sakura.bindgroup16000.default,0
+sakura.bindgroup17000.name,外装色変更,DE10 1660②|ノロッコ号,misc/thumb_0_8.png
+sakura.bindgroup17000.default,0
+sakura.bindgroup18000.name,外装色変更,DE10 1204|ノスタルジック・ビュー・トレイン,misc/thumb_0_9.png
+sakura.bindgroup18000.default,0
+sakura.bindgroup19000.name,外装色変更,DE10 1036|アイランドエクスプレス四国,misc/thumb_0_10.png
+sakura.bindgroup19000.default,0
+sakura.bindgroup20000.name,外装色変更,DE10 1131|パノラマライナーサザンクロス,misc/thumb_0_11.png
+sakura.bindgroup20000.default,0
+sakura.bindgroup21000.name,外装色変更,DE10 1755|特急有明・水前寺乗入,misc/thumb_0_12.png
+sakura.bindgroup21000.default,0
+sakura.bindgroup22000.name,外装色変更,DE10 1753|BSデジタル号,misc/thumb_0_13.png
+sakura.bindgroup22000.default,0
+sakura.bindgroup23000.name,外装色変更,DE10 1537|わたらせ渓谷鐡道,misc/thumb_0_14.png
+sakura.bindgroup23000.default,0
+sakura.bindgroup24000.name,外装色変更,DE10 1690|SL函館大沼号,misc/thumb_0_15.png
+sakura.bindgroup24000.default,0
+sakura.bindgroup25000.name,外装色変更,DE15 2510|SL冬の湿原号,misc/thumb_0_16.png
+sakura.bindgroup25000.default,0
+sakura.bindgroup26000.name,外装色変更,DE10 1701①|シルフィード,misc/thumb_0_17.png
+sakura.bindgroup26000.default,0
+sakura.bindgroup27000.name,外装色変更,DE10 1741|HEAT281,misc/thumb_0_18.png
+sakura.bindgroup27000.default,0
+sakura.bindgroup28000.name,外装色変更,DE10 1049①|米子入換機1,misc/thumb_0_19.png
+sakura.bindgroup28000.default,0
+sakura.bindgroup29000.name,外装色変更,DE10 1049②|米子入換機2,misc/thumb_0_20.png
+sakura.bindgroup29000.default,0
+sakura.bindgroup30000.name,外装色変更,DE15 1534|富良野・美瑛ノロッコ,misc/thumb_0_21.png
+sakura.bindgroup30000.default,0
+sakura.bindgroup31000.name,外装色変更,DE10 1082|JR貨物関西ロジス,misc/thumb_0_22.png
+sakura.bindgroup31000.default,0
+sakura.bindgroup32000.name,外装色変更,DE15 2558|奥出雲おろち号,misc/thumb_0_23.png
+sakura.bindgroup32000.default,0
+sakura.bindgroup33000.name,外装色変更,DE10 1756|ハイパーサルーン,misc/thumb_0_24.png
+sakura.bindgroup33000.default,0
+sakura.bindgroup34000.name,外装色変更,DE10 1705|旧型客車風,misc/thumb_0_25.png
+sakura.bindgroup34000.default,0
+sakura.bindgroup35000.name,外装色変更,DE10 1660①|旧ノロッコ,misc/thumb_0_26.png
+sakura.bindgroup35000.default,0
+sakura.bindgroup36000.name,外装色変更,DE10 1548|松任工場入換機,misc/thumb_0_27.png
+sakura.bindgroup36000.default,0
+sakura.bindgroup37000.name,外装色変更,DE-10 No.6|三井鉱山セメント田川工場専用線,misc/thumb_0_28.png
+sakura.bindgroup37000.default,0
+sakura.bindgroup38000.name,外装色変更,DE10 1511|JR貨物中央研修センター,misc/thumb_0_29.png
+sakura.bindgroup38000.default,0
+sakura.bindgroup39000.name,外装色変更,DE10 1733②|2代目新更新色,misc/thumb_0_30.png
+sakura.bindgroup39000.default,0
+sakura.bindgroup40000.name,外装色変更,DE10 1014|真岡鐵道部品取り,misc/thumb_0_31.png
+sakura.bindgroup40000.default,0
+sakura.bindgroup41000.name,外装色変更,DE10 1206|ななつ星in現実,misc/thumb_0_32.png
+sakura.bindgroup41000.default,0
+sakura.bindgroup42000.name,外装色変更,DE10 1526|塩尻入換動車,misc/thumb_0_33.png
+sakura.bindgroup42000.default,0
+sakura.bindgroup43000.name,外装色変更,KMDE101|神岡鉄道,misc/thumb_0_34.png
+sakura.bindgroup43000.default,0
+sakura.bindgroup44000.name,外装色変更,TDE11 3|樽見鉄道,misc/thumb_0_35.png
+sakura.bindgroup44000.default,0
+sakura.bindgroup45000.name,外装色変更,TDE102|樽見鉄道,misc/thumb_0_36.png
+sakura.bindgroup45000.default,0
+sakura.bindgroup46000.name,外装色変更,TDE101|樽見鉄道,misc/thumb_0_37.png
+sakura.bindgroup46000.default,0
+sakura.bindgroup47000.name,外装色変更,DE65 2|新潟臨海鉄道,misc/thumb_0_38.png
+sakura.bindgroup47000.default,0
+sakura.bindgroup48000.name,外装色変更,DE10 1701②|シルフィードだったなにか,misc/thumb_0_39.png
+sakura.bindgroup48000.default,0
+
+sakura.bindgroup56000.name,外装色変更,{創}京とれいん|阪急色,misc/thumb_0_X4.png
+sakura.bindgroup56000.default,0
+sakura.bindgroup57000.name,外装色変更,{創}HD300-901|HD300,misc/thumb_0_X3.png
+sakura.bindgroup57000.default,0
+sakura.bindgroup58000.name,外装色変更,{創}DF200 7000|ななつ星in九州,misc/thumb_0_X2.png
+sakura.bindgroup58000.default,0
+sakura.bindgroup59000.name,外装色変更,{創}EDL15 1001|RSCR EDL15,misc/thumb_0_X1.png
+sakura.bindgroup59000.default,0
+
+sakura.bindgroup8000.name,メガネ,黒縁メガネ,
+sakura.bindgroup8000.default,0
+sakura.bindgroup8100.name,メガネ,銀丸メガネ,
+sakura.bindgroup8100.default,0
+sakura.bindgroup8200.name,メガネ,赤ハーフフレームメガネ,
+sakura.bindgroup8200.default,0
+sakura.bindgroup8300.name,メガネ,ディスプレイ,
+sakura.bindgroup8300.default,0
+
+sakura.bindgroup100000.name,アクセサリ,サンタ帽,
+sakura.bindgroup100000.default,0
+sakura.bindgroup100010.name,アクセサリ,ヘルメット,
+sakura.bindgroup100010.default,0
+
+sakura.bindgroup100100.name,首輪,首輪,
+sakura.bindgroup100100.default,0
+
+sakura.bindgroup100200.name,アンテナ,ホイップアンテナ,
+sakura.bindgroup100200.default,0
+sakura.bindgroup100210.name,アンテナ,東武列車無線,
+sakura.bindgroup100210.default,0
+
+sakura.bindgroup100300.name,腕章,腕章,
+sakura.bindgroup100300.default,0
+
+sakura.bindgroup100400.name,艦砲,装甲車,
+sakura.bindgroup100400.default,0
+
+sakura.bindgroup100500.name,爆装,88式地対艦ミサイル,
+sakura.bindgroup100500.default,0
+sakura.bindgroup100510.name,爆装,12式地対艦ミサイル,
+sakura.bindgroup100510.default,0
+
+sakura.bindoption0.group,外装色変更,mustselect
+
+sakura.menu,auto
+
+
+
+//ティセ
+kero.bindgroup59999.name,外装色変更,DD16 303|DD16基本色,misc/thumb_1_0.png
+kero.bindgroup59999.default,1
+kero.bindgroup60000.name,外装色変更,DS-6|電気化学工業,misc/thumb_1_1.png
+kero.bindgroup60000.default,0
+kero.bindgroup61000.name,外装色変更,DD52 1|日本製紙,misc/thumb_1_2.png
+kero.bindgroup61000.default,0
+kero.bindgroup62000.name,外装色変更,DD16 26|苗穂1,misc/thumb_1_3.png
+kero.bindgroup62000.default,0
+kero.bindgroup63000.name,外装色変更,DD16 20②|大宮偽北斗星,misc/thumb_1_4.png
+kero.bindgroup63000.default,0
+kero.bindgroup64000.name,外装色変更,DD16 44②|苗穂3,misc/thumb_1_5.png
+kero.bindgroup64000.default,0
+kero.bindgroup65000.name,外装色変更,DD16 48|苗穂4,misc/thumb_1_6.png
+kero.bindgroup65000.default,0
+kero.bindgroup66000.name,外装色変更,DD16 44①|苗穂2,misc/thumb_1_7.png
+kero.bindgroup66000.default,0
+kero.bindgroup67000.name,外装色変更,DD16 36①|大宮緑北斗星,misc/thumb_1_8.png
+kero.bindgroup67000.default,0
+kero.bindgroup68000.name,外装色変更,DD16 36②|大宮赤,misc/thumb_1_9.png
+kero.bindgroup68000.default,0
+kero.bindgroup69000.name,外装色変更,DD16 20③|台湾高鉄入換機,misc/thumb_1_10.png
+kero.bindgroup69000.default,0
+kero.bindgroup70000.name,外装色変更,DD16 20①|大宮白・青,misc/thumb_1_11.png
+kero.bindgroup70000.default,0
+
+kero.bindgroup79000.name,外装色変更,{創}RSCR DDL16,misc/thumb_1_X1.png
+kero.bindgroup79000.default,0
+
+kero.bindgroup9000.name,メガネ,黒縁メガネ,
+kero.bindgroup9000.default,0
+kero.bindgroup9100.name,メガネ,銀丸メガネ,
+kero.bindgroup9100.default,0
+kero.bindgroup9200.name,メガネ,赤ハーフフレームメガネ,
+kero.bindgroup9200.default,0
+kero.bindgroup9300.name,メガネ,ディスプレイ,
+kero.bindgroup9300.default,0
+
+kero.bindgroup150010.name,アクセサリ,ヘルメット,
+kero.bindgroup150010.default,0
+
+kero.bindgroup150100.name,首輪,首輪,
+kero.bindgroup150100.default,0
+
+kero.bindgroup150200.name,アンテナ,アンテナ,
+kero.bindgroup150200.default,0
+
+kero.bindgroup150300.name,腕章,腕章,
+kero.bindgroup150300.default,0
+
+kero.bindgroup150400.name,艦砲,46サンチ3連砲,
+kero.bindgroup150400.default,0
+kero.bindgroup150090.name,艦砲,みさいるらんちゃー,
+kero.bindgroup150090.default,0
+kero.bindgroup150090.addid,150401
+
+kero.bindgroup150500.name,爆装,90式艦対艦ミサイル,
+kero.bindgroup150500.default,0
+
+kero.bindoption0.group,外装色変更,mustselect
+
+kero.menu,auto
+

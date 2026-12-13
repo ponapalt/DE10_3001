@@ -1,0 +1,11 @@
+//meta info
+type,ghost
+name,とらふぃっく☆とれいん
+uuid,nkchL+dQp7+CGP273hTDFQ==
+sakura.name,ラーシェ
+kero.name,ティセ
+has_terms,0
+craftman,[SSPBT/GL08]Sendai Freight Railyard
+craftmanurl,http://3001.de10.moe/railway.html
+languages,ja
+homeurl,http://ms.shillest.net/ghost/DE10_3001/

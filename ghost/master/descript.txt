@@ -1,0 +1,24 @@
+charset,UTF-8
+readme.charset,UTF-8
+
+name,とらふぃっく☆とれいん
+type,ghost
+craftman,[SSPBT/GL08]Sendai Freight Railyard
+craftmanw,[SSPBT/GL08]Team 仙台総合鉄道部
+craftmanurl,http://3001.de10.moe/railway.html
+
+sakura.name,ラーシェ
+kero.name,ティセ
+
+sstp.allowunspecifiedsend,1
+
+icon,icon.ico
+
+recommended.balloon.path,freight
+recommended.balloon.name,てつどう！
+balloon,freight
+
+shiori,yaya.dll
+
+homeurl,http://ms.shillest.net/ghost/DE10_3001/
+metainfo,http://ms.shillest.net/ghost/DE10_3001/.ukagaka/
