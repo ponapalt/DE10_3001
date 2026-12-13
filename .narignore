@@ -1,5 +1,6 @@
-_cache.spx
-ngm.dat
+# Files excluded when creating the .nar (gitignore syntax).
+# Used by SSP and by build-nar.ps1 / build-site.ps1 of ukagaka-developer. .updateignore includes this file.
+# https://ukatech.shillest.net/ukadoc-spec/descript_install.html
 
 # files for developing the ghost with ukagaka-developer (not shipped in the nar or in network updates)
 /AGENTS.md
@@ -13,18 +14,47 @@ ngm.dat
 # balloon images of sstp.ps1 -Balloon, left only when the script was stopped midway
 /ghost/master/devkit-balloon-*/
 
-# carried over from tools/devkit.narignore of the old development kit
+# the repository's own files; only in the repository
+/.github/
+
+# editor and git settings; only in the repository
+/.editorconfig
+/.gitattributes
+/.gitignore
+
+# these two files themselves; only in the repository
+/.narignore
+/.updateignore
+
+# git metadata (ghost/master/system is a submodule in the repository, but plain files in the nar)
+.git
+.gitmodules
+
+# needed only by network updates (.updateignore includes it again)
+/delete.txt
+
+# network update files
+updates2.dau
+updates.txt
+
+# runtime data and caches
+profile/
+yaya_variable.cfg
+_cache.spx
+ngm.dat
+Thumbs.db
+
+# shells under development (leftovers; not shipped in the nar or in network updates)
+/shell/master_new/
+/shell/master_revocated/
+
+# introduction page for GitHub Pages (copied into the site by build-site.ps1); only in the repository
+/site/
+
+# leftovers of a YAYA system dictionary update, and files of the system dictionary repository
 *.yaya-dic-new
-/ghost/master/dic/system/.github/
-/ghost/master/dic/system/.vscode/
-/ghost/master/dic/system/.gitattributes
-/ghost/master/dic/system/LICENSE
-/ghost/master/dic/system/README.md
 /ghost/master/system/.github/
 /ghost/master/system/.vscode/
 /ghost/master/system/.gitattributes
 /ghost/master/system/LICENSE
 /ghost/master/system/README.md
-
-# metainfo for web applications (not shipped in the nar or in network updates)
-/.ukagaka/

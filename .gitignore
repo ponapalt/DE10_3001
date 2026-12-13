@@ -24,3 +24,7 @@ profile/
 !/shell/master/
 !/shell/master_new/
 !/shell/master_revocated/
+
+# 生成物(GitHub Pages 用の出力、nar、更新ファイル)
+*.nar
+/build/
