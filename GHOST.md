@@ -9,10 +9,22 @@
 - キャラクター（`sakura.name` / `kero.name`）: ラーシェ（DE10 3001）/ ティセ（DD16 303）
 - 作者: [SSPBT/GL08]Team 仙台総合鉄道部
 - 配布先: http://3001.de10.moe/railway.html（`craftmanurl`）
-- ネットワーク更新の URL: http://ms.shillest.net/ghost/DE10_3001/（`descript.txt` の `homeurl` と `yaya_homeurl.txt` の `On_homeurl`）
+- ネットワーク更新の URL: https://ponadocs.shillest.net/DE10_3001/（GitHub Pages。独自ドメインで、`ghost/master/descript.txt` の `homeurl` と `ghost/master/yaya_homeurl.txt` の `On_homeurl`。緊急モードも同じ `yaya_homeurl.txt` を読む）。詳しくは「配布（GitHub Pages）」
 - 元にしたテンプレートやゴースト: YAYA ゴーストテンプレート「文」、かんたん文スクリプト「あやりりす」「あやりりす/EX」
 - バージョン管理: git（GitHub: `ponapalt/DE10_3001`）。以前は SVN で管理していた（r851 の時点の内容を取り込み、SVN の履歴は引き継いでいない）。
-- metainfo（Web アプリ向けのゴースト情報）: ルートの `.ukagaka/`（`descript.txt`、`icon.png`、`preview/sakura.png`・`kero.png`）。公開先は `http://ms.shillest.net/ghost/DE10_3001/.ukagaka/` で、`ghost/master/descript.txt` の `metainfo` に書いてある。UUID（`.ukagaka/descript.txt` の `uuid`）はこの URL から決まるので、URL を変えるときは計算し直す。`.narignore` に `/.ukagaka/` があり、nar とネットワーク更新（`updates2.dau`）には入らない。`preview/` はシェルの `surface0`（`\0`）と `surface10`（`\1`）を SSP で描いたもの。シェルの立ち絵を変えたら入れ替える。`icon.png` は `ghost/master/icon.ico`（16px）を 64px に拡大したもの。
+- metainfo（[metainfo-standard](https://github.com/ukatech/metainfo-standard)。Web アプリ向けのゴースト情報）: ルートの `.ukagaka/`（`descript.txt`、`icon.png`、`preview/sakura.png`・`kero.png`）。公開先は `https://ponadocs.shillest.net/DE10_3001/.ukagaka/` で、`ghost/master/descript.txt` の `metainfo` に書いてある（`githubrepo` も）。nar とネットワーク更新（`updates2.dau`）にも含める（metainfo-standard の推奨）。
+  - UUID（`tMg2oNVLiegVuy4zGlUGSw==`）は metainfo の URL の文字列から決まる。**URL を 1 文字でも変えると UUID が変わる**ので、独自ドメインやパスを変えるときは、UUID を計算し直して `.ukagaka/descript.txt` に書く（MD5 を base64 にしたもの。`references/metainfo-format.md`）。SVN 時代の metainfo の URL（旧 homeurl の `.ukagaka/`）から作った UUID は `nkchL+dQp7+CGP273hTDFQ==`。
+  - タグ（`tags`）: `all-ages`（年齢区分）、`original`（出自）、`female`、`animal-ears`、`comedy`、`dressup`、`tool`、`鉄道`、`擬人化`。年齢区分と出自は作者が確かめること。`languages` は `Japanese`。
+  - `preview/` はシェルの `surface0`（`\0`）と `surface10`（`\1`）を SSP で描いたもの（シェルの画像の利用は作者が了承済み）。シェルの立ち絵を変えたら入れ替える。`icon.png` は `ghost/master/icon.ico`（16px）を 64px に拡大したもの。
+  - GitHub の Topics（`ukagaka`、`ukagaka-ghost`、`sirefaso`、`sosiremi`）はリポジトリの設定で付ける（ファイルでは管理できない）。
+
+## 配布（GitHub Pages）
+
+- 辞書チェック（`auto check`）が通った `main` / `master` の push ごとに、`.github/workflows/auto_deploy.yml` が ukagaka-developer の `build-site.ps1` を動かし、nar（`DE10_3001.nar`）と更新ファイル一式（`updates2.dau`、`updates.txt`、載せたファイル）を GitHub Pages に出す。同じ nar は Releases（タグ `latest`、常に 1 つ）にも置く。`updates2.dau` と `updates.txt` はリポジトリに入れない（`.gitignore`）。
+- 手元では `scripts/build-site.ps1`（ukagaka-developer。`-ListOnly` で一覧だけ）で `build/site` に同じものを作れる。リポジトリの Settings > Pages > Source は「GitHub Actions」にしておく。
+- nar と更新ファイルの範囲は `.narignore` と `.updateignore`（gitignore 記法。ホワイトリストの `.narinclude` / `.updateinclude` は、`build-site.ps1` が読めないので、やめた）。`shell/master_new` と `shell/master_revocated`（開発作業中の残骸）は、nar にも更新ファイルにも入れない。`delete.txt` は更新だけ、`site/`（紹介ページを作るなら）は Pages だけ。
+- 同梱バルーン `freight/`（`install.txt` の `balloon.directory`）は、ゴーストの更新から `.updateignore` で外し、独自の `homeurl`（`https://ponadocs.shillest.net/DE10_3001/freight/`。`freight/descript.txt`）で別に更新する。`build-site.ps1` が `freight/updates2.dau` を出す。
+- **旧 homeurl**（SVN 時代の `http://ms.shillest.net/ghost/DE10_3001/` と、バルーンの `http://ms.shillest.net/ghost/freight-balloon/`）の利用者を新しい homeurl に移すには、旧 URL に、新しい homeurl を運ぶだけの凍結した更新ファイルを置く（`references/workflows/pages.md` の「homeurl を移す」）。凍結版の更新ファイルは `build/` に作り、旧サーバーに手でアップロードする。載せたファイルを旧サーバーで変えない。
 
 ## ライセンス
 
@@ -91,6 +103,6 @@
   - 各 `descript.txt` / `install.txt` / `surfaces.txt` / `surfacetable.txt` の `charset` と、`yaya.txt` / `yaya_emerg.txt` の `charset.dic` は UTF-8。readme は `readme.charset,UTF-8`（ゴーストは `ghost/master/descript.txt`、バルーンは `freight/descript.txt`）。
   - `ghost/master/kneel.txt`、`ghost/master/mop/*.txt` は Shift_JIS のまま（charset の宣言がなく、外部のプログラムが読む可能性があるため。UTF-8 にしない）。
   - `yaya_change.txt` の `OnMinamoSaveDataRead` は、ほかのゴーストのセーブデータを `FCHARSET(0)`（Shift_JIS）で読んでいる。これは読み込み先の都合なので変えない。
-- `shell/` は `shell/master` だけを扱う。それ以外のシェルは大量のテスト用なので触らない。
+- `shell/` は `shell/master` だけを扱う。`shell/master_new` と `shell/master_revocated` は開発作業中の残骸で、nar・更新ファイルには入れない（`.narignore`）。
 - `ghost/master/system/` は submodule（上流 yaya-dic）なので編集しない。
 - `ghost/master/updates.txt` / `updates2.dau` は SSP が作るファイルなので、手で編集しない。
