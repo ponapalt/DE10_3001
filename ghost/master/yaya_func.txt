@@ -28,6 +28,9 @@ last_http_body
 last_http_headers
 last_http_info
 last_http_tls
+last_http_req
+last_http_h3
+last_http_note
 '>>
 
 	ERASEVAR(SPLIT(_var,C_CRLF))
@@ -869,20 +872,25 @@ PingDisp
 
 //--HTTP取得(\![execute,http-get] の結果を、\b[2] のタブで見せる)--------------------------------
 // 流れ: Menu_HttpGet(入力ボックスを開く)
-//   → OnHttpGetInput(URLを検査して取得を始める)
+//   → OnHttpGetInput(URLを検査して取得を始める。https は、まず HTTP/3 を短いタイムアウトで試す)
 //   → OnExecuteHTTPInfo(--info の通信情報を控える。Complete/Failure より先に届く)
-//   → OnHttpGetDone / OnHttpGetDoneFailure(結果を控えて、本文タブを表示する)
+//   → OnHttpGetDone / OnHttpGetDoneFailure(結果を控えて、本文タブを表示する。
+//        HTTP/3 が timeout / error で失敗したときは、--http3 を外して(HTTP/2 か 1.1 で)取り直す)
 //   → OnHttpGetTab(タブを押すたびに、控えた結果から描き直す)
+// HTTP/3(--http3、SSP 2.9.47)は、QUIC を張れなかったときに「リクエストを送る前なら」SSP 自身が TCP に切り替えるが、
+// 送ったあとの失敗では切り替えない。そこで、HTTP/3 の試行は短い --timeout(HttpGetTimeoutH3)にして、
+// それでも timeout / error なら、ここで通常の --timeout(HttpGetTimeout)で取り直す。
+// 画面に入る量は、yaya_balloon.txt の部品(BalloonProbe / BalloonLines / BalloonCols / BalloonList / BalloonClip)で見積もる。
 // 注意: --keep-error-body を付けているが、SSP 2.9.47 で確かめたところ、404 の応答の本文は Reference3 に入らなかった
 //   (Complete の本文は入る)。入らなかったときは「エラー応答の本文は受け取れませんでした」と表示する。
-// 取得した本文・ヘッダ・通信情報は外部から来た文字列なので、必ず HttpGetEsc / HttpGetShort / HttpGetClip を通してから
+// 取得した本文・ヘッダ・通信情報は外部から来た文字列なので、必ず HttpGetEsc / HttpGetShort / BalloonClip を通してから
 // 出力する(通さないと、さくらスクリプトや %変数 として実行・展開される)。
 Menu_HttpGet
 {
 	<<"
 	ラ０５：%(Title('httpget'))\![open,inputbox,OnHttpGetInput]指定したURLにウェブページを取りに行って、返ってきた中身を見せるよ。
 	テ１２０：http:// か https:// から始まるURLを入力して下さい。
-	テ１０：結果は、本文・ヘッダ・通信情報のタブで切り替えて見られます。長い本文は、バルーンに収まる分だけの表示です。
+	テ１０：結果は、本文・ヘッダ・通信情報のタブで切り替えて見られます。https のURLは、まず HTTP/3 で試して、だめなら HTTP/2 に切り替えます。長い内容は、バルーンに収まる分だけの表示です。
 	">>
 	--
 	"\0\n\n[half]\__q[OnMenu_NetworkTool]\_b[image/return.png,inline,opaque]\__q"
@@ -915,18 +923,55 @@ OnHttpGetInput
 	}
 	else {
 		last_http_url = _url
+		last_http_req = _url
 		last_http_code = ''
 		last_http_failed = 0
 		last_http_body = ''
 		last_http_headers = ''
 		last_http_info = IHASH()
 		last_http_tls = IHASH()
+		last_http_note = ''
+		last_http_h3 = HttpGetUseH3(_url)
 		_scr = "\C\1\c\b[-1]\0\_q\b[2]\c"
-		_scr += "\![execute,http-get,%(_url),--async=OnHttpGetDone,--nofile=UTF-8,--info,--keep-error-body,--timeout=15,--nodescript]"
+		_scr += BalloonProbe(0)
+		_scr += HttpGetCommand(_url,last_http_h3)
 		_scr += Title('httpget')
 		_scr += "\s[6]取得中だよ…"
+		if last_http_h3 {
+			// HTTP/3 に対応していないサーバーでは、SSP が QUIC を諦めるまで数秒〜十数秒かかることがある(--timeout では縮められない)
+			_scr += "\nまず HTTP/3 で試してるよ。\nだめなら HTTP/2 に切り替えるから、ちょっと待ってね。"
+		}
 	}
 	_scr
+}
+
+// 応答を待つ秒数。HTTP/3 の試行は短く(だめなら取り直す)、取り直しや http は通常の長さ。
+// 注意: --timeout は「リクエストを送ったあとの応答待ち」で、SSP 2.9.47 では QUIC の握手の待ち(HTTP/3 に対応していない
+// サーバーで、初回に数秒〜十数秒)は縮まらない。その待ちはホストごとに、SSP を終了するまでの初回だけ
+HttpGetTimeoutH3
+{
+	5
+}
+
+HttpGetTimeout
+{
+	15
+}
+
+// HTTP/3 を試すURLか(https だけ。http は --http3 が無視されるので、試す意味がない)
+HttpGetUseH3
+{
+	RE_SEARCH(_argv[0],'^[Hh][Tt][Tt][Pp][Ss]://')
+}
+
+// \![execute,http-get] のタグ。_argv[0]: URL(検査済み)、_argv[1]: 1 なら --http3 で短いタイムアウト
+HttpGetCommand
+{
+	_opt = ",--timeout=%(HttpGetTimeout())"
+	if _argv[1] {
+		_opt = ",--http3,--timeout=%(HttpGetTimeoutH3())"
+	}
+	"\![execute,http-get,%(_argv[0]),--async=OnHttpGetDone,--nofile=UTF-8,--info,--keep-error-body%(_opt),--nodescript]"
 }
 
 // 入力されたURLを検査して、さくらスクリプトのタグの引数に置ける形にして返す。取りに行けないURLなら空文字列
@@ -993,8 +1038,34 @@ OnHttpGetDone
 
 OnHttpGetDoneFailure
 {
-	void HttpGetStore(1)
-	HttpGetRender('body')
+	_scr = ''
+	if last_http_h3 && HttpGetRetryable(reference[4]) {
+		// HTTP/3 の試行が、応答のないまま終わった。--http3 を外して、通常の長さの --timeout で取り直す
+		// (SSP は、リクエストを送ったあとの失敗では TCP に切り替えない)
+		last_http_h3 = 0
+		last_http_note = TOSTR(reference[4])
+		if STRLEN(last_http_info['errormsg']) {
+			last_http_note += ' / ' + last_http_info['errormsg']
+		}
+		last_http_code = ''
+		last_http_failed = 0
+		last_http_info = IHASH()
+		last_http_tls = IHASH()
+		_scr = "\C\0\_q\c\b[2]\![set,choicetimeout,0]\0" + BalloonProbe(0) + Title('httpget')
+		_scr += "\s[6]HTTP/3 がだめだったから、HTTP/2 で取り直すよ…"
+		_scr += HttpGetCommand(last_http_req,0)
+	}
+	else {
+		void HttpGetStore(1)
+		_scr = HttpGetRender('body')
+	}
+	_scr
+}
+
+// HTTP/3 の失敗のうち、取り直して意味のあるもの(応答が無かった。HTTP のステータス番号や、そのほかの失敗は取り直さない)
+HttpGetRetryable
+{
+	_argv[0] == 'timeout' || _argv[0] == 'error'
 }
 
 OnHttpGetTab
@@ -1023,16 +1094,21 @@ HttpGetStore
 	last_http_headers = reference[6]
 }
 
-// バルーンに収まる行数(本文を切った場合は、この行数のあとに「以下省略」の1行が付く)と、1行の幅(半角の数)。
-// 実際のバルーンより少し小さめにしてある
+// 画面の枠(タイトル、ステータス行、タブ行、フッタのボタン)が使う行数。タブの中身は、バルーンに入る行数からこれを引いた分
+HttpGetChromeLines
+{
+	6
+}
+
+// タブの中身に使える行数(中身を切った場合の「以下省略」の行も含む)と、1行の幅(半角の数)
 HttpGetMaxLines
 {
-	13
+	BalloonLines(0) - HttpGetChromeLines()
 }
 
 HttpGetLineWidth
 {
-	44
+	BalloonCols(0)
 }
 
 HttpGetRender
@@ -1044,7 +1120,7 @@ HttpGetRender
 	if GETTYPE(last_http_tls) != 5 {
 		last_http_tls = IHASH()
 	}
-	_scr = "\C\0\_q\c\b[2]\![set,choicetimeout,0]\0" + Title('httpget')
+	_scr = "\C\0\_q\c\b[2]\![set,choicetimeout,0]\0" + BalloonProbe(0) + Title('httpget')
 	_scr += HttpGetStatusLine()
 	_scr += HttpGetTabBar(_tab)
 	case _tab {
@@ -1071,7 +1147,26 @@ HttpGetStatusLine
 	if last_http_failed {
 		_color = '192,0,0'
 	}
-	"\f[color,%(_color)]%(HttpGetEsc(last_http_code))\f[color,default] %(HttpGetShort(last_http_url,36))\n"
+	_badge = HttpGetVersionBadge()
+	_w = HttpGetLineWidth() - STRLEN(last_http_code) - STRLEN(_badge) - 2
+	if _w < 16 {
+		_w = 16
+	}
+	"\f[color,%(_color)]%(HttpGetEsc(last_http_code))\f[color,default]%(_badge) %(HttpGetShort(last_http_url,_w))\n"
+}
+
+// 通信したHTTPのバージョン(" h3"、" h2"、" h1.1")。HTTP/3 が失敗して取り直したときは " h3→h2" のように出す
+HttpGetVersionBadge
+{
+	_v = last_http_info['http_version']
+	_ret = ''
+	if STRLEN(_v) {
+		_ret = ' h' + HttpGetEsc(_v)
+		if STRLEN(last_http_note) {
+			_ret = ' h3→h' + HttpGetEsc(_v)
+		}
+	}
+	_ret
 }
 
 HttpGetTabBar
@@ -1107,9 +1202,11 @@ HttpGetTabBody
 {
 	_scr = ''
 	_lines = HttpGetMaxLines()
+	_w = HttpGetLineWidth()
 	if last_http_failed {
-		_scr += "\f[color,192,0,0]%(HttpGetFailMessage())\f[color,default]\n"
-		_lines -= 2
+		_msg = "\f[color,192,0,0]%(HttpGetFailMessage())\f[color,default]"
+		_scr += _msg + '\n'
+		_lines -= BalloonScriptLines(_msg,_w)
 	}
 	if STRLEN(last_http_body) == 0 {
 		if last_http_failed {
@@ -1120,7 +1217,7 @@ HttpGetTabBody
 		}
 	}
 	else {
-		_scr += HttpGetClip(last_http_body,_lines,HttpGetLineWidth()) + '\n'
+		_scr += BalloonClip(last_http_body,_lines,_w) + '\n'
 	}
 	_scr
 }
@@ -1132,9 +1229,189 @@ HttpGetTabHeader
 		_scr = '(ヘッダはありません)\n'
 	}
 	else {
-		_scr = HttpGetClip(last_http_headers,HttpGetMaxLines(),HttpGetLineWidth()) + '\n'
+		_scr = BalloonList(HttpGetHeaderItems(),HttpGetMaxLines(),HttpGetLineWidth())
 	}
 	_scr
+}
+
+// 応答ヘッダを、見たいものから順に並べた項目(LF 区切り。1項目が1行以上)にする。BalloonList に渡して、入る分だけ出す。
+//   先頭: 種類・サイズ・圧縮・転送先・サーバー・経由(CDN など)・HTTP/3 の案内・日時・更新・キャッシュ・Cookie・HSTS・守りのヘッダ…
+//   そのあとに、上に出さなかったヘッダを、届いた順に「名前: 値」で並べる(1行ずつ)。
+// 名前は大文字小文字を区別せずに照合し(HTTP/2・3 は小文字で届く)、表示は届いた形のまま。リダイレクトを追って応答が
+// 複数あるときは、最後の応答(最後の HTTP/ 行より後)だけを見る。値は外から来たものなので HttpGetShort / HttpGetEsc で無害化する
+HttpGetHeaderItems
+{
+	_cols = HttpGetLineWidth()
+	_vw = _cols * 2 - 16
+	_raw = REPLACE(last_http_headers,CHR(0xd),'')
+	_raw = REPLACE(_raw,CHR(1),CHR(0xa))
+	_lines = RE_SPLIT(_raw,'\n')
+	_n = ARRAYSIZE(_lines)
+	_on = IARRAY
+	_nm = IARRAY
+	_vl = IARRAY
+	_first = IHASH()
+	_cnt = IHASH()
+	_i = 0
+	_p = 0
+	_name = ''
+	_val = ''
+	for _i = 0 ; _i < _n ; _i++ {
+		if RE_SEARCH(_lines[_i],'^HTTP/') {
+			_on = IARRAY
+			_nm = IARRAY
+			_vl = IARRAY
+			_first = IHASH()
+			_cnt = IHASH()
+			continue
+		}
+		_p = STRSTR(_lines[_i],':',0)
+		if _p <= 0 {
+			continue
+		}
+		_name = RE_REPLACE(SUBSTR(_lines[_i],0,_p),'^\s+|\s+$','')
+		_val = RE_REPLACE(SUBSTR(_lines[_i],_p + 1,STRLEN(_lines[_i])),'^\s+|\s+$','')
+		_on ,= _name
+		_nm ,= TOLOWER(_name)
+		_vl ,= _val
+		if TOINT(_cnt[TOLOWER(_name)]) == 0 {
+			_first[TOLOWER(_name)] = _val
+		}
+		_cnt[TOLOWER(_name)] = TOINT(_cnt[TOLOWER(_name)]) + 1
+	}
+	_total = ARRAYSIZE(_nm)
+
+	// 先頭に出すもの(キーは小文字のヘッダ名。*で始まるものは、いくつかのヘッダをまとめて1行にする)
+	_spec = 'content-type|種類,content-length|サイズ,content-encoding|圧縮,location|転送先,server|サーバー,*platform|経由'
+	_spec += ',alt-svc|Alt-Svc,date|日時,last-modified|更新,cache-control|キャッシュ,expires|期限,etag|ETag'
+	_spec += ',set-cookie|Cookie,strict-transport-security|HSTS,*security|守り,access-control-allow-origin|CORS'
+	_spec += ',content-disposition|保存名,content-language|言語,retry-after|再試行,www-authenticate|認証,refresh|更新指示'
+	_spec += ',x-powered-by|実装,via|経由路'
+	_specs = SPLIT(_spec,',')
+	_items = ''
+	_used = IHASH()
+	_sp = IARRAY
+	_k = ''
+	_v = ''
+	_t = IARRAY
+	_g = IARRAY
+	_j = 0
+	_m = 0
+	_s = ''
+	_cn = ''
+	for _i = 0 ; _i < ARRAYSIZE(_specs) ; _i++ {
+		_sp = SPLIT(_specs[_i],'|')
+		_k = _sp[0]
+		_v = ''
+		case _k {
+			when '*platform' {
+				// どのサービスを通ってきたかが分かるヘッダ
+				_t = SPLIT('cf-ray=Cloudflare,x-amz-cf-id=CloudFront,x-github-request-id=GitHub,x-vercel-id=Vercel,x-azure-ref=Azure,x-fastly-request-id=Fastly,x-nf-request-id=Netlify,fly-request-id=Fly.io,x-akamai-request-id=Akamai',',')
+				_s = ''
+				for _j = 0 ; _j < ARRAYSIZE(_t) ; _j++ {
+					_g = SPLIT(_t[_j],'=')
+					if TOINT(_cnt[_g[0]]) > 0 {
+						if STRLEN(_s) {
+							_s += '／'
+						}
+						_s += _g[1]
+						_used[_g[0]] = 1
+					}
+				}
+				_v = HttpGetShort(_s,_vw)
+			}
+			when '*security' {
+				// 守りのヘッダ(あるものだけ名前を並べる)
+				_t = SPLIT('content-security-policy=CSP,x-frame-options=X-Frame-Options,x-content-type-options=nosniff,referrer-policy=Referrer-Policy,permissions-policy=Permissions-Policy,cross-origin-opener-policy=COOP,cross-origin-resource-policy=CORP,cross-origin-embedder-policy=COEP',',')
+				_s = ''
+				for _j = 0 ; _j < ARRAYSIZE(_t) ; _j++ {
+					_g = SPLIT(_t[_j],'=')
+					if TOINT(_cnt[_g[0]]) > 0 {
+						if STRLEN(_s) {
+							_s += '・'
+						}
+						_s += _g[1]
+						_used[_g[0]] = 1
+					}
+				}
+				_v = HttpGetShort(_s,_vw)
+			}
+			when 'content-length' {
+				if TOINT(_cnt[_k]) > 0 && RE_SEARCH(_first[_k],'^[0-9]+$') {
+					_v = HttpGetBytes(TOINT(_first[_k]))
+					_used[_k] = 1
+				}
+			}
+			when 'set-cookie' {
+				// 件数と、名前(値は出さない)
+				_m = TOINT(_cnt[_k])
+				if _m > 0 {
+					_s = ''
+					for _j = 0 ; _j < _total ; _j++ {
+						if _nm[_j] == _k {
+							_cn = ''
+							if RE_SEARCH(_vl[_j],'^([^=;]+)=') {
+								_cn = RE_GETSTR[1]
+							}
+							if STRLEN(_cn) && STRLEN(_s) < 60 {
+								if STRLEN(_s) {
+									_s += ', '
+								}
+								_s += _cn
+							}
+						}
+					}
+					_v = "%(_m)件(" + HttpGetShort(_s,_vw - 8) + ')'
+					_used[_k] = 1
+				}
+			}
+			when 'alt-svc' {
+				// HTTP/3 に対応しているとサーバーが案内しているか
+				if TOINT(_cnt[_k]) > 0 {
+					if RE_SEARCH(_first[_k],'(^|[ ,;])h3(-[0-9]+)?=') {
+						_v = 'HTTP/3 に対応と案内している'
+					}
+					else {
+						_v = HttpGetShort(_first[_k],_vw)
+					}
+					_used[_k] = 1
+				}
+			}
+			when 'strict-transport-security' {
+				if TOINT(_cnt[_k]) > 0 {
+					_v = HttpGetShort(_first[_k],_vw)
+					if RE_SEARCH(_first[_k],'max-age=([0-9]+)') {
+						_s = "%(TOINT(RE_GETSTR[1]) / 86400)日"
+						if RE_SEARCH(_first[_k],'includeSubDomains') {
+							_s += '・サブドメイン含む'
+						}
+						if RE_SEARCH(_first[_k],'preload') {
+							_s += '・preload'
+						}
+						_v = _s
+					}
+					_used[_k] = 1
+				}
+			}
+			others {
+				if TOINT(_cnt[_k]) > 0 {
+					_v = HttpGetShort(_first[_k],_vw)
+					_used[_k] = 1
+				}
+			}
+		}
+		if STRLEN(_v) {
+			_items += HttpGetInfoLine(_sp[1],_v)
+		}
+	}
+
+	// 上に出さなかったヘッダを、届いた順に1行ずつ
+	for _i = 0 ; _i < _total ; _i++ {
+		if TOINT(_used[_nm[_i]]) == 0 {
+			_items += HttpGetShort(_on[_i] + ': ' + _vl[_i],_cols - 1) + CHR(10)
+		}
+	}
+	_items
 }
 
 // --info の値を表にする(cURL の -w 変数と同じ名前。値のないキーは来ない)
@@ -1152,17 +1429,16 @@ HttpGetTabInfo
 			_ver = '(HTTP/' + HttpGetEsc(_hv) + ')'
 		}
 		_scr += HttpGetInfoLine('応答',HttpGetEsc(_i['response_code']) + _ver)
+		if STRLEN(last_http_note) {
+			_scr += HttpGetInfoLine('経緯','HTTP/3 は ' + HttpGetShort(last_http_note,30) + ' で取り直し')
+		}
+		_scr += HttpGetInfoLine('エラー',HttpGetShort(_i['errormsg'],80))
 		_scr += HttpGetInfoLine('種類',HttpGetShort(_i['content_type'],36))
 		_scr += HttpGetInfoLine('圧縮',HttpGetEsc(_i['content_encoding']))
 
 		_size = _i['size_download']
 		if STRLEN(_size) {
-			_bytes = TOINT(_size)
-			_sz = "%(_bytes)バイト"
-			if _bytes >= 1024 {
-				_kb10 = _bytes * 10 / 1024
-				_sz += "(%(_kb10 / 10).%(_kb10 % 10)KB)"
-			}
+			_sz = HttpGetBytes(TOINT(_size))
 			if STRLEN(_i['speed_download']) {
 				_sz += "／%(TOINT(_i['speed_download']))B/s"
 			}
@@ -1176,10 +1452,10 @@ HttpGetTabInfo
 			_key = ''
 			for _k = 1 ; _k <= _nr && _k <= 3 ; _k++ {
 				_key = "redirect_url_%(_k)"
-				_scr += '　→' + HttpGetShort(_i[_key],36) + '\n'
+				_scr += '　→' + HttpGetShort(_i[_key],HttpGetLineWidth() - 3) + CHR(10)
 			}
 			if _nr > 3 {
-				_scr += "　…ほか%(_nr - 3)回\n"
+				_scr += "　…ほか%(_nr - 3)回" + CHR(10)
 			}
 			if _nr > 0 {
 				_scr += HttpGetInfoLine('最終',HttpGetShort(_i['url_effective'],36))
@@ -1205,9 +1481,26 @@ HttpGetTabInfo
 			}
 			_scr += HttpGetInfoLine('累計',_t)
 		}
-		_scr += HttpGetInfoLine('エラー',HttpGetShort(_i['errormsg'],80))
+		// 上から優先度の順。入りきらないぶんは、下の行から省く
+		_scr = BalloonList(_scr,HttpGetMaxLines(),HttpGetLineWidth())
 	}
 	_scr
+}
+
+// バイト数を「1234バイト(1.2KB)」「3145728バイト(3.0MB)」の形にする
+HttpGetBytes
+{
+	_bytes = TOINT(_argv[0])
+	_ret = "%(_bytes)バイト"
+	if _bytes >= 1048576 {
+		_mb10 = _bytes * 10 / 1048576
+		_ret += "(%(_mb10 / 10).%(_mb10 % 10)MB)"
+	}
+	elseif _bytes >= 1024 {
+		_kb10 = _bytes * 10 / 1024
+		_ret += "(%(_kb10 / 10).%(_kb10 % 10)KB)"
+	}
+	_ret
 }
 
 // TLS タブを出すか。要求した URL が https か、TLS 情報が届いたとき(http から https へ転送されたときなど)
@@ -1236,7 +1529,7 @@ HttpGetTabTLS
 	}
 	else {
 		if _t['code'] == 'sslverify' {
-			_scr += "\f[color,192,0,0]証明書の検証に失敗しました\f[color,default]\n"
+			_scr += "\f[color,192,0,0]証明書の検証に失敗しました\f[color,default]" + CHR(10)
 			_scr += HttpGetInfoLine('理由',HttpGetShort(_i['errormsg'],80))
 		}
 		else {
@@ -1255,6 +1548,7 @@ HttpGetTabTLS
 		if STRLEN(_chain) {
 			_scr += HttpGetInfoLine('連鎖',HttpGetShort(REPLACE(_chain,',',' > '),100))
 		}
+		_scr = BalloonList(_scr,HttpGetMaxLines(),HttpGetLineWidth())
 	}
 	_scr
 }
@@ -1304,12 +1598,12 @@ HttpGetCertPeriod
 	_ret
 }
 
-// 「ラベル：値」の1行。値が空なら何も出さない(値は呼び出し側で無害化済みのもの)
+// 「ラベル：値」の1項目(BalloonList に渡す形。末尾が LF)。値が空なら何も出さない(値は呼び出し側で無害化済みのもの)
 HttpGetInfoLine
 {
 	_ret = ''
 	if STRLEN(_argv[1]) {
-		_ret = "%(_argv[0])：%(_argv[1])\n"
+		_ret = "%(_argv[0])：%(_argv[1])" + CHR(10)
 	}
 	_ret
 }
@@ -1362,14 +1656,16 @@ HttpGetEsc
 	REPLACE(_s,'%','\%')
 }
 
-// 無害化したうえで、半角換算で _argv[1] を超える分を「…」で切る(1行用)
+// 無害化したうえで、半角換算で _argv[1] に収まるように切る(1行用)。切ったときは「…」(半角換算で2)を付けても _argv[1] を超えない
 HttpGetShort
 {
 	_s = _argv[0]
 	_max = _argv[1]
 	_len = STRLEN(_s)
 	_out = ''
+	_head = ''
 	_w = 0
+	_hw = -1
 	_i = 0
 	_cut = 0
 	_c = ''
@@ -1381,9 +1677,11 @@ HttpGetShort
 		if _code < 32 || _code == 127 {
 			continue
 		}
-		_u = 2
-		if _code < 0x80 || (_code >= 0xff61 && _code <= 0xff9f) {
-			_u = 1
+		_u = BalloonUnit(_code)
+		// 「…」の分(2)を空けた位置を控えておく(最後まで入りきらなかったときは、そこで切る)
+		if _hw < 0 && _w + _u > _max - 2 {
+			_hw = _w
+			_head = _out
 		}
 		if _w + _u > _max {
 			_cut = 1
@@ -1392,96 +1690,11 @@ HttpGetShort
 		_out += _c
 		_w += _u
 	}
-	_out = HttpGetEsc(_out)
 	if _cut {
-		_out += '…'
+		_out = HttpGetEsc(_head) + '…'
 	}
-	_out
-}
-
-// 本文やヘッダを、さくらスクリプトとして解釈されないようにしたうえで、バルーンに収まる行数で切る。
-//   _argv[0]: 文字列(改行は CHR(1) か LF / CRLF)  _argv[1]: 最大行数  _argv[2]: 1行の幅(半角の数)
-// 行頭の空白と空行は詰める。長い行は幅で折り返したものとして数える。切ったときは末尾に「以下省略」を付ける
-HttpGetClip
-{
-	_text = REPLACE(_argv[0],CHR(0xd),'')
-	_text = REPLACE(_text,CHR(1),CHR(0xa))
-	_maxl = _argv[1]
-	_w = _argv[2]
-	_total = STRLEN(_text)
-	_scan = _total
-	if _scan > 3000 {
-		_scan = 3000
-	}
-	_out = ''
-	_line = 1
-	_col = 0
-	_atstart = 1
-	_pendnl = 0
-	_cut = 0
-	_i = 0
-	_c = ''
-	_code = 0
-	_u = 0
-	for _i = 0 ; _i < _scan ; _i++ {
-		_c = SUBSTR(_text,_i,1)
-		_code = CHRCODE(_c)
-		if _code == 0xa {
-			if _atstart == 0 {
-				_pendnl = 1
-				_atstart = 1
-			}
-			continue
-		}
-		if _code == 9 {
-			_c = ' '
-			_code = 32
-		}
-		if _code < 32 || _code == 127 {
-			continue
-		}
-		if _atstart && (_code == 32 || _code == 0x3000) {
-			continue
-		}
-		if _pendnl {
-			if _line >= _maxl {
-				_cut = 1
-				break
-			}
-			_out += '\n'
-			_line += 1
-			_col = 0
-			_pendnl = 0
-		}
-		_u = 2
-		if _code < 0x80 || (_code >= 0xff61 && _code <= 0xff9f) {
-			_u = 1
-		}
-		if _col + _u > _w {
-			if _line >= _maxl {
-				_cut = 1
-				break
-			}
-			_line += 1
-			_col = 0
-		}
-		if _code == 92 {
-			_out += '\\'
-		}
-		elseif _code == 37 {
-			_out += '\%'
-		}
-		else {
-			_out += _c
-		}
-		_col += _u
-		_atstart = 0
-	}
-	if _cut == 0 && _scan < _total {
-		_cut = 1
-	}
-	if _cut {
-		_out += "…\n\f[color,128,128,128](以下省略。全%(_total)文字)\f[color,default]"
+	else {
+		_out = HttpGetEsc(_out)
 	}
 	_out
 }

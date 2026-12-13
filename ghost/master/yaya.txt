@@ -37,6 +37,7 @@ dic, yaya_etc.txt			// 種々のイベント辞書
 dic, yaya_dressup.txt		// 着せ替え
 dic, yaya_anchor_lib.txt	// 用語解説
 dic, yaya_anchor.txt		// 用語解説
+dic, yaya_balloon.txt		// バルーンに収まる量の見積もり
 dic, yaya_func.txt			// 機能群
 
 //------------------------------------------------------------------------------

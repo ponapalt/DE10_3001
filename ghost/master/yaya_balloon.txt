@@ -1,0 +1,317 @@
+//******************************************************************************
+// バルーンに収まる量の見積もり(どの機能からでも使える部品)
+//******************************************************************************
+// 何文字・何行がバルーンに入るかを、SSP が教えるバルーンの実寸から見積もって、
+// 入るだけ表示する。yaya_func.txt のHTTP取得(HttpGet*)が使っている。
+//
+// 使い方
+//   1. 表示を作るスクリプトの中で、\b[...] などでバルーンを切り替えたあとに BalloonProbe() を入れる。
+//      SSP がバルーンの実寸(行数・幅・文字幅)を OnBalloonMetrics0 / 1 で返すので、それを控える。
+//      返ってくるのは非同期(表示を作る関数の中では、まだ届いていない)。そのため、表示を作る関数より
+//      前に再生されるスクリプトに入れる。届くまでは既定値(BalloonDefaultLines / BalloonDefaultCols)で見積もる。
+//   2. BalloonLines(スコープ) = バルーンに入る行数、BalloonCols(スコープ) = 1行に入る半角の数。
+//      スコープは 0(\0)か 1(\1)。省くと 0。
+//   3. 表示は次のどちらかで作る(どちらも、外から来た文字列を無害化する。呼び出し側で \ % をエスケープしない)。
+//      BalloonClip(本文, 最大行数, 1行の幅)
+//        長い文章を、入る行数に切る。切ったときは末尾に「以下省略」の行が付く(最大行数に含める)
+//        行頭の空白と空行は詰める。改行は CHR(1) か LF か CRLF
+//      BalloonList(項目, 最大行数, 1行の幅)
+//        優先度の順に並べた項目を、入る数だけ出す。項目は LF(CHR(10))で区切った文字列で、1項目が1行
+//        (長ければ折り返して複数行になる)。項目はさくらスクリプトの断片で、\f[...] などのタグと、
+//        \\ \% のエスケープ済みの文字を含んでよい(無害化は呼び出し側。HttpGetEsc / HttpGetShort)。
+//        入りきらないときは、最後に「ほかN項目」の行を付けて、その行も最大行数に含める
+//   4. 自分で数えるときは BalloonScriptLines(さくらスクリプトの断片, 1行の幅)(折り返しも含めた行数)。
+//
+// 見積もりの考え方
+//   幅は「半角何文字」で数える(ASCII と半角カナは 1、それ以外は 2)。バルーンの幅(validwidth)を
+//   半角文字の幅(char_width)で割る。プロポーショナルフォントだと実際の文字は狭いことが多く、控えめな見積もりになる。
+//   縦書きのバルーンは見積もれないので、既定値を使う。
+//   見積もりより少し小さめ(BalloonMarginCols / BalloonMarginLines)にして、はみ出さないようにしている。
+
+OnSystemUnload.BALLOON
+{
+	ERASEVAR('balloon_metrics')
+}
+
+// バルーンの実寸がまだ分からないときの、バルーンに入る行数と、1行に入る半角の数
+BalloonDefaultLines
+{
+	19
+}
+
+BalloonDefaultCols
+{
+	46
+}
+
+// 実寸から引く余裕(はみ出し防止)
+BalloonMarginCols
+{
+	1
+}
+
+BalloonMarginLines
+{
+	0
+}
+
+// バルーンの実寸を SSP に問い合わせるタグを返す(返事は非同期)。引数: スコープ(0 か 1。省くと 0)
+BalloonProbe
+{
+	_s = TOINT(_argv[0])
+	_p = "currentghost.balloon.scope(%(_s))"
+	"\![get,property,OnBalloonMetrics%(_s),%(_p).lines,%(_p).validwidth,%(_p).char_width,%(_p).vertical]"
+}
+
+OnBalloonMetrics0
+{
+	void BalloonStore(0)
+}
+
+OnBalloonMetrics1
+{
+	void BalloonStore(1)
+}
+
+// OnBalloonMetrics の Reference(行数、幅、半角の幅、縦書き)を控える
+BalloonStore
+{
+	_s = TOINT(_argv[0])
+	_m = IHASH()
+	if GETTYPE(balloon_metrics) == 5 {
+		_m = balloon_metrics
+	}
+	_lines = TOINT(reference[0])
+	_width = TOREAL(reference[1])
+	_cw = TOREAL(reference[2])
+	_cols = 0
+	if _cw > 0 {
+		_cols = TOINT(_width / _cw)
+	}
+	if TOINT(reference[3]) != 0 {
+		// 縦書き。見積もれない
+		_lines = 0
+		_cols = 0
+	}
+	_m["%(_s).lines"] = _lines
+	_m["%(_s).cols"] = _cols
+	balloon_metrics = _m
+}
+
+// バルーンに入る行数(余裕を引いたもの)。実寸が分からなければ既定値
+BalloonLines
+{
+	_s = TOINT(_argv[0])
+	_ret = BalloonDefaultLines()
+	if GETTYPE(balloon_metrics) == 5 {
+		_n = TOINT(balloon_metrics["%(_s).lines"])
+		if _n > 0 {
+			_ret = _n - BalloonMarginLines()
+		}
+	}
+	_ret
+}
+
+// 1行に入る半角の数(余裕を引いたもの)。実寸が分からなければ既定値
+BalloonCols
+{
+	_s = TOINT(_argv[0])
+	_ret = BalloonDefaultCols()
+	if GETTYPE(balloon_metrics) == 5 {
+		_n = TOINT(balloon_metrics["%(_s).cols"])
+		if _n > 0 {
+			_ret = _n - BalloonMarginCols()
+		}
+	}
+	_ret
+}
+
+// 文字コードから、半角換算の幅(1か2)を返す
+BalloonUnit
+{
+	_code = _argv[0]
+	_ret = 2
+	if _code < 0x80 || (_code >= 0xff61 && _code <= 0xff9f) {
+		_ret = 1
+	}
+	_ret
+}
+
+// さくらスクリプトの断片が、1行 _argv[1](半角の数)のバルーンで何行になるかを返す(1以上)。
+// \n は改行、\\ と \% は1文字、ほかの \ から始まるタグ(\f[...] \_b[...] \w5 など)は幅も高さも無いものとして数える
+BalloonScriptLines
+{
+	_w = _argv[1]
+	_t = REPLACE(_argv[0],'\\',CHR(2))
+	_t = REPLACE(_t,'\%',CHR(3))
+	_t = RE_REPLACE(_t,'\\n(\[[^\]]*\])?',CHR(10))
+	_t = RE_REPLACE(_t,'\\(!|_{0,2}[A-Za-z0-9])(\[[^\]]*\]|[0-9]+)?','')
+	_len = STRLEN(_t)
+	_line = 1
+	_col = 0
+	_i = 0
+	_code = 0
+	_u = 0
+	for _i = 0 ; _i < _len ; _i++ {
+		_code = CHRCODE(SUBSTR(_t,_i,1))
+		if _code == 10 {
+			_line += 1
+			_col = 0
+			continue
+		}
+		if _code == 2 || _code == 3 {
+			_code = 65
+		}
+		if _code < 32 || _code == 127 {
+			continue
+		}
+		_u = BalloonUnit(_code)
+		if _col + _u > _w {
+			_line += 1
+			_col = 0
+		}
+		_col += _u
+	}
+	_line
+}
+
+// 優先度の順に並べた項目(LF 区切り。1項目が1行以上)を、最大 _argv[1] 行に入るだけ出す。_argv[2] は1行の幅。
+// 項目ごとに「項目 + \n」を返す。入りきらないときは、最後に「ほかN項目」の行を付ける(その行も最大行数に含める)。
+// 空の項目は読み飛ばす。途中で入らない項目があったら、それ以降は(短くても)出さない(優先度の順を守る)
+BalloonList
+{
+	_items = RE_SPLIT(_argv[0],'\n')
+	_maxl = _argv[1]
+	_w = _argv[2]
+	_n = ARRAYSIZE(_items)
+	_each = IARRAY
+	_all = 0
+	_i = 0
+	_l = 0
+	for _i = 0 ; _i < _n ; _i++ {
+		_l = 0
+		if STRLEN(_items[_i]) > 0 {
+			_l = BalloonScriptLines(_items[_i],_w)
+		}
+		_each ,= _l
+		_all += _l
+	}
+	// 全部入るなら、そのまま出す。入らないなら、「ほかN項目」の1行ぶんを空けて詰める
+	_limit = _maxl
+	if _all > _maxl {
+		_limit = _maxl - 1
+	}
+	_out = ''
+	_used = 0
+	_shown = 0
+	_rest = 0
+	_stop = 0
+	for _i = 0 ; _i < _n ; _i++ {
+		if _each[_i] == 0 {
+			continue
+		}
+		if _stop == 0 && _used + _each[_i] <= _limit {
+			_out += _items[_i] + '\n'
+			_used += _each[_i]
+		}
+		else {
+			_stop = 1
+			_rest += 1
+		}
+	}
+	if _rest > 0 {
+		_out += "\f[color,128,128,128](以下省略。ほか%(_rest)項目)\f[color,default]\n"
+	}
+	_out
+}
+
+// 本文やヘッダを、さくらスクリプトとして解釈されないようにしたうえで、バルーンに収まる行数で切る。
+//   _argv[0]: 文字列(改行は CHR(1) か LF / CRLF)  _argv[1]: 最大行数(切ったときの「以下省略」の行を含む)  _argv[2]: 1行の幅(半角の数)
+// 行頭の空白と空行は詰める。長い行は幅で折り返したものとして数える。切ったときは末尾に「以下省略」を付ける
+BalloonClip
+{
+	_text = REPLACE(_argv[0],CHR(0xd),'')
+	_text = REPLACE(_text,CHR(1),CHR(0xa))
+	_maxl = _argv[1]
+	_w = _argv[2]
+	_total = STRLEN(_text)
+	_scan = _total
+	if _scan > 3000 {
+		_scan = 3000
+	}
+	_out = ''
+	_line = 1
+	_col = 0
+	_atstart = 1
+	_pendnl = 0
+	_cut = 0
+	_prevend = 0
+	_i = 0
+	_c = ''
+	_code = 0
+	_u = 0
+	for _i = 0 ; _i < _scan ; _i++ {
+		_c = SUBSTR(_text,_i,1)
+		_code = CHRCODE(_c)
+		if _code == 0xa {
+			if _atstart == 0 {
+				_pendnl = 1
+				_atstart = 1
+			}
+			continue
+		}
+		if _code == 9 {
+			_c = ' '
+			_code = 32
+		}
+		if _code < 32 || _code == 127 {
+			continue
+		}
+		if _atstart && (_code == 32 || _code == 0x3000) {
+			continue
+		}
+		if _pendnl {
+			if _line >= _maxl {
+				_cut = 1
+				break
+			}
+			_prevend = STRLEN(_out)
+			_out += '\n'
+			_line += 1
+			_col = 0
+			_pendnl = 0
+		}
+		_u = BalloonUnit(_code)
+		if _col + _u > _w {
+			if _line >= _maxl {
+				_cut = 1
+				break
+			}
+			_prevend = STRLEN(_out)
+			_line += 1
+			_col = 0
+		}
+		if _code == 92 {
+			_out += '\\'
+		}
+		elseif _code == 37 {
+			_out += '\%'
+		}
+		else {
+			_out += _c
+		}
+		_col += _u
+		_atstart = 0
+	}
+	if _cut == 0 && _scan < _total {
+		_cut = 1
+	}
+	if _cut {
+		// 「以下省略」の行を入れるために、最後の1行を削る(最大行数に含めるため)
+		if _line >= _maxl && _line > 1 {
+			_out = SUBSTR(_out,0,_prevend)
+		}
+		_out += "\n\f[color,128,128,128](以下省略。全%(_total)文字)\f[color,default]"
+	}
+	_out
+}

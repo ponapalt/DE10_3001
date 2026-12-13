@@ -40,7 +40,7 @@
 - 読み込む辞書（`ghost/master/yaya.txt`）:
   1. `include, system_config.txt`（`dicdir, system/yaya_base` と `yaya_config.txt`）
   2. `include, lilith_config.txt`（`aya_lilith_config.dic`、`aya_lilith_ex_config.dic`、`dicdir, system/aya_lilith`）
-  3. `yaya_tips.txt`、`aya_battery.dic`、`yaya_homeurl.txt`、`yaya_word.txt`、`yaya_string.txt`、`yaya_aitalk.txt`、`yaya_bootend.txt`、`yaya_change.txt`、`yaya_mouse.txt`、`yaya_menu.txt`、`yaya_etc.txt`、`yaya_dressup.txt`、`yaya_anchor_lib.txt`、`yaya_anchor.txt`、`yaya_func.txt`
+  3. `yaya_tips.txt`、`aya_battery.dic`、`yaya_homeurl.txt`、`yaya_word.txt`、`yaya_string.txt`、`yaya_aitalk.txt`、`yaya_bootend.txt`、`yaya_change.txt`、`yaya_mouse.txt`、`yaya_menu.txt`、`yaya_etc.txt`、`yaya_dressup.txt`、`yaya_anchor_lib.txt`、`yaya_anchor.txt`、`yaya_balloon.txt`、`yaya_func.txt`
 - 緊急モード（`yaya_emerg.txt`）: `system_config.txt`、`yaya_homeurl.txt`、`yaya_emerg_dic.txt`
 - システム辞書: `ghost/master/system/`（yaya-dic。`yaya_base` と `aya_lilith`）。テンプレートの `ghost/master/dic/system/` ではない。各フォルダの `_loading_order.txt` で UTF-8 を指定して読み込んでいる。
   - git の submodule（https://github.com/YAYA-shiori/yaya-dic）。clone したら `git submodule update --init` で取得する。更新は `scripts/update-shiori.ps1`（ukagaka-developer）で行い、submodule の変更をこのリポジトリでコミットする。
@@ -58,7 +58,8 @@
 | `yaya_etc.txt` | インストール、消滅、BIFF、ネットワーク更新、ヘッドライン、SNTP、nar 作成、Infocon など |
 | `yaya_dressup.txt` | 着せ替え（OnDressupChanged、サムネイルメニュー） |
 | `yaya_anchor_lib.txt` / `yaya_anchor.txt` | 用語解説アンカー |
-| `yaya_func.txt` | ネットワークツール（ping、tracert、DNS、whois、RAS、MTU、HTTP取得）。HTTP取得は `\![execute,http-get]` の結果を `\b[2]` に本文／ヘッダ／通信情報のタブで出す（`HttpGet*`）。https のときは TLS タブ（`OnExecuteHTTPSSLInfo` の暗号・証明書の対象と発行者・有効期間・チェーン）も出る。取得した文字列は必ず `HttpGetEsc` / `HttpGetShort` / `HttpGetClip` で無害化してから出す |
+| `yaya_balloon.txt` | バルーンに収まる量の見積もり（どの機能からでも使える部品）。`BalloonProbe()` を、バルーンを切り替えたあとのスクリプトに入れると、SSP が実寸（行数・幅・文字幅）を `OnBalloonMetrics0` / `1` で返す（非同期。届くまでは既定値の 19 行 / 46 桁）。`BalloonLines(スコープ)` / `BalloonCols(スコープ)` で入る行数と半角の桁数、`BalloonClip(本文, 最大行数, 幅)` で長い文章を入る行数に切り、`BalloonList(項目, 最大行数, 幅)` で優先度順の項目（LF 区切り）を入る数だけ出す。どちらも外から来た文字列を無害化する。使い方は先頭のコメントにある |
+| `yaya_func.txt` | ネットワークツール（ping、tracert、DNS、whois、RAS、MTU、HTTP取得）。HTTP取得は `\![execute,http-get]` の結果を `\b[2]` に本文／ヘッダ／通信情報のタブで出す（`HttpGet*`）。https のときは TLS タブ（`OnExecuteHTTPSSLInfo` の暗号・証明書の対象と発行者・有効期間・チェーン）も出る。取得した文字列は必ず `HttpGetEsc` / `HttpGetShort` で無害化するか、`BalloonClip` / `BalloonList` に通してから出す。<br>https は、まず `--http3` を短い `--timeout`（`HttpGetTimeoutH3`）で試し、`timeout` / `error` なら `--http3` を外して通常の `--timeout`（`HttpGetTimeout`）で取り直す（ステータス行に `h3` / `h2` / `h1.1`、取り直したときは `h3→h2`）。SSP 2.9.47 では QUIC を張れなかったときの待ちが `--timeout` で縮まず、HTTP/3 に対応していないホストへの初回（SSP を終了するまでホストごとに 1 回）は数秒〜十数秒かかる。<br>ヘッダタブは、種類・サイズ・サーバー・経由（CDN）・Alt-Svc・日時・キャッシュ・Cookie・HSTS・守りのヘッダ（`HttpGetHeaderItems`）を先頭に、ほかを届いた順に並べて、入る分だけ出す。タブの枠が使う行数は `HttpGetChromeLines` |
 | `yaya_string.txt` | On_username、ボタンのキャプション、メニュー画像などのリソース |
 | `yaya_word.txt` | 単語辞書 |
 | `yaya_tips.txt` | OnTranslateInternal の前処理・後処理、ツールチップ |
