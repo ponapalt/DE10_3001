@@ -16,6 +16,7 @@
 
 # the repository's own files; only in the repository
 /.github/
+/scripts/
 
 # editor and git settings; only in the repository
 /.editorconfig

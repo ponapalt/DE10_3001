@@ -58,7 +58,7 @@
 | `yaya_etc.txt` | インストール、消滅、BIFF、ネットワーク更新、ヘッドライン、SNTP、nar 作成、Infocon など |
 | `yaya_dressup.txt` | 着せ替え（OnDressupChanged、サムネイルメニュー） |
 | `yaya_anchor_lib.txt` / `yaya_anchor.txt` | 用語解説アンカー |
-| `yaya_func.txt` | ネットワークツール（ping、tracert、DNS、whois、RAS） |
+| `yaya_func.txt` | ネットワークツール（ping、tracert、DNS、whois、RAS、MTU、HTTP取得）。HTTP取得は `\![execute,http-get]` の結果を `\b[2]` に本文／ヘッダ／通信情報のタブで出す（`HttpGet*`）。https のときは TLS タブ（`OnExecuteHTTPSSLInfo` の暗号・証明書の対象と発行者・有効期間・チェーン）も出る。取得した文字列は必ず `HttpGetEsc` / `HttpGetShort` / `HttpGetClip` で無害化してから出す |
 | `yaya_string.txt` | On_username、ボタンのキャプション、メニュー画像などのリソース |
 | `yaya_word.txt` | 単語辞書 |
 | `yaya_tips.txt` | OnTranslateInternal の前処理・後処理、ツールチップ |
@@ -104,5 +104,11 @@
   - `ghost/master/kneel.txt`、`ghost/master/mop/*.txt` は Shift_JIS のまま（charset の宣言がなく、外部のプログラムが読む可能性があるため。UTF-8 にしない）。
   - `yaya_change.txt` の `OnMinamoSaveDataRead` は、ほかのゴーストのセーブデータを `FCHARSET(0)`（Shift_JIS）で読んでいる。これは読み込み先の都合なので変えない。
 - `shell/` は `shell/master` だけを扱う。`shell/master_new` と `shell/master_revocated` は開発作業中の残骸で、nar・更新ファイルには入れない（`.narignore`）。
+- タイトルバー画像（`ghost/master/image/bar_<名前>.png`。`Title('<名前>')` が出す 300×15 の画像）は、`scripts/make-bar.ps1` で作る（Windows PowerShell 5.1 と System.Drawing だけで動く。nar と更新ファイルには入れない）。MigMix 2P、アンチエイリアスあり。同じベースライン上に、日本語（ASCII 以外）は 10pt（13.33px）、英字・数字・間の半角空白は 8pt（`-LatinScale 0.8`）で並べる。上に 1px の余白を残し、下端までに収まらない／300px の幅に収まらないときだけ縮める。左端の■の色は `-SquareColor`（`'#rrggbb'` か色名。既定は黄）で変える。
+  - 例: `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/make-bar.ps1 'HTTP取得 http get' -Name httpget -SquareColor '#ffff00'`
+  - 既存のバー（`bar_nettool.png` など）と比べて、文字の位置は 1px 前後で一致する（縦は漢字の下端が 1 行だけ違うことがある）。日本語と英語の間は、半角空白 1 つで書く。
+  - 文字のスムージングは `-Rendering` で選ぶ。既定の `AntiAliasGridFit` が読みやすく、既存の画像にいちばん近い。`AntiAlias`（淡くにじむ）、`ClearTypeGridFit`（最もシャープだが縁に色が付く）、`SingleBitPerPixelGridFit`（平滑化なし）もある。
+  - メニューのボタン（`return.png`、`close.png`、`terminate.png`、空白の `return_dummy.png`。130×15 で半分メニュー 1 マス分）は `-Button` で作る。背景 `#ffff80`、文字は黒で、文字の組み方はバーと同じ。左のアイコンは別デザインなので、`-Icon`（17×15 の黒＋アルファの PNG）で貼る。既存のアイコンは `scripts/icons/` に切り出してある。
+    例: `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/make-bar.ps1 '戻る Return' -Button -Icon scripts/icons/return.png -Name return`（`-Name` は `ghost/master/image/return.png` に書くので、既存のボタンを置き換える。試すときは `-Out` で別の場所に書く）
 - `ghost/master/system/` は submodule（上流 yaya-dic）なので編集しない。
 - `ghost/master/updates.txt` / `updates2.dau` は SSP が作るファイルなので、手で編集しない。
