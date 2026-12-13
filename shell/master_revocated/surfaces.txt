@@ -1,7 +1,7 @@
-charset,Shift_JIS
+charset,UTF-8
 
 //******************************************************************************************
-//***************************************** ƒwƒbƒ_ *****************************************
+//***************************************** ãƒ˜ãƒƒãƒ€ *****************************************
 //******************************************************************************************
 
 descript
@@ -38,7 +38,7 @@ mouseup6,AR,system:arrow
 }
 
 //******************************************************************************************
-//**************************************** ŒÂ•Ê’è‹` ****************************************
+//**************************************** å€‹åˆ¥å®šç¾© ****************************************
 //******************************************************************************************
 
 surface0
@@ -737,15 +737,15 @@ collision0,0,0,320,420,email
 
 
 //******************************************************************************************
-//**************************************** ‹¤’Ê’è‹` ****************************************
+//**************************************** å…±é€šå®šç¾© ****************************************
 //******************************************************************************************
 
-//======================================== ƒ‰[ƒVƒF ========================================
+//======================================== ãƒ©ãƒ¼ã‚·ã‚§ ========================================
 
 //-------------------- 0,6 ---------------------
 surface0,6
 {
-//---------- “–‚½‚è”»’è ----------
+//---------- å½“ãŸã‚Šåˆ¤å®š ----------
 collisionex0,Head,polygon,130,64,133,70,119,79,107,89,112,98,140,89,172,87,194,90,176,73,157,63,159,57
 collisionex1,Face,polygon,124,96,120,115,125,133,151,142,182,130,185,107,166,93
 collisionex2,Bust,polygon,129,166,129,203,188,201,189,163
@@ -755,7 +755,7 @@ collisionex5,Skirt,polygon,115,248,48,335,135,271,159,284,182,272,267,340,203,24
 collisionex6,EarL,polygon,102,90,94,64,97,33,133,69
 collisionex7,EarR,polygon,154,62,176,35,196,24,196,60,187,85
 
-//---------- ¨ ----------
+//---------- è€³ ----------
 animation70.interval,random,20
 animation70.pattern0,replace,7000,0,147,12
 animation70.pattern1,overlay,-1,80,0,0
@@ -770,8 +770,8 @@ animation80.pattern0,replace,7000,0,147,12
 animation81.interval,never
 animation81.pattern0,replace,7001,0,66,34
 
-//---------- ’…‚¹‘Ö‚¦ ----------
-//---------- Ô‘ÌF
+//---------- ç€ã›æ›¿ãˆ ----------
+//---------- è»Šä½“è‰²
 animation99999.interval,bind
 animation99999.pattern0,overlayfast,99999,0,0,0
 animation10000.interval,bind
@@ -864,7 +864,7 @@ animation58000.pattern0,overlayfast,58000,0,0,0
 animation59000.interval,bind
 animation59000.pattern0,overlayfast,59000,0,0,0
 
-//---------- ƒƒKƒl
+//---------- ãƒ¡ã‚¬ãƒ
 animation8000.interval,bind
 animation8000.pattern0,bind,8010,0,111,91
 animation8100.interval,bind
@@ -874,31 +874,31 @@ animation8200.pattern0,bind,8210,0,122,98
 animation8300.interval,bind
 animation8300.pattern0,bind,8300,0,155,98
 
-//---------- ƒTƒ“ƒ^–XAƒwƒ‹ƒƒbƒg
+//---------- ã‚µãƒ³ã‚¿å¸½ã€ãƒ˜ãƒ«ãƒ¡ãƒƒãƒˆ
 animation100000.interval,bind
 animation100000.pattern0,interpolate,90000,0,109,29
 animation100010.interval,bind
 animation100010.pattern0,bind,90100,0,118,40
 
-//---------- ñ—Ö
+//---------- é¦–è¼ª
 animation100100.interval,bind
 animation100100.pattern0,bind,8500,0,128,131
 
-//---------- ƒAƒ“ƒeƒi
+//---------- ã‚¢ãƒ³ãƒ†ãƒŠ
 animation100200.interval,bind
 animation100200.pattern0,bind,8600,0,193,65
 animation100210.interval,bind
 animation100210.pattern0,bind,8611,0,128,32
 
-//---------- ˜rÍ
+//---------- è…•ç« 
 animation100300.interval,bind
 animation100300.pattern0,bind,93000,0,193,196
 
-//---------- ŠÍ–C
+//---------- è‰¦ç ²
 animation100400.interval,bind
 animation100400.pattern0,bind,100000,0,185,231
 
-//---------- ”š‘•
+//---------- çˆ†è£…
 animation100500.interval,bind
 animation100500.pattern0,bind,103000,0,12,227
 animation100510.interval,bind
@@ -908,7 +908,7 @@ animation100510.pattern0,bind,104000,0,18,240
 //-------------------- 1,10001,4,40,41 ---------------------
 surface1,1001
 {
-//---------- ¨ ----------
+//---------- è€³ ----------
 animation70.interval,random,20
 animation70.pattern0,replace,7002,0,173,48
 animation70.pattern1,overlay,-1,80,0,0
@@ -926,7 +926,7 @@ animation81.pattern0,replace,7003,0,82,45
 
 surface4,40,41
 {
-//---------- ¨ ----------
+//---------- è€³ ----------
 animation70.interval,random,20
 animation70.pattern0,replace,7008,0,171,51
 animation70.pattern1,overlay,-1,80,0,0
@@ -945,7 +945,7 @@ animation81.pattern0,replace,7009,0,79,58
 
 surface1,4,40,41,1001
 {
-//---------- “–‚½‚è”»’è ----------
+//---------- å½“ãŸã‚Šåˆ¤å®š ----------
 collision0,81,58,148,91,EarL
 collision1,173,56,246,101,EarR
 collision2,137,71,192,100,Head
@@ -954,8 +954,8 @@ collision4,143,156,185,185,Bust
 collision5,131,245,163,273,AR
 collision6,148,223,180,260,Skirt
 
-//---------- ’…‚¹‘Ö‚¦ ----------
-//---------- Ô‘ÌF
+//---------- ç€ã›æ›¿ãˆ ----------
+//---------- è»Šä½“è‰²
 animation99999.interval,bind
 animation99999.pattern0,overlayfast,99999,0,0,0
 animation10000.interval,bind
@@ -1048,7 +1048,7 @@ animation58000.pattern0,overlayfast,58004,0,0,0
 animation59000.interval,bind
 animation59000.pattern0,overlayfast,59004,0,0,0
 
-//---------- ƒƒKƒl
+//---------- ãƒ¡ã‚¬ãƒ
 animation8000.interval,bind
 animation8000.pattern0,bind,8030,0,128,98
 animation8100.interval,bind
@@ -1058,31 +1058,31 @@ animation8200.pattern0,bind,8230,0,129,100
 animation8300.interval,bind
 animation8300.pattern0,bind,8300,0,164,102
 
-//---------- ƒTƒ“ƒ^–XAƒwƒ‹ƒƒbƒg
+//---------- ã‚µãƒ³ã‚¿å¸½ã€ãƒ˜ãƒ«ãƒ¡ãƒƒãƒˆ
 animation100000.interval,bind
 animation100000.pattern0,interpolate,90004,0,139,41
 animation100010.interval,bind
 animation100010.pattern0,bind,90104,0,135,40
 
-//---------- ñ—Ö
+//---------- é¦–è¼ª
 animation100100.interval,bind
 animation100100.pattern0,bind,8510,0,140,130
 
-//---------- ƒAƒ“ƒeƒi
+//---------- ã‚¢ãƒ³ãƒ†ãƒŠ
 animation100200.interval,bind
 animation100200.pattern0,bind,8610,0,200,80
 animation100210.interval,bind
 animation100210.pattern0,bind,8601,0,152,31
 
-//---------- ˜rÍ
+//---------- è…•ç« 
 animation100300.interval,bind
 animation100300.pattern0,bind,93004,0,170,180
 
-//---------- ŠÍ–C
+//---------- è‰¦ç ²
 animation100400.interval,bind
 animation100400.pattern0,bind,100004,0,105,205
 
-//---------- ”š‘•
+//---------- çˆ†è£…
 animation100500.interval,bind
 animation100500.pattern0,bind,103004,0,0,215
 animation100510.interval,bind
@@ -1091,7 +1091,7 @@ animation100510.pattern0,bind,104004,0,30,205
 
 surface2,20,21
 {
-//---------- “–‚½‚è”»’è ----------
+//---------- å½“ãŸã‚Šåˆ¤å®š ----------
 collision0,131,80,182,109,Head
 collision1,126,108,194,162,Face
 collision2,149,234,184,272,Skirt
@@ -1103,7 +1103,7 @@ collision4,180,260,206,285,AR
 collision8,101,21,146,102,EarL
 collision9,166,20,206,107,EarR
 
-//---------- ¨ ----------
+//---------- è€³ ----------
 animation70.interval,random,20
 animation70.pattern0,replace,7004,0,163,15
 animation70.pattern1,overlay,-1,60,0,0
@@ -1118,7 +1118,7 @@ animation80.pattern0,replace,7004,0,163,15
 animation81.interval,never
 animation81.pattern0,replace,7005,0,99,17
 
-//---------- ‚µ‚Á‚Û ----------
+//---------- ã—ã£ã½ ----------
 animation400.interval,runonce
 animation400.pattern0,overlay,9100,80,20,207
 animation400.pattern1,overlay,9101,80,20,207
@@ -1131,8 +1131,8 @@ animation410.pattern1,overlay,9101,80,20,207
 animation410.pattern2,overlay,9100,80,20,207
 animation410.pattern3,overlay,-1,80,0,0
 
-//---------- ’…‚¹‘Ö‚¦ ----------
-//---------- Ô‘ÌF
+//---------- ç€ã›æ›¿ãˆ ----------
+//---------- è»Šä½“è‰²
 animation99999.interval,bind
 animation99999.pattern0,overlayfast,99999,0,0,0
 animation10000.interval,bind
@@ -1225,7 +1225,7 @@ animation58000.pattern0,overlayfast,58002,0,0,0
 animation59000.interval,bind
 animation59000.pattern0,overlayfast,59002,0,0,0
 
-//---------- ƒƒKƒl
+//---------- ãƒ¡ã‚¬ãƒ
 animation8000.interval,bind
 animation8000.pattern0,bind,8010,0,120,110
 animation8100.interval,bind
@@ -1235,31 +1235,31 @@ animation8200.pattern0,bind,8210,0,128,117
 animation8300.interval,bind
 animation8300.pattern0,bind,8300,0,162,116
 
-//---------- ƒTƒ“ƒ^–XAƒwƒ‹ƒƒbƒg
+//---------- ã‚µãƒ³ã‚¿å¸½ã€ãƒ˜ãƒ«ãƒ¡ãƒƒãƒˆ
 animation100000.interval,bind
 animation100000.pattern0,interpolate,90002,0,132,34
 animation100010.interval,bind
 animation100010.pattern0,bind,90100,0,130,57
 
-//---------- ñ—Ö
+//---------- é¦–è¼ª
 animation100100.interval,bind
 animation100100.pattern0,bind,8520,0,130,145
 
-//---------- ƒAƒ“ƒeƒi
+//---------- ã‚¢ãƒ³ãƒ†ãƒŠ
 animation100200.interval,bind
 animation100200.pattern0,bind,8620,0,190,70
 animation100210.interval,bind
 animation100210.pattern0,bind,8601,0,139,46
 
-//---------- ˜rÍ
+//---------- è…•ç« 
 animation100300.interval,bind
 animation100300.pattern0,bind,93002,0,200,180
 
-//---------- ŠÍ–C
+//---------- è‰¦ç ²
 animation100400.interval,bind
 animation100400.pattern0,bind,100002,0,60,105
 
-//---------- ”š‘•
+//---------- çˆ†è£…
 animation100500.interval,bind
 animation100500.pattern0,bind,103004,0,10,227
 animation100510.interval,bind
@@ -1268,7 +1268,7 @@ animation100510.pattern0,bind,104002,0,15,230
 
 surface3
 {
-//---------- “–‚½‚è”»’è ----------
+//---------- å½“ãŸã‚Šåˆ¤å®š ----------
 collision0,136,61,181,98,Head
 collision1,123,94,189,144,Face
 collision2,127,248,158,273,AR
@@ -1280,7 +1280,7 @@ collision6,164,50,228,95,EarR
 //collision8,207,236,230,271,Tail
 //collision9,189,227,212,250,Tail
 
-//---------- ¨ ----------
+//---------- è€³ ----------
 animation70.interval,random,20
 animation70.pattern0,replace,7006,0,163,45
 animation70.pattern1,overlay,-1,60,0,0
@@ -1295,14 +1295,14 @@ animation80.pattern0,replace,7006,0,163,45
 animation81.interval,never
 animation81.pattern0,replace,7007,0,68,39
 
-//---------- ‚µ‚Á‚Û ----------
+//---------- ã—ã£ã½ ----------
 animation400.interval,sometimes
 animation400.pattern0,overlay,9102,80,185,225
 animation400.pattern1,overlay,9103,80,185,225
 animation400.pattern2,overlay,-1,80,0,0
 
-//---------- ’…‚¹‘Ö‚¦ ----------
-//---------- Ô‘ÌF
+//---------- ç€ã›æ›¿ãˆ ----------
+//---------- è»Šä½“è‰²
 animation99999.interval,bind
 animation99999.pattern0,overlayfast,99999,0,0,0
 animation10000.interval,bind
@@ -1395,7 +1395,7 @@ animation58000.pattern0,overlayfast,58003,0,0,0
 animation59000.interval,bind
 animation59000.pattern0,overlayfast,59003,0,0,0
 
-//---------- ƒƒKƒl
+//---------- ãƒ¡ã‚¬ãƒ
 animation8000.interval,bind
 animation8000.pattern0,bind,8020,0,122,98
 animation8100.interval,bind
@@ -1405,31 +1405,31 @@ animation8200.pattern0,bind,8220,0,118,100
 animation8300.interval,bind
 animation8300.pattern0,bind,8300,0,157,102
 
-//---------- ƒTƒ“ƒ^–XAƒwƒ‹ƒƒbƒg
+//---------- ã‚µãƒ³ã‚¿å¸½ã€ãƒ˜ãƒ«ãƒ¡ãƒƒãƒˆ
 animation100000.interval,bind
 animation100000.pattern0,interpolate,90003,0,128,40
 animation100010.interval,bind
 animation100010.pattern0,bind,90104,0,123,38
 
-//---------- ñ—Ö
+//---------- é¦–è¼ª
 animation100100.interval,bind
 animation100100.pattern0,bind,8510,0,132,131
 
-//---------- ƒAƒ“ƒeƒi
+//---------- ã‚¢ãƒ³ãƒ†ãƒŠ
 animation100200.interval,bind
 animation100200.pattern0,bind,8610,0,191,76
 animation100210.interval,bind
 animation100210.pattern0,bind,8601,0,143,30
 
-//---------- ˜rÍ
+//---------- è…•ç« 
 animation100300.interval,bind
 animation100300.pattern0,bind,93003,0,205,185
 
-//---------- ŠÍ–C
+//---------- è‰¦ç ²
 animation100400.interval,bind
 animation100400.pattern0,bind,100002,0,75,120
 
-//---------- ”š‘•
+//---------- çˆ†è£…
 animation100500.interval,bind
 animation100500.pattern0,bind,103004,0,1,241
 animation100510.interval,bind
@@ -1438,7 +1438,7 @@ animation100510.pattern0,bind,104003,0,25,215
 
 surface5
 {
-//---------- “–‚½‚è”»’è ----------
+//---------- å½“ãŸã‚Šåˆ¤å®š ----------
 collision0,117,68,161,99,Head
 collision1,112,102,173,146,Face
 collision2,137,163,156,192,Bust
@@ -1448,7 +1448,7 @@ collision5,146,245,171,266,AR
 collision6,64,42,119,89,EarL
 collision7,130,10,180,97,EarR
 
-//---------- ¨ ----------
+//---------- è€³ ----------
 animation70.interval,random,20
 animation70.pattern0,replace,7010,0,127,11
 animation70.pattern1,overlay,-1,80,0,0
@@ -1463,7 +1463,7 @@ animation80.pattern0,replace,7010,0,127,11
 animation81.interval,never
 animation81.pattern0,replace,7011,0,55,42
 
-//---------- ‚µ‚Á‚Û ----------
+//---------- ã—ã£ã½ ----------
 animation400.interval,sometimes
 animation400.pattern0,overlay,9104,50,186,216
 animation400.pattern1,overlay,9105,50,186,216
@@ -1490,8 +1490,8 @@ animation400.pattern21,overlay,-1,50,0,0
 animation400.pattern22,overlay,9108,50,139,327
 animation400.pattern23,overlay,-1,50,0,0
 
-//---------- ’…‚¹‘Ö‚¦ ----------
-//---------- Ô‘ÌF
+//---------- ç€ã›æ›¿ãˆ ----------
+//---------- è»Šä½“è‰²
 animation99999.interval,bind
 animation99999.pattern0,overlayfast,99999,0,0,0
 animation10000.interval,bind
@@ -1584,7 +1584,7 @@ animation58000.pattern0,overlayfast,58005,0,0,0
 animation59000.interval,bind
 animation59000.pattern0,overlayfast,59005,0,0,0
 
-//---------- ƒƒKƒl
+//---------- ãƒ¡ã‚¬ãƒ
 animation8000.interval,bind
 animation8000.pattern0,bind,8040,0,107,96
 animation8100.interval,bind
@@ -1594,31 +1594,31 @@ animation8200.pattern0,bind,8240,0,98,97
 animation8300.interval,bind
 animation8300.pattern0,bind,8300,0,140,97
 
-//---------- ƒTƒ“ƒ^–X
+//---------- ã‚µãƒ³ã‚¿å¸½
 animation100000.interval,bind
 animation100000.pattern0,interpolate,90005,0,108,30
 animation100010.interval,bind
 animation100010.pattern0,bind,90105,0,90,40
 
-//---------- ñ—Ö
+//---------- é¦–è¼ª
 animation100100.interval,bind
 animation100100.pattern0,bind,8530,0,120,135
 
-//---------- ƒAƒ“ƒeƒi
+//---------- ã‚¢ãƒ³ãƒ†ãƒŠ
 animation100200.interval,bind
 animation100200.pattern0,bind,8600,0,169,66
 animation100210.interval,bind
 animation100210.pattern0,bind,8611,0,113,31
 
-//---------- ˜rÍ
+//---------- è…•ç« 
 animation100300.interval,bind
 animation100300.pattern0,bind,93005,0,180,165
 
-//---------- ŠÍ–C
+//---------- è‰¦ç ²
 animation100400.interval,bind
 animation100400.pattern0,bind,100002,0,67,115
 
-//---------- ”š‘•
+//---------- çˆ†è£…
 animation100500.interval,bind
 animation100500.pattern0,bind,103005,0,0,190
 animation100510.interval,bind
@@ -1627,7 +1627,7 @@ animation100510.pattern0,bind,104005,0,20,190
 
 surface7
 {
-//---------- “–‚½‚è”»’è ----------
+//---------- å½“ãŸã‚Šåˆ¤å®š ----------
 collision0,120,67,167,102,Head
 collision1,114,103,179,143,Face
 collision2,136,161,163,191,Bust
@@ -1637,7 +1637,7 @@ collision5,133,224,165,260,Skirt
 collision6,60,42,129,87,EarL
 collision7,156,30,219,93,EarR
 
-//---------- ¨ ----------
+//---------- è€³ ----------
 animation70.interval,random,20
 animation70.pattern0,replace,7012,0,149,18
 animation70.pattern1,overlay,-1,80,0,0
@@ -1652,14 +1652,14 @@ animation80.pattern0,replace,7012,0,149,18
 animation81.interval,never
 animation81.pattern0,replace,7013,0,52,22
 
-//---------- ‚µ‚Á‚Û ----------
+//---------- ã—ã£ã½ ----------
 animation400.interval,random,20
 animation400.pattern1,overlay,9109,0,201,236
 animation400.pattern2,overlay,9110,100,201,236
 animation400.pattern3,overlay,-1,100,0,0
 
-//---------- ’…‚¹‘Ö‚¦ ----------
-//---------- Ô‘ÌF
+//---------- ç€ã›æ›¿ãˆ ----------
+//---------- è»Šä½“è‰²
 animation99999.interval,bind
 animation99999.pattern0,overlayfast,99999,0,0,0
 animation10000.interval,bind
@@ -1752,7 +1752,7 @@ animation58000.pattern0,overlayfast,58007,0,0,0
 animation59000.interval,bind
 animation59000.pattern0,overlayfast,59007,0,0,0
 
-//---------- ƒƒKƒl
+//---------- ãƒ¡ã‚¬ãƒ
 animation8000.interval,bind
 animation8000.pattern0,bind,8010,0,105,91
 animation8100.interval,bind
@@ -1762,31 +1762,31 @@ animation8200.pattern0,bind,8210,0,114,100
 animation8300.interval,bind
 animation8300.pattern0,bind,8300,0,148,97
 
-//---------- ƒTƒ“ƒ^–XAƒwƒ‹ƒƒbƒg
+//---------- ã‚µãƒ³ã‚¿å¸½ã€ãƒ˜ãƒ«ãƒ¡ãƒƒãƒˆ
 animation100000.interval,bind
 animation100000.pattern0,interpolate,90007,0,108,28
 animation100010.interval,bind
 animation100010.pattern0,bind,90100,0,112,35
 
-//---------- ñ—Ö
+//---------- é¦–è¼ª
 animation100100.interval,bind
 animation100100.pattern0,bind,8540,0,120,130
 
-//---------- ƒAƒ“ƒeƒi
+//---------- ã‚¢ãƒ³ãƒ†ãƒŠ
 animation100200.interval,bind
 animation100200.pattern0,bind,8610,0,180,74
 animation100210.interval,bind
 animation100210.pattern0,bind,8601,0,126,30
 
-//---------- ˜rÍ
+//---------- è…•ç« 
 animation100300.interval,bind
 animation100300.pattern0,bind,93007,0,195,170
 
-//---------- ŠÍ–C
+//---------- è‰¦ç ²
 animation100400.interval,bind
 animation100400.pattern0,bind,100007,0,175,180
 
-//---------- ”š‘•
+//---------- çˆ†è£…
 animation100500.interval,bind
 animation100500.pattern0,bind,103007,0,0,220
 animation100510.interval,bind
@@ -1795,7 +1795,7 @@ animation100510.pattern0,bind,104007,0,30,225
 
 surface9,90
 {
-//---------- “–‚½‚è”»’è ----------
+//---------- å½“ãŸã‚Šåˆ¤å®š ----------
 collision0,76,61,107,99,Head
 collision1,136,54,164,125,Head
 collision2,81,97,125,144,Face
@@ -1808,7 +1808,7 @@ collision8,204,216,299,274,Tail
 collision9,71,28,106,63,EarL
 collision10,105,5,139,96,EarR
 
-//---------- ¨ ----------
+//---------- è€³ ----------
 animation70.interval,random,20
 animation70.pattern0,replace,7014,0,61,0
 animation70.pattern1,overlay,-1,80,0,0
@@ -1823,7 +1823,7 @@ animation80.pattern1,replace,7016,0,61,0
 animation81.interval,never
 animation81.pattern0,replace,7016,0,61,0
 
-//---------- ‚µ‚Á‚Û ----------
+//---------- ã—ã£ã½ ----------
 animation400.interval,runonce
 animation400.pattern0,overlay,9111,0,141,195
 animation400.pattern1,overlay,9113,110,141,195
@@ -1838,8 +1838,8 @@ animation410.pattern1,overlay,9113,110,141,195
 animation410.pattern2,overlay,9112,110,141,195
 animation410.pattern3,overlay,9111,110,141,195
 
-//---------- ’…‚¹‘Ö‚¦ ----------
-//---------- Ô‘ÌF
+//---------- ç€ã›æ›¿ãˆ ----------
+//---------- è»Šä½“è‰²
 animation99999.interval,bind
 animation99999.pattern0,overlayfast,99999,0,0,0
 animation10000.interval,bind
@@ -1932,7 +1932,7 @@ animation58000.pattern0,overlayfast,58009,0,0,0
 animation59000.interval,bind
 animation59000.pattern0,overlayfast,59009,0,0,0
 
-//---------- ƒƒKƒl
+//---------- ãƒ¡ã‚¬ãƒ
 animation8000.interval,bind
 animation8000.pattern0,bind,8050,0,82,99
 animation8100.interval,bind
@@ -1942,31 +1942,31 @@ animation8200.pattern0,bind,8250,0,85,105
 animation8300.interval,bind
 animation8300.pattern0,bind,8300,0,92,104
 
-//---------- ƒTƒ“ƒ^–XAƒwƒ‹ƒƒbƒg
+//---------- ã‚µãƒ³ã‚¿å¸½ã€ãƒ˜ãƒ«ãƒ¡ãƒƒãƒˆ
 animation100000.interval,bind
 animation100000.pattern0,interpolate,90009,0,120,35
 animation100010.interval,bind
 animation100010.pattern0,bind,90109,0,60,35
 
-//---------- ñ—Ö
+//---------- é¦–è¼ª
 animation100100.interval,bind
 animation100100.pattern0,bind,8550,0,90,140
 
-//---------- ƒAƒ“ƒeƒi
+//---------- ã‚¢ãƒ³ãƒ†ãƒŠ
 animation100200.interval,bind
 animation100200.pattern0,bind,8600,0,119,68
 animation100210.interval,bind
 animation100210.pattern0,bind,8811,0,81,35
 
-//---------- ˜rÍ
+//---------- è…•ç« 
 animation100300.interval,bind
 animation100300.pattern0,bind,93009,0,65,180
 
-//---------- ŠÍ–C
+//---------- è‰¦ç ²
 animation100400.interval,bind
 animation100400.pattern0,bind,100009,0,30,175
 
-//---------- ”š‘•
+//---------- çˆ†è£…
 animation100500.interval,bind
 animation100500.pattern0,bind,103009,0,135,225
 animation100510.interval,bind
@@ -1975,7 +1975,7 @@ animation100510.pattern0,bind,104009,0,110,220
 
 surface50
 {
-//---------- “–‚½‚è”»’è ----------
+//---------- å½“ãŸã‚Šåˆ¤å®š ----------
 collision0,94,117,150,146,Head
 collision1,87,147,156,191,Face
 collision2,123,198,159,242,Bust
@@ -1987,7 +1987,7 @@ collision7,110,61,159,140,EarL
 //collision8,38,96,106,136,EarR
 //collision9,219,267,305,309,Tail
 
-//---------- ¨ ----------
+//---------- è€³ ----------
 animation70.interval,random,20
 animation70.pattern0,replace,7017,0,104,40
 animation70.pattern1,overlay,-1,80,0,0
@@ -2002,7 +2002,7 @@ animation80.pattern0,replace,7017,0,104,40
 animation81.interval,never
 animation81.pattern0,replace,7018,0,36,89
 
-//---------- ‚µ‚Á‚Û ----------
+//---------- ã—ã£ã½ ----------
 animation400.interval,runonce
 animation400.pattern0,overlay,9116,0,182,225
 animation400.pattern1,overlay,9115,100,182,225
@@ -2011,8 +2011,8 @@ animation400.pattern3,overlay,9115,200,182,225
 animation400.pattern4,overlay,9116,100,182,225
 animation400.pattern5,overlay,-1,100,0,0
 
-//---------- ’…‚¹‘Ö‚¦ ----------
-//---------- Ô‘ÌF
+//---------- ç€ã›æ›¿ãˆ ----------
+//---------- è»Šä½“è‰²
 animation99999.interval,bind
 animation99999.pattern0,overlayfast,99999,0,0,0
 animation10000.interval,bind
@@ -2105,7 +2105,7 @@ animation58000.pattern0,overlayfast,58050,0,0,0
 animation59000.interval,bind
 animation59000.pattern0,overlayfast,59050,0,0,0
 
-//---------- ƒƒKƒl
+//---------- ãƒ¡ã‚¬ãƒ
 animation8000.interval,bind
 animation8000.pattern0,bind,8040,0,89,145
 animation8100.interval,bind
@@ -2115,31 +2115,31 @@ animation8200.pattern0,bind,8240,0,82,147
 animation8300.interval,bind
 animation8300.pattern0,bind,8300,0,122,148
 
-//---------- ƒTƒ“ƒ^–XAƒwƒ‹ƒƒbƒg
+//---------- ã‚µãƒ³ã‚¿å¸½ã€ãƒ˜ãƒ«ãƒ¡ãƒƒãƒˆ
 animation100000.interval,bind
 animation100000.pattern0,interpolate,90050,0,96,77
 animation100010.interval,bind
 animation100010.pattern0,bind,90105,0,75,85
 
-//---------- ñ—Ö
+//---------- é¦–è¼ª
 animation100100.interval,bind
 animation100100.pattern0,bind,8560,0,110,175
 
-//---------- ƒAƒ“ƒeƒi
+//---------- ã‚¢ãƒ³ãƒ†ãƒŠ
 animation100200.interval,bind
 animation100200.pattern0,bind,8620,0,145,104
 animation100210.interval,bind
 animation100210.pattern0,bind,8611,0,96,74
 
-//---------- ˜rÍ
+//---------- è…•ç« 
 animation100300.interval,bind
 animation100300.pattern0,bind,93050,0,175,180
 
-//---------- ŠÍ–C
+//---------- è‰¦ç ²
 animation100400.interval,bind
 animation100400.pattern0,bind,100050,0,80,190
 
-//---------- ”š‘•
+//---------- çˆ†è£…
 animation100500.interval,bind
 animation100500.pattern0,bind,103009,0,190,280
 animation100510.interval,bind
@@ -2148,7 +2148,7 @@ animation100510.pattern0,bind,104009,0,180,270
 
 surface51
 {
-//---------- “–‚½‚è”»’è ----------
+//---------- å½“ãŸã‚Šåˆ¤å®š ----------
 collision0,118,73,169,102,Head
 collision1,111,103,176,145,Face
 collision2,128,164,165,193,Bust
@@ -2161,7 +2161,7 @@ collision7,145,45,211,100,EarR
 //collision9,241,251,284,313,Tail
 //collision10,216,239,244,276,Tail
 
-//---------- ¨ ----------
+//---------- è€³ ----------
 animation70.interval,random,20
 animation70.pattern0,replace,7019,0,145,26
 animation70.pattern1,overlay,-1,80,0,0
@@ -2176,7 +2176,7 @@ animation80.pattern0,replace,7019,0,145,26
 animation81.interval,never
 animation81.pattern0,replace,7020,0,72,14
 
-//---------- ‚µ‚Á‚Û ----------
+//---------- ã—ã£ã½ ----------
 animation400.interval,random,20
 animation400.pattern0,overlay,9117,0,173,181
 animation400.pattern1,overlay,9118,70,173,181
@@ -2199,8 +2199,8 @@ animation410.pattern9,overlay,9118,130,173,181
 animation410.pattern10,overlay,9117,70,173,181
 animation410.pattern11,overlay,-1,70,0,0
 
-//---------- ’…‚¹‘Ö‚¦ ----------
-//---------- Ô‘ÌF
+//---------- ç€ã›æ›¿ãˆ ----------
+//---------- è»Šä½“è‰²
 animation99999.interval,bind
 animation99999.pattern0,overlayfast,99999,0,0,0
 animation10000.interval,bind
@@ -2293,7 +2293,7 @@ animation58000.pattern0,overlayfast,58051,0,0,0
 animation59000.interval,bind
 animation59000.pattern0,overlayfast,59051,0,0,0
 
-//---------- ƒƒKƒl
+//---------- ãƒ¡ã‚¬ãƒ
 animation8000.interval,bind
 animation8000.pattern0,bind,8030,0,111,100
 animation8100.interval,bind
@@ -2303,31 +2303,31 @@ animation8200.pattern0,bind,8230,0,112,102
 animation8300.interval,bind
 animation8300.pattern0,bind,8300,0,148,102
 
-//---------- ƒTƒ“ƒ^–XAƒwƒ‹ƒƒbƒg
+//---------- ã‚µãƒ³ã‚¿å¸½ã€ãƒ˜ãƒ«ãƒ¡ãƒƒãƒˆ
 animation100000.interval,bind
 animation100000.pattern0,interpolate,90051,0,115,30
 animation100010.interval,bind
 animation100010.pattern0,bind,90104,0,110,40
 
-//---------- ñ—Ö
+//---------- é¦–è¼ª
 animation100100.interval,bind
 animation100100.pattern0,bind,8570,0,120,130
 
-//---------- ƒAƒ“ƒeƒi
+//---------- ã‚¢ãƒ³ãƒ†ãƒŠ
 animation100200.interval,bind
 animation100200.pattern0,bind,8600,0,173,69
 animation100210.interval,bind
 animation100210.pattern0,bind,8601,0,130,31
 
-//---------- ˜rÍ
+//---------- è…•ç« 
 animation100300.interval,bind
 animation100300.pattern0,bind,93051,0,185,170
 
-//---------- ŠÍ–C
+//---------- è‰¦ç ²
 animation100400.interval,bind
 animation100400.pattern0,bind,100051,0,185,185
 
-//---------- ”š‘•
+//---------- çˆ†è£…
 animation100500.interval,bind
 animation100500.pattern0,bind,103051,0,0,205
 animation100510.interval,bind
@@ -2336,7 +2336,7 @@ animation100510.pattern0,bind,104051,0,20,200
 
 surface52
 {
-//---------- “–‚½‚è”»’è ----------
+//---------- å½“ãŸã‚Šåˆ¤å®š ----------
 collisionex0,Head,polygon,168,43,159,46,158,52,124,74,124,84,213,77,193,57,177,49,179,42
 collisionex1,Face,polygon,138,83,142,117,167,132,194,123,199,83
 collisionex2,Bust,polygon,143,151,129,182,193,188,196,154
@@ -2345,7 +2345,7 @@ collisionex4,AR,polygon,132,254,134,276,159,272,191,276,171,251,156,264
 collisionex5,EarL,polygon,142,8,134,7,126,44,128,67,159,52
 collisionex6,EarR,polygon,196,5,180,26,179,47,200,60,216,78,207,32,205,2
 
-//---------- ¨ ----------
+//---------- è€³ ----------
 animation70.interval,random,20
 animation70.pattern0,replace,7021,0,171,0
 animation70.pattern1,overlay,-1,80,0,0
@@ -2360,7 +2360,7 @@ animation80.pattern0,replace,7021,0,171,0
 animation81.interval,never
 animation81.pattern0,replace,7022,0,97,0
 
-//---------- ‚µ‚Á‚Û ----------
+//---------- ã—ã£ã½ ----------
 animation400.interval,random,20
 animation400.pattern0,overlay,9120,0,184,209
 animation400.pattern1,overlay,9121,70,184,209
@@ -2383,8 +2383,8 @@ animation410.pattern9,overlay,9121,130,184,209
 animation410.pattern10,overlay,9120,70,184,209
 animation410.pattern11,overlay,-1,70,0,0
 
-////---------- ’…‚¹‘Ö‚¦ ----------
-////---------- Ô‘ÌF
+////---------- ç€ã›æ›¿ãˆ ----------
+////---------- è»Šä½“è‰²
 //animation99999.interval,bind
 //animation99999.pattern0,overlayfast,99999,0,0,0
 //animation10000.interval,bind
@@ -2477,7 +2477,7 @@ animation410.pattern11,overlay,-1,70,0,0
 //animation59000.interval,bind
 //animation59000.pattern0,overlayfast,59051,0,0,0
 
-//---------- ƒƒKƒl
+//---------- ãƒ¡ã‚¬ãƒ
 animation8000.interval,bind
 animation8000.pattern0,bind,8040,0,135,85
 animation8100.interval,bind
@@ -2487,31 +2487,31 @@ animation8200.pattern0,bind,8240,0,130,85
 animation8300.interval,bind
 animation8300.pattern0,bind,8300,0,170,85
 
-//---------- ƒTƒ“ƒ^–XAƒwƒ‹ƒƒbƒg
+//---------- ã‚µãƒ³ã‚¿å¸½ã€ãƒ˜ãƒ«ãƒ¡ãƒƒãƒˆ
 animation100000.interval,bind
 animation100000.pattern0,interpolate,90052,0,142,17
 animation100010.interval,bind
 animation100010.pattern0,bind,90104,0,138,26
 
-//---------- ñ—Ö
+//---------- é¦–è¼ª
 animation100100.interval,bind
 animation100100.pattern0,bind,8571,0,145,123
 
-//---------- ƒAƒ“ƒeƒi
+//---------- ã‚¢ãƒ³ãƒ†ãƒŠ
 animation100200.interval,bind
 animation100200.pattern0,bind,8600,0,212,50
 animation100210.interval,bind
 animation100210.pattern0,bind,8601,0,155,22
 
-//---------- ˜rÍ
+//---------- è…•ç« 
 animation100300.interval,bind
 animation100300.pattern0,bind,93052,0,199,137
 
-//---------- ŠÍ–C
+//---------- è‰¦ç ²
 animation100400.interval,bind
 animation100400.pattern0,bind,100052,0,200,15
 
-//---------- ”š‘•
+//---------- çˆ†è£…
 animation100500.interval,bind
 animation100500.pattern0,bind,103052,0,38,222
 animation100510.interval,bind
@@ -2520,7 +2520,7 @@ animation100510.pattern0,bind,104052,0,60,247
 
 surface53
 {
-//---------- “–‚½‚è”»’è ----------
+//---------- å½“ãŸã‚Šåˆ¤å®š ----------
 collisionex0,Head,polygon,121,53,130,60,105,76,98,90,140,80,174,80,190,79,172,57,151,51,147,40
 collisionex1,Face,polygon,120,90,126,125,154,132,175,121,179,102,161,82
 collisionex2,Bust,polygon,137,163,134,189,187,191,176,158
@@ -2529,7 +2529,7 @@ collisionex4,AR,polygon,123,253,110,265,114,285,143,281,162,282,158,265,139,267
 collisionex5,EarL,polygon,104,83,87,65,81,32,131,57
 collisionex6,EarR,polygon,150,50,142,29,156,0,190,56,192,80
 
-//---------- ¨ ----------
+//---------- è€³ ----------
 animation70.interval,random,20
 animation70.pattern0,replace,7023,0,146,0
 animation70.pattern1,overlay,-1,80,0,0
@@ -2544,7 +2544,7 @@ animation80.pattern0,replace,7023,0,146,0
 animation81.interval,never
 animation81.pattern0,replace,7024,0,62,32
 
-//---------- ‚µ‚Á‚Û ----------
+//---------- ã—ã£ã½ ----------
 animation400.interval,random,20
 animation400.pattern0,overlay,9123,0,182,221
 animation400.pattern1,overlay,9124,70,182,221
@@ -2567,8 +2567,8 @@ animation410.pattern9,overlay,9124,130,182,221
 animation410.pattern10,overlay,9123,70,182,221
 animation410.pattern11,overlay,-1,70,0,0
 
-////---------- ’…‚¹‘Ö‚¦ ----------
-////---------- Ô‘ÌF
+////---------- ç€ã›æ›¿ãˆ ----------
+////---------- è»Šä½“è‰²
 //animation99999.interval,bind
 //animation99999.pattern0,overlayfast,99999,0,0,0
 //animation10000.interval,bind
@@ -2661,7 +2661,7 @@ animation410.pattern11,overlay,-1,70,0,0
 //animation59000.interval,bind
 //animation59000.pattern0,overlayfast,59051,0,0,0
 
-//---------- ƒƒKƒl
+//---------- ãƒ¡ã‚¬ãƒ
 animation8000.interval,bind
 animation8000.pattern0,bind,8010,0,107,80
 animation8100.interval,bind
@@ -2671,31 +2671,31 @@ animation8200.pattern0,bind,8210,0,117,85
 animation8300.interval,bind
 animation8300.pattern0,bind,8300,0,150,89
 
-//---------- ƒTƒ“ƒ^–XAƒwƒ‹ƒƒbƒg
+//---------- ã‚µãƒ³ã‚¿å¸½ã€ãƒ˜ãƒ«ãƒ¡ãƒƒãƒˆ
 animation100000.interval,bind
 animation100000.pattern0,interpolate,90053,0,107,18
 animation100010.interval,bind
 animation100010.pattern0,bind,90105,0,107,30
 
-//---------- ñ—Ö
+//---------- é¦–è¼ª
 animation100100.interval,bind
 animation100100.pattern0,bind,8572,0,125,123
 
-//---------- ƒAƒ“ƒeƒi
+//---------- ã‚¢ãƒ³ãƒ†ãƒŠ
 animation100200.interval,bind
 animation100200.pattern0,bind,8600,0,185,47
 animation100210.interval,bind
 animation100210.pattern0,bind,8611,0,122,20
 
-//---------- ˜rÍ
+//---------- è…•ç« 
 animation100300.interval,bind
 animation100300.pattern0,bind,93053,0,186,181
 
-////---------- ŠÍ–C
+////---------- è‰¦ç ²
 //animation100400.interval,bind
-//‰Eè‚Í‰B‚ê‚Ä‚¢‚é
+//å³æ‰‹ã¯éš ã‚Œã¦ã„ã‚‹
 
-//---------- ”š‘•
+//---------- çˆ†è£…
 animation100500.interval,bind
 animation100500.pattern0,bind,103053,0,0,226
 animation100510.interval,bind
@@ -2704,13 +2704,13 @@ animation100510.pattern0,bind,104053,0,0,260
 
 surface54
 {
-//---------- “–‚½‚è”»’è ----------
+//---------- å½“ãŸã‚Šåˆ¤å®š ----------
 collisionex0,Head,polygon,143,45,111,58,100,81,148,75,183,81,172,57,159,46,159,37,134,38
 collisionex1,Face,polygon,127,71,118,83,121,105,142,118,160,114,171,88,160,72
 collisionex2,EarL,polygon,112,57,104,29,119,3,141,48
 collisionex3,EarR,polygon,160,46,161,23,177,0,189,47,185,80
 
-//---------- ¨ ----------
+//---------- è€³ ----------
 animation70.interval,random,20
 animation70.pattern0,replace,7025,0,150,0
 animation70.pattern1,overlay,-1,80,0,0
@@ -2725,12 +2725,12 @@ animation80.pattern0,replace,7025,0,150,0
 animation81.interval,never
 animation81.pattern0,replace,7026,0,82,0
 
-//---------- ‚µ‚Á‚Û ----------
+//---------- ã—ã£ã½ ----------
 animation400.interval,runonce
 animation400.pattern0,overlay,9127,0,115,204
 
-////---------- ’…‚¹‘Ö‚¦ ----------
-////---------- Ô‘ÌF
+////---------- ç€ã›æ›¿ãˆ ----------
+////---------- è»Šä½“è‰²
 //animation99999.interval,bind
 //animation99999.pattern0,overlayfast,99999,0,0,0
 //animation10000.interval,bind
@@ -2823,7 +2823,7 @@ animation400.pattern0,overlay,9127,0,115,204
 //animation59000.interval,bind
 //animation59000.pattern0,overlayfast,59051,0,0,0
 
-//---------- ƒƒKƒl
+//---------- ãƒ¡ã‚¬ãƒ
 animation8000.interval,bind
 animation8000.pattern0,bind,8025,0,116,78
 animation8100.interval,bind
@@ -2833,48 +2833,48 @@ animation8200.pattern0,bind,8225,0,113,81
 animation8300.interval,bind
 animation8300.pattern0,bind,8305,0,144,87
 
-//---------- ƒTƒ“ƒ^–XAƒwƒ‹ƒƒbƒg
+//---------- ã‚µãƒ³ã‚¿å¸½ã€ãƒ˜ãƒ«ãƒ¡ãƒƒãƒˆ
 animation100000.interval,bind
 animation100000.pattern0,interpolate,90052,0,116,13
 animation100010.interval,bind
 animation100010.pattern0,bind,90100,0,120,24
 
-//---------- ñ—Ö
+//---------- é¦–è¼ª
 animation100100.interval,bind
 animation100100.pattern0,bind,8573,0,131,115
 
-//---------- ƒAƒ“ƒeƒi
+//---------- ã‚¢ãƒ³ãƒ†ãƒŠ
 animation100200.interval,bind
 animation100200.pattern0,bind,8600,0,182,51
 animation100210.interval,bind
 animation100210.pattern0,bind,8601,0,133,14
 
-//---------- ˜rÍ
+//---------- è…•ç« 
 animation100300.interval,bind
 animation100300.pattern0,bind,93054,0,103,183
 
-//---------- ŠÍ–C
+//---------- è‰¦ç ²
 animation100400.interval,bind
 animation100400.pattern0,interpolate,100004,0,19,251
 
-//---------- ”š‘•
+//---------- çˆ†è£…
 animation100500.interval,bind
 animation100500.pattern0,interpolate,103054,0,0,225
 animation100510.interval,bind
 animation100510.pattern0,interpolate,104054,0,0,225
 }
 
-//======================================== ƒeƒBƒZ ========================================
+//======================================== ãƒ†ã‚£ã‚» ========================================
 surface10,16
 {
-//---------- “–‚½‚è”»’è ----------
+//---------- å½“ãŸã‚Šåˆ¤å®š ----------
 collision0,126,87,183,118,Head
 collision1,120,119,188,162,Face
 collision2,79,250,245,370,Skirt
 collision3,81,45,137,112,EarL
 collision4,158,46,214,116,EarR
 
-//---------- ¨ ----------
+//---------- è€³ ----------
 animation70.interval,random,20
 animation70.pattern0,replace,7500,0,154,50
 animation70.pattern1,overlay,-1,80,0,0
@@ -2889,8 +2889,8 @@ animation80.pattern0,replace,7500,0,154,50
 animation81.interval,never
 animation81.pattern0,replace,7501,0,58,52
 
-//---------- ’…‚¹‘Ö‚¦ ----------
-//---------- Ô‘ÌF
+//---------- ç€ã›æ›¿ãˆ ----------
+//---------- è»Šä½“è‰²
 animation59999.interval,bind
 animation59999.pattern0,overlayfast,99999,0,0,0
 animation60000.interval,bind
@@ -2919,7 +2919,7 @@ animation70000.pattern0,overlayfast,70010,0,0,0
 animation79000.interval,bind
 animation79000.pattern0,overlayfast,79010,0,0,0
 
-//---------- ƒƒKƒl
+//---------- ãƒ¡ã‚¬ãƒ
 animation9000.interval,bind
 animation9000.pattern0,bind,8010,0,113,110
 animation9100.interval,bind
@@ -2929,36 +2929,36 @@ animation9200.pattern0,bind,8210,0,123,118
 animation9300.interval,bind
 animation9300.pattern0,bind,8300,0,157,118
 
-//---------- ƒwƒ‹ƒƒbƒg
+//---------- ãƒ˜ãƒ«ãƒ¡ãƒƒãƒˆ
 animation150010.interval,bind
 animation150010.pattern0,bind,90100,0,122,58
 
-//---------- ñ—Ö
+//---------- é¦–è¼ª
 animation150100.interval,bind
 animation150100.pattern0,bind,8700,0,125,145
 
-//---------- ƒAƒ“ƒeƒi
+//---------- ã‚¢ãƒ³ãƒ†ãƒŠ
 animation150200.interval,bind
 animation150200.pattern0,bind,8800,0,185,100
 
-//---------- ˜rÍ
+//---------- è…•ç« 
 animation150300.interval,bind
 animation150300.pattern0,bind,94010,0,180,190
 
-//---------- ŠÍ–C
+//---------- è‰¦ç ²
 animation150400.interval,bind
 animation150400.pattern0,interpolate,101010,0,0,0
 animation150090.interval,bind
 animation150090.pattern0,bind,102010,0,115,155
 
-//---------- ”š‘•
+//---------- çˆ†è£…
 animation150500.interval,bind
 animation150500.pattern0,bind,105010,0,10,240
 }
 
 surface11
 {
-//---------- ¨ ----------
+//---------- è€³ ----------
 animation71.interval,random,20
 animation71.pattern0,replace,7503,0,48,55
 animation71.pattern1,overlay,-1,80,0,0
@@ -2969,7 +2969,7 @@ animation81.pattern0,replace,7503,0,48,55
 
 surface14
 {
-//---------- ¨ ----------
+//---------- è€³ ----------
 animation71.interval,random,20
 animation71.pattern0,replace,7518,0,48,55
 animation71.pattern1,overlay,-1,80,0,0
@@ -2980,7 +2980,7 @@ animation81.pattern0,replace,7518,0,48,55
 
 surface11,14,110
 {
-//---------- “–‚½‚è”»’è ----------
+//---------- å½“ãŸã‚Šåˆ¤å®š ----------
 collision0,125,97,181,128,Head
 collision1,118,128,184,165,Face
 collision2,143,182,171,213,Bust
@@ -2988,7 +2988,7 @@ collision3,62,288,259,370,Skirt
 collision4,64,85,137,129,EarL
 collision5,156,72,228,127,EarR
 
-//---------- ¨ ----------
+//---------- è€³ ----------
 animation70.interval,random,20
 animation70.pattern0,replace,7502,0,153,52
 animation70.pattern1,overlay,-1,80,0,0
@@ -2996,8 +2996,8 @@ animation70.pattern1,overlay,-1,80,0,0
 animation80.interval,never
 animation80.pattern0,replace,7502,0,153,52
 
-//---------- ’…‚¹‘Ö‚¦ ----------
-//---------- Ô‘ÌF
+//---------- ç€ã›æ›¿ãˆ ----------
+//---------- è»Šä½“è‰²
 animation59999.interval,bind
 animation59999.pattern0,overlayfast,99999,0,0,0
 animation60000.interval,bind
@@ -3026,7 +3026,7 @@ animation70000.pattern0,overlayfast,70011,0,0,0
 animation79000.interval,bind
 animation79000.pattern0,overlayfast,79011,0,0,0
 
-//---------- ƒƒKƒl
+//---------- ãƒ¡ã‚¬ãƒ
 animation9000.interval,bind
 animation9000.pattern0,bind,8010,0,111,113
 animation9100.interval,bind
@@ -3036,36 +3036,36 @@ animation9200.pattern0,bind,8210,0,120,121
 animation9300.interval,bind
 animation9300.pattern0,bind,8300,0,154,121
 
-//---------- ƒwƒ‹ƒƒbƒg
+//---------- ãƒ˜ãƒ«ãƒ¡ãƒƒãƒˆ
 animation150010.interval,bind
 animation150010.pattern0,bind,90100,0,119,63
 
-//---------- ñ—Ö
+//---------- é¦–è¼ª
 animation150100.interval,bind
 animation150100.pattern0,bind,8720,0,125,150
 
-//---------- ƒAƒ“ƒeƒi
+//---------- ã‚¢ãƒ³ãƒ†ãƒŠ
 animation150200.interval,bind
 animation150200.pattern0,bind,8810,0,185,115
 
-//---------- ˜rÍ
+//---------- è…•ç« 
 animation150300.interval,bind
 animation150300.pattern0,bind,94011,0,155,205
 
-//---------- ŠÍ–C
+//---------- è‰¦ç ²
 animation150400.interval,bind
 animation150400.pattern0,interpolate,101011,0,0,0
 animation150090.interval,bind
 animation150090.pattern0,bind,102011,0,115,155
 
-//---------- ”š‘•
+//---------- çˆ†è£…
 animation150500.interval,bind
 animation150500.pattern0,bind,105011,0,15,210
 }
 
 surface12,121,122
 {
-//---------- “–‚½‚è”»’è ----------
+//---------- å½“ãŸã‚Šåˆ¤å®š ----------
 collision0,126,90,181,118,Head
 collision1,121,119,184,160,Face
 collision2,37,264,252,358,Skirt
@@ -3074,7 +3074,7 @@ collision4,161,35,209,93,EarR
 //collision3,195,243,231,264,Tail
 //collision4,211,264,267,289,Tail
 
-//---------- ¨ ----------
+//---------- è€³ ----------
 animation70.interval,random,20
 animation70.pattern0,replace,7504,0,156,13
 animation70.pattern1,overlay,-1,80,0,0
@@ -3089,7 +3089,7 @@ animation80.pattern0,replace,7504,0,156,13
 animation81.interval,never
 animation81.pattern0,replace,7505,0,80,15
 
-//---------- ‚µ‚Á‚Û ----------
+//---------- ã—ã£ã½ ----------
 animation400.interval,runonce
 animation400.pattern0,overlay,9500,0,167,207
 animation400.pattern1,overlay,9501,60,167,207
@@ -3106,8 +3106,8 @@ animation410.pattern5,overlay,9501,60,167,207
 animation410.pattern6,overlay,9500,60,167,207
 animation410.pattern7,overlay,-1,60,0,0
 
-//---------- ’…‚¹‘Ö‚¦ ----------
-//---------- Ô‘ÌF
+//---------- ç€ã›æ›¿ãˆ ----------
+//---------- è»Šä½“è‰²
 animation59999.interval,bind
 animation59999.pattern0,overlayfast,99999,0,0,0
 animation60000.interval,bind
@@ -3136,7 +3136,7 @@ animation70000.pattern0,overlayfast,70012,0,0,0
 animation79000.interval,bind
 animation79000.pattern0,overlayfast,79012,0,0,0
 
-//---------- ƒƒKƒl
+//---------- ãƒ¡ã‚¬ãƒ
 animation9000.interval,bind
 animation9000.pattern0,bind,8030,0,116,116
 animation9100.interval,bind
@@ -3146,36 +3146,36 @@ animation9200.pattern0,bind,8230,0,117,118
 animation9300.interval,bind
 animation9300.pattern0,bind,8300,0,153,119
 
-//---------- ƒwƒ‹ƒƒbƒg
+//---------- ãƒ˜ãƒ«ãƒ¡ãƒƒãƒˆ
 animation150010.interval,bind
 animation150010.pattern0,bind,90104,0,120,54
 
-//---------- ñ—Ö
+//---------- é¦–è¼ª
 animation150100.interval,bind
 animation150100.pattern0,bind,8710,0,120,145
 
-//---------- ƒAƒ“ƒeƒi
+//---------- ã‚¢ãƒ³ãƒ†ãƒŠ
 animation150200.interval,bind
 animation150200.pattern0,bind,8820,0,185,95
 
-//---------- ˜rÍ
+//---------- è…•ç« 
 animation150300.interval,bind
 animation150300.pattern0,bind,94012,0,160,185
 
-//---------- ŠÍ–C
+//---------- è‰¦ç ²
 animation150400.interval,bind
 animation150400.pattern0,interpolate,101012,0,0,0
 animation150090.interval,bind
 animation150090.pattern0,bind,102012,0,155,150
 
-//---------- ”š‘•
+//---------- çˆ†è£…
 animation150500.interval,bind
 animation150500.pattern0,bind,105012,0,10,205
 }
 
 surface13
 {
-//---------- “–‚½‚è”»’è ----------
+//---------- å½“ãŸã‚Šåˆ¤å®š ----------
 collision0,107,81,166,111,Head
 collision1,115,110,170,161,Face
 collision2,136,178,157,216,Bust
@@ -3183,7 +3183,7 @@ collision3,91,275,211,345,Skirt
 collision4,148,30,182,101,EarL
 collision5,81,48,122,100,EarR
 
-//---------- ¨ ----------
+//---------- è€³ ----------
 animation70.interval,random,20
 animation70.pattern0,replace,7519,0,67,37
 animation70.pattern1,overlay,-1,80,0,0
@@ -3197,14 +3197,14 @@ animation80.pattern0,replace,7519,0,67,37
 
 animation81.interval,never
 animation81.pattern0,replace,7520,0,149,36
-//---------- ‚µ‚Á‚Û ----------
+//---------- ã—ã£ã½ ----------
 animation400.interval,random,14
 animation400.pattern0,overlay,9517,0,175,225
 animation400.pattern1,overlay,9518,80,175,225
 animation400.pattern2,overlay,9519,100,175,225
 animation400.pattern3,overlay,-1,80,0,0
-//---------- ’…‚¹‘Ö‚¦ ----------
-//---------- Ô‘ÌF
+//---------- ç€ã›æ›¿ãˆ ----------
+//---------- è»Šä½“è‰²
 animation59999.interval,bind
 animation59999.pattern0,overlayfast,99999,0,0,0
 animation60000.interval,bind
@@ -3233,7 +3233,7 @@ animation70000.pattern0,overlayfast,70013,0,0,0
 animation79000.interval,bind
 animation79000.pattern0,overlayfast,79013,0,0,0
 
-//---------- ƒƒKƒl
+//---------- ãƒ¡ã‚¬ãƒ
 animation9000.interval,bind
 animation9000.pattern0,bind,8020,0,109,118
 animation9100.interval,bind
@@ -3243,36 +3243,36 @@ animation9200.pattern0,bind,8220,0,109,120
 animation9300.interval,bind
 animation9300.pattern0,bind,8310,0,143,127
 
-//---------- ƒwƒ‹ƒƒbƒg
+//---------- ãƒ˜ãƒ«ãƒ¡ãƒƒãƒˆ
 animation150010.interval,bind
 animation150010.pattern0,bind,91113,0,115,60
 
-//---------- ñ—Ö
+//---------- é¦–è¼ª
 animation150100.interval,bind
 animation150100.pattern0,bind,8730,0,115,150
 
-//---------- ƒAƒ“ƒeƒi
+//---------- ã‚¢ãƒ³ãƒ†ãƒŠ
 animation150200.interval,bind
 animation150200.pattern0,bind,8810,0,174,113
 
-//---------- ˜rÍ
+//---------- è…•ç« 
 animation150300.interval,bind
 animation150300.pattern0,bind,94013,0,175,180
 
-//---------- ŠÍ–C
+//---------- è‰¦ç ²
 animation150400.interval,bind
 animation150400.pattern0,interpolate,101011,0,0,0
 animation150090.interval,bind
 animation150090.pattern0,bind,102013,0,105,155
 
-//---------- ”š‘•
+//---------- çˆ†è£…
 animation150500.interval,bind
 animation150500.pattern0,bind,105013,0,20,220
 }
 
 surface15,155
 {
-//---------- “–‚½‚è”»’è ----------
+//---------- å½“ãŸã‚Šåˆ¤å®š ----------
 collision0,120,88,185,124,Head
 collision1,121,126,186,159,Face
 collision2,141,172,174,209,Bust
@@ -3282,7 +3282,7 @@ collision5,157,50,215,118,EarR
 //collision6,60,224,118,251,Tail
 //collision7,53,245,96,277,Tail
 
-//---------- ¨ ----------
+//---------- è€³ ----------
 animation70.interval,random,20
 animation70.pattern0,replace,7506,0,154,28
 animation70.pattern1,overlay,-1,80,0,0
@@ -3297,7 +3297,7 @@ animation80.pattern0,replace,7506,0,154,28
 animation81.interval,never
 animation81.pattern0,replace,7507,0,62,30
 
-//---------- ‚µ‚Á‚Û ----------
+//---------- ã—ã£ã½ ----------
 animation400.interval,sometimes
 animation400.pattern0,overlay,9505,0,23,175
 animation400.pattern1,overlay,9504,50,23,175
@@ -3316,8 +3316,8 @@ animation400.pattern13,overlay,9502,50,175,204
 animation400.pattern14,overlay,9503,100,175,204
 animation400.pattern15,overlay,-1,50,0,0
 
-//---------- ’…‚¹‘Ö‚¦ ----------
-//---------- Ô‘ÌF
+//---------- ç€ã›æ›¿ãˆ ----------
+//---------- è»Šä½“è‰²
 animation59999.interval,bind
 animation59999.pattern0,overlayfast,99999,0,0,0
 animation60000.interval,bind
@@ -3346,7 +3346,7 @@ animation70000.pattern0,overlayfast,70015,0,0,0
 animation79000.interval,bind
 animation79000.pattern0,overlayfast,79015,0,0,0
 
-//---------- ƒƒKƒl
+//---------- ãƒ¡ã‚¬ãƒ
 animation9000.interval,bind
 animation9000.pattern0,bind,8010,0,113,110
 animation9100.interval,bind
@@ -3356,36 +3356,36 @@ animation9200.pattern0,bind,8210,0,123,117
 animation9300.interval,bind
 animation9300.pattern0,bind,8300,0,156,118
 
-//---------- ƒwƒ‹ƒƒbƒg
+//---------- ãƒ˜ãƒ«ãƒ¡ãƒƒãƒˆ
 animation150010.interval,bind
 animation150010.pattern0,bind,90100,0,123,58
 
-//---------- ñ—Ö
+//---------- é¦–è¼ª
 animation150100.interval,bind
 animation150100.pattern0,bind,8700,0,126,147
 
-//---------- ƒAƒ“ƒeƒi
+//---------- ã‚¢ãƒ³ãƒ†ãƒŠ
 animation150200.interval,bind
 animation150200.pattern0,bind,8820,0,187,95
 
-//---------- ˜rÍ
+//---------- è…•ç« 
 animation150300.interval,bind
 animation150300.pattern0,bind,94015,0,160,190
 
-//---------- ŠÍ–C
+//---------- è‰¦ç ²
 animation150400.interval,bind
 animation150400.pattern0,interpolate,101010,0,0,0
 animation150090.interval,bind
 animation150090.pattern0,bind,102015,0,110,155
 
-//---------- ”š‘•
+//---------- çˆ†è£…
 animation150500.interval,bind
 animation150500.pattern0,bind,105015,0,5,220
 }
 
 surface17
 {
-//---------- “–‚½‚è”»’è ----------
+//---------- å½“ãŸã‚Šåˆ¤å®š ----------
 collision0,122,93,184,123,Head
 collision1,119,120,185,167,Face
 collision2,142,177,180,206,Bust
@@ -3395,7 +3395,7 @@ collision5,67,67,137,116,EarL
 collision6,154,48,221,119,EarR
 collision7,63,199,112,258,Tail
 
-//---------- ¨ ----------
+//---------- è€³ ----------
 animation70.interval,random,20
 animation70.pattern0,replace,7508,0,155,43
 animation70.pattern1,overlay,-1,80,0,0
@@ -3410,15 +3410,15 @@ animation80.pattern0,replace,7508,0,155,43
 animation81.interval,never
 animation81.pattern0,replace,7509,0,57,50
 
-//---------- ‚µ‚Á‚Û ----------
+//---------- ã—ã£ã½ ----------
 animation400.interval,runonce
 animation400.pattern0,overlay,-1,0,0,0
 animation400.pattern1,overlay,-1,300,0,0
 animation400.pattern2,overlay,9507,40,30,199
 animation400.pattern3,overlay,9506,40,30,199
 
-//---------- ’…‚¹‘Ö‚¦ ----------
-//---------- Ô‘ÌF
+//---------- ç€ã›æ›¿ãˆ ----------
+//---------- è»Šä½“è‰²
 animation59999.interval,bind
 animation59999.pattern0,overlayfast,99999,0,0,0
 animation60000.interval,bind
@@ -3447,7 +3447,7 @@ animation70000.pattern0,overlayfast,70017,0,0,0
 animation79000.interval,bind
 animation79000.pattern0,overlayfast,79017,0,0,0
 
-//---------- ƒƒKƒl
+//---------- ãƒ¡ã‚¬ãƒ
 animation9000.interval,bind
 animation9000.pattern0,bind,8010,0,111,113
 animation9100.interval,bind
@@ -3457,36 +3457,36 @@ animation9200.pattern0,bind,8210,0,120,121
 animation9300.interval,bind
 animation9300.pattern0,bind,8300,0,156,121
 
-//---------- ƒwƒ‹ƒƒbƒg
+//---------- ãƒ˜ãƒ«ãƒ¡ãƒƒãƒˆ
 animation150010.interval,bind
 animation150010.pattern0,bind,90104,0,122,55
 
-//---------- ñ—Ö
+//---------- é¦–è¼ª
 animation150100.interval,bind
 animation150100.pattern0,bind,8740,0,125,150
 
-//---------- ƒAƒ“ƒeƒi
+//---------- ã‚¢ãƒ³ãƒ†ãƒŠ
 animation150200.interval,bind
 animation150200.pattern0,bind,8800,0,182,102
 
-//---------- ˜rÍ
+//---------- è…•ç« 
 animation150300.interval,bind
 animation150300.pattern0,bind,94017,0,180,170
 
-//---------- ŠÍ–C
+//---------- è‰¦ç ²
 animation150400.interval,bind
 animation150400.pattern0,interpolate,101017,0,0,0
 animation150090.interval,bind
 animation150090.pattern0,bind,102017,0,95,150
 
-//---------- ”š‘•
+//---------- çˆ†è£…
 animation150500.interval,bind
 animation150500.pattern0,bind,105017,0,15,180
 }
 
 surface100
 {
-//---------- “–‚½‚è”»’è ----------
+//---------- å½“ãŸã‚Šåˆ¤å®š ----------
 collision0,130,87,179,123,Head
 collision1,124,121,185,163,Face
 collision2,122,179,165,212,Bust
@@ -3495,7 +3495,7 @@ collision4,92,50,151,103,EarL
 collision5,165,41,209,119,EarR
 collision6,201,267,257,322,Tail
 
-//---------- ¨ ----------
+//---------- è€³ ----------
 animation70.interval,random,20
 animation70.pattern0,replace,7510,0,163,35
 animation70.pattern1,overlay,-1,80,0,0
@@ -3510,7 +3510,7 @@ animation80.pattern1,replace,7510,0,163,35
 animation81.interval,never
 animation81.pattern0,replace,7511,0,72,39
 
-//---------- ‚µ‚Á‚Û ----------
+//---------- ã—ã£ã½ ----------
 animation400.interval,runonce
 animation400.pattern0,overlay,9508,0,198,252
 animation400.pattern1,overlay,9509,100,198,252
@@ -3531,8 +3531,8 @@ animation410.pattern6,overlay,9508,100,198,252
 animation410.pattern7,overlay,9510,100,198,252
 animation410.pattern8,overlay,9508,100,198,252
 
-//---------- ’…‚¹‘Ö‚¦ ----------
-//---------- Ô‘ÌF
+//---------- ç€ã›æ›¿ãˆ ----------
+//---------- è»Šä½“è‰²
 animation59999.interval,bind
 animation59999.pattern0,overlayfast,99999,0,0,0
 animation60000.interval,bind
@@ -3561,7 +3561,7 @@ animation70000.pattern0,overlayfast,70100,0,0,0
 animation79000.interval,bind
 animation79000.pattern0,overlayfast,79100,0,0,0
 
-//---------- ƒƒKƒl
+//---------- ãƒ¡ã‚¬ãƒ
 animation9000.interval,bind
 animation9000.pattern0,bind,8020,0,119,115
 animation9100.interval,bind
@@ -3571,36 +3571,36 @@ animation9200.pattern0,bind,8220,0,117,117
 animation9300.interval,bind
 animation9300.pattern0,bind,8310,0,152,125
 
-//---------- ƒwƒ‹ƒƒbƒg
+//---------- ãƒ˜ãƒ«ãƒ¡ãƒƒãƒˆ
 animation150010.interval,bind
 animation150010.pattern0,bind,91113,0,121,52
 
-//---------- ñ—Ö
+//---------- é¦–è¼ª
 animation150100.interval,bind
 animation150100.pattern0,bind,8750,0,120,145
 
-//---------- ƒAƒ“ƒeƒi
+//---------- ã‚¢ãƒ³ãƒ†ãƒŠ
 animation150200.interval,bind
 animation150200.pattern0,bind,8800,0,179,103
 
-//---------- ˜rÍ
+//---------- è…•ç« 
 animation150300.interval,bind
 animation150300.pattern0,bind,94015,0,156,200
 
-//---------- ŠÍ–C
+//---------- è‰¦ç ²
 animation150400.interval,bind
 animation150400.pattern0,interpolate,101100,0,0,0
 animation150090.interval,bind
 animation150090.pattern0,bind,102100,0,110,150
 
-//---------- ”š‘•
+//---------- çˆ†è£…
 animation150500.interval,bind
 animation150500.pattern0,bind,105100,0,10,225
 }
 
 surface120
 {
-//---------- “–‚½‚è”»’è ----------
+//---------- å½“ãŸã‚Šåˆ¤å®š ----------
 collision0,125,88,184,121,Head
 collision1,120,118,184,164,Face
 collision2,128,180,167,205,Bust
@@ -3610,7 +3610,7 @@ collision5,162,59,220,126,EarR
 //collision6,210,258,251,283,Tail
 //collision7,197,241,211,268,Tail
 
-//---------- ¨ ----------
+//---------- è€³ ----------
 animation70.interval,random,20
 animation70.pattern0,replace,7512,0,161,59
 animation70.pattern1,overlay,-1,80,0,0
@@ -3625,7 +3625,7 @@ animation80.pattern1,replace,7512,0,161,59
 animation81.interval,never
 animation81.pattern0,replace,7513,0,71,61
 
-//---------- ‚µ‚Á‚Û ----------
+//---------- ã—ã£ã½ ----------
 animation400.interval,random,20
 animation400.pattern0,overlay,9511,0,195,245
 animation400.pattern1,overlay,9512,80,195,245
@@ -3642,8 +3642,8 @@ animation410.pattern5,overlay,9512,60,195,245
 animation410.pattern6,overlay,9511,100,195,245
 animation410.pattern7,overlay,-1,60,195,245
 
-//---------- ’…‚¹‘Ö‚¦ ----------
-//---------- Ô‘ÌF
+//---------- ç€ã›æ›¿ãˆ ----------
+//---------- è»Šä½“è‰²
 animation59999.interval,bind
 animation59999.pattern0,overlayfast,99999,0,0,0
 animation60000.interval,bind
@@ -3672,7 +3672,7 @@ animation70000.pattern0,overlayfast,70120,0,0,0
 animation79000.interval,bind
 animation79000.pattern0,overlayfast,79120,0,0,0
 
-//---------- ƒƒKƒl
+//---------- ãƒ¡ã‚¬ãƒ
 animation9000.interval,bind
 animation9000.pattern0,bind,8020,0,116,116
 animation9100.interval,bind
@@ -3682,36 +3682,36 @@ animation9200.pattern0,bind,8220,0,116,118
 animation9300.interval,bind
 animation9300.pattern0,bind,8310,0,152,127
 
-//---------- ƒwƒ‹ƒƒbƒg
+//---------- ãƒ˜ãƒ«ãƒ¡ãƒƒãƒˆ
 animation150010.interval,bind
 animation150010.pattern0,bind,91113,0,125,55
 
-//---------- ñ—Ö
+//---------- é¦–è¼ª
 animation150100.interval,bind
 animation150100.pattern0,bind,8760,0,125,150
 
-//---------- ƒAƒ“ƒeƒi
+//---------- ã‚¢ãƒ³ãƒ†ãƒŠ
 animation150200.interval,bind
 animation150200.pattern0,bind,8800,0,186,107
 
-//---------- ˜rÍ
+//---------- è…•ç« 
 animation150300.interval,bind
 animation150300.pattern0,bind,94120,0,180,190
 
-//---------- ŠÍ–C
+//---------- è‰¦ç ²
 animation150400.interval,bind
 animation150400.pattern0,interpolate,101100,0,0,0
 animation150090.interval,bind
 animation150090.pattern0,bind,102120,0,115,155
 
-//---------- ”š‘•
+//---------- çˆ†è£…
 animation150500.interval,bind
 animation150500.pattern0,bind,105120,0,0,220
 }
 
 surface150
 {
-//---------- “–‚½‚è”»’è ----------
+//---------- å½“ãŸã‚Šåˆ¤å®š ----------
 collision0,123,93,187,119,Head
 collision1,118,120,186,165,Face
 collision2,136,176,184,203,Bust
@@ -3720,7 +3720,7 @@ collision4,80,55,133,115,EarL
 collision5,161,58,216,117,EarR
 //collision6,187,221,246,264,Tail
 
-//---------- ¨ ----------
+//---------- è€³ ----------
 animation70.interval,random,20
 animation70.pattern0,replace,7514,0,154,33
 animation70.pattern1,overlay,-1,80,0,0
@@ -3735,7 +3735,7 @@ animation80.pattern0,replace,7514,0,154,33
 animation81.interval,never
 animation81.pattern0,replace,7515,0,65,44
 
-//---------- ‚µ‚Á‚Û ----------
+//---------- ã—ã£ã½ ----------
 animation400.interval,runonce
 animation400.pattern0,overlay,-1,0,0,0
 animation400.pattern1,overlay,-1,150,0,0
@@ -3750,8 +3750,8 @@ animation410.pattern1,overlay,9514,40,167,187
 animation410.pattern2,overlay,9513,150,167,187
 animation410.pattern3,overlay,-1,40,0,0
 
-//---------- ’…‚¹‘Ö‚¦ ----------
-//---------- Ô‘ÌF
+//---------- ç€ã›æ›¿ãˆ ----------
+//---------- è»Šä½“è‰²
 animation59999.interval,bind
 animation59999.pattern0,overlayfast,99999,0,0,0
 animation60000.interval,bind
@@ -3780,7 +3780,7 @@ animation70000.pattern0,overlayfast,70150,0,0,0
 animation79000.interval,bind
 animation79000.pattern0,overlayfast,79150,0,0,0
 
-//---------- ƒƒKƒl
+//---------- ãƒ¡ã‚¬ãƒ
 animation9000.interval,bind
 animation9000.pattern0,bind,8010,0,113,112
 animation9100.interval,bind
@@ -3790,36 +3790,36 @@ animation9200.pattern0,bind,8210,0,122,118
 animation9300.interval,bind
 animation9300.pattern0,bind,8300,0,156,119
 
-//---------- ƒwƒ‹ƒƒbƒg
+//---------- ãƒ˜ãƒ«ãƒ¡ãƒƒãƒˆ
 animation150010.interval,bind
 animation150010.pattern0,bind,90100,0,125,60
 
-//---------- ñ—Ö
+//---------- é¦–è¼ª
 animation150100.interval,bind
 animation150100.pattern0,bind,8770,0,125,150
 
-//---------- ƒAƒ“ƒeƒi
+//---------- ã‚¢ãƒ³ãƒ†ãƒŠ
 animation150200.interval,bind
 animation150200.pattern0,bind,8800,0,186,97
 
-//---------- ˜rÍ
+//---------- è…•ç« 
 animation150300.interval,bind
 animation150300.pattern0,bind,94150,0,200,135
 
-//---------- ŠÍ–C
+//---------- è‰¦ç ²
 animation150400.interval,bind
 animation150400.pattern0,interpolate,101012,0,-5,0
 animation150090.interval,bind
 animation150090.pattern0,bind,102150,0,110,145
 
-//---------- ”š‘•
+//---------- çˆ†è£…
 animation150500.interval,bind
 animation150500.pattern0,bind,105150,0,10,200
 }
 
 surface151,152
 {
-//---------- “–‚½‚è”»’è ----------
+//---------- å½“ãŸã‚Šåˆ¤å®š ----------
 collision0,129,73,177,100,Head
 collision1,123,104,185,149,Face
 collision2,151,170,183,212,Bust
@@ -3827,7 +3827,7 @@ collision3,37,280,254,350,Skirt
 collision4,98,32,136,90,EarL
 collision5,169,30,199,87,EarR
 
-//---------- ¨ ----------
+//---------- è€³ ----------
 animation70.interval,random,20
 animation70.pattern0,replace,7523,0,105,25
 animation70.pattern1,overlay,-1,80,0,0
@@ -3843,8 +3843,8 @@ animation81.interval,never
 animation81.pattern0,replace,7524,0,160,25
 
 
-//---------- ’…‚¹‘Ö‚¦ ----------
-//---------- Ô‘ÌF
+//---------- ç€ã›æ›¿ãˆ ----------
+//---------- è»Šä½“è‰²
 animation59999.interval,bind
 animation59999.pattern0,overlayfast,99999,0,0,0
 animation60000.interval,bind
@@ -3873,7 +3873,7 @@ animation70000.pattern0,overlayfast,70151,0,0,0
 animation79000.interval,bind
 animation79000.pattern0,overlayfast,79151,0,0,0
 
-//---------- ƒƒKƒl
+//---------- ãƒ¡ã‚¬ãƒ
 animation9000.interval,bind
 animation9000.pattern0,bind,8010,0,114,100
 animation9100.interval,bind
@@ -3883,36 +3883,36 @@ animation9200.pattern0,bind,8210,0,124,105
 animation9300.interval,bind
 animation9300.pattern0,bind,8300,0,155,107
 
-//---------- ƒwƒ‹ƒƒbƒg
+//---------- ãƒ˜ãƒ«ãƒ¡ãƒƒãƒˆ
 animation150010.interval,bind
 animation150010.pattern0,bind,91113,0,126,52
 
-//---------- ñ—Ö
+//---------- é¦–è¼ª
 animation150100.interval,bind
 animation150100.pattern0,bind,8775,0,126,138
 
-//---------- ƒAƒ“ƒeƒi
+//---------- ã‚¢ãƒ³ãƒ†ãƒŠ
 animation150200.interval,bind
 animation150200.pattern0,bind,8800,0,188,94
 
-//---------- ˜rÍ
+//---------- è…•ç« 
 animation150300.interval,bind
 animation150300.pattern0,bind,94170,0,178,190
 
-//---------- ŠÍ–C
+//---------- è‰¦ç ²
 animation150400.interval,bind
 animation150400.pattern0,interpolate,101100,0,0,0
 animation150090.interval,bind
 animation150090.pattern0,bind,102180,0,110,140
 
-//---------- ”š‘•
+//---------- çˆ†è£…
 animation150500.interval,bind
 animation150500.pattern0,bind,105180,0,0,230
 }
 
 surface160,161
 {
-//---------- “–‚½‚è”»’è ----------
+//---------- å½“ãŸã‚Šåˆ¤å®š ----------
 collision0,111,115,165,154,Head
 collision1,108,144,163,191,Face
 collision2,62,313,205,391,Skirt
@@ -3922,7 +3922,7 @@ collision5,180,227,205,267,Tail
 collision6,199,238,243,312,Tail
 collision7,205,305,242,353,Tail
 
-//---------- ¨ ----------
+//---------- è€³ ----------
 animation70.interval,random,20
 animation70.pattern0,replace,7516,0,142,73
 animation70.pattern1,overlay,-1,80,0,0
@@ -3937,7 +3937,7 @@ animation80.pattern0,replace,7516,0,142,73
 animation81.interval,never
 animation81.pattern0,replace,7517,0,59,43
 
-//---------- ‚µ‚Á‚Û ----------
+//---------- ã—ã£ã½ ----------
 animation400.interval,runonce
 animation400.pattern0,overlay,9515,0,157,218
 animation400.pattern1,overlay,9516,40,157,218
@@ -3954,8 +3954,8 @@ animation410.pattern1,overlay,9516,40,157,218
 animation410.pattern2,overlay,9515,40,157,218
 animation410.pattern3,overlay,9515,40,157,218
 
-//---------- ’…‚¹‘Ö‚¦ ----------
-//---------- Ô‘ÌF
+//---------- ç€ã›æ›¿ãˆ ----------
+//---------- è»Šä½“è‰²
 animation59999.interval,bind
 animation59999.pattern0,overlayfast,99999,0,0,0
 animation60000.interval,bind
@@ -3984,7 +3984,7 @@ animation70000.pattern0,overlayfast,70160,0,0,0
 animation79000.interval,bind
 animation79000.pattern0,overlayfast,79160,0,0,0
 
-//---------- ƒƒKƒl
+//---------- ãƒ¡ã‚¬ãƒ
 animation9000.interval,bind
 animation9000.pattern0,bind,8060,0,105,140
 animation9100.interval,bind
@@ -3994,11 +3994,11 @@ animation9200.pattern0,bind,8260,0,106,145
 animation9300.interval,bind
 animation9300.pattern0,bind,8310,0,135,155
 
-//---------- ƒwƒ‹ƒƒbƒg
+//---------- ãƒ˜ãƒ«ãƒ¡ãƒƒãƒˆ
 animation150010.interval,bind
 animation150010.pattern0,bind,91113,0,111,80
 
-//---------- ñ—Ö
+//---------- é¦–è¼ª
 animation150100.interval,bind
 animation150100.pattern0,bind,8780,0,110,175
 
@@ -4006,21 +4006,21 @@ animation150101.interval,bind
 animation150101.pattern0,add,8780,0,110,175
 animation150101.pattern1,add,102160,0,125,175
 
-//---------- ƒAƒ“ƒeƒi
+//---------- ã‚¢ãƒ³ãƒ†ãƒŠ
 animation150200.interval,bind
 animation150200.pattern0,overlay,8810,0,164,136
 
-//---------- ˜rÍ
+//---------- è…•ç« 
 animation150300.interval,bind
 animation150300.pattern0,bind,94160,0,105,215
 
-//---------- ŠÍ–C
+//---------- è‰¦ç ²
 animation150400.interval,bind
 animation150400.pattern0,bind,101160,0,5,-20
 animation150401.interval,bind
 animation150401.pattern0,bind,102160,0,125,175
 
-//---------- ”š‘•
+//---------- çˆ†è£…
 animation150500.interval,bind
 animation150500.pattern0,bind,105160,0,85,260
 }
@@ -4028,7 +4028,7 @@ animation150500.pattern0,bind,105160,0,85,260
 
 surface170
 {
-//---------- “–‚½‚è”»’è ----------
+//---------- å½“ãŸã‚Šåˆ¤å®š ----------
 collision0,169,104,226,147,Head
 collision1,168,141,222,180,Face
 collision2,102,271,243,370,Skirt
@@ -4038,7 +4038,7 @@ collision5,85,248,116,312,Tail
 //collision6,199,238,243,312,Tail
 //collision7,205,305,242,353,Tail
 
-//---------- ¨ ----------
+//---------- è€³ ----------
 animation70.interval,random,20
 animation70.pattern0,replace,7521,0,214,51
 animation70.pattern1,overlay,-1,80,0,0
@@ -4053,7 +4053,7 @@ animation80.pattern0,replace,7521,0,214,51
 animation81.interval,never
 animation81.pattern0,replace,7522,0,165,37
 
-//---------- ‚µ‚Á‚Û ----------
+//---------- ã—ã£ã½ ----------
 animation400.interval,runonce
 animation400.pattern0,overlay,9520,0,79,225
 animation400.pattern1,overlay,9521,90,79,225
@@ -4070,8 +4070,8 @@ animation410.pattern5,overlay,9521,90,79,225
 animation410.pattern6,overlay,9522,90,79,225
 animation410.pattern7,overlay,-1,90,0,0
 
-//---------- ’…‚¹‘Ö‚¦ ----------
-//---------- Ô‘ÌF
+//---------- ç€ã›æ›¿ãˆ ----------
+//---------- è»Šä½“è‰²
 animation59999.interval,bind
 animation59999.pattern0,overlayfast,99999,0,0,0
 animation60000.interval,bind
@@ -4100,7 +4100,7 @@ animation70000.pattern0,overlayfast,70170,0,0,0
 animation79000.interval,bind
 animation79000.pattern0,overlayfast,79170,0,0,0
 
-//---------- ƒƒKƒl
+//---------- ãƒ¡ã‚¬ãƒ
 animation9000.interval,bind
 animation9000.pattern0,bind,8070,0,159,145
 animation9100.interval,bind
@@ -4110,29 +4110,29 @@ animation9200.pattern0,bind,8270,0,160,145
 animation9300.interval,bind
 animation9300.pattern0,bind,8310,0,186,155
 
-//---------- ƒwƒ‹ƒƒbƒg
+//---------- ãƒ˜ãƒ«ãƒ¡ãƒƒãƒˆ
 animation150010.interval,bind
 animation150010.pattern0,bind,91114,0,175,75
 
-//---------- ñ—Ö
+//---------- é¦–è¼ª
 animation150100.interval,bind
 animation150100.pattern0,bind,8790,0,155,160
 
-//---------- ƒAƒ“ƒeƒi
+//---------- ã‚¢ãƒ³ãƒ†ãƒŠ
 animation150200.interval,bind
 animation150200.pattern0,overlay,8830,0,225,150
 
-//---------- ˜rÍ
+//---------- è…•ç« 
 animation150300.interval,bind
 animation150300.pattern0,bind,94170,0,195,210
 
-//---------- ŠÍ–C
+//---------- è‰¦ç ²
 animation150400.interval,bind
 animation150400.pattern0,interpolate,101011,0,20,20
 animation150090.interval,bind
 animation150090.pattern0,bind,102170,0,130,160
 
-//---------- ”š‘•
+//---------- çˆ†è£…
 animation150500.interval,bind
 animation150500.pattern0,bind,105170,0,0,230
 }

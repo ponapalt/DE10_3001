@@ -1,4 +1,4 @@
-charset,Shift_JIS
+charset,UTF-8
 
 name,master (season 6-)
 type,shell
@@ -10,7 +10,7 @@ kero.balloon.offsety,80
 
 seriko.alignmenttodesktop,free
 
-//ƒƒjƒ…[’è‹`
+//ãƒ¡ãƒ‹ãƒ¥ãƒ¼å®šç¾©
 menu.background.bitmap.filename,misc/menu_background.png
 menu.background.alignment,lefttop
 
@@ -37,133 +37,133 @@ menu.separator.color.g,133
 menu.separator.color.b,161
 
 
-//’…‚¹‘Ö‚¦’è‹`
-//ƒ‰[ƒVƒF
-sakura.bindgroup0999999.name,ŠO‘•F•ÏX,DE10 3001|DE10Šî–{F,misc/thumb_0_0.png
+//ç€ã›æ›¿ãˆå®šç¾©
+//ãƒ©ãƒ¼ã‚·ã‚§
+sakura.bindgroup0999999.name,å¤–è£…è‰²å¤‰æ›´,DE10 3001|DE10åŸºæœ¬è‰²,misc/thumb_0_0.png
 sakura.bindgroup0999999.default,1
-sakura.bindgroup1000000.name,ŠO‘•F•ÏX,DE10 1152|‚«‚Ì‚­‚ÉƒV[ƒTƒCƒh,misc/thumb_0_1.png
+sakura.bindgroup1000000.name,å¤–è£…è‰²å¤‰æ›´,DE10 1152|ãã®ãã«ã‚·ãƒ¼ã‚µã‚¤ãƒ‰,misc/thumb_0_1.png
 sakura.bindgroup1000000.default,0
-sakura.bindgroup1010000.name,ŠO‘•F•ÏX,DE10 1104|µ‰ã–ìŠÏŒõ“S“¹,misc/thumb_0_2.png
+sakura.bindgroup1010000.name,å¤–è£…è‰²å¤‰æ›´,DE10 1104|åµ¯å³¨é‡è¦³å…‰é‰„é“,misc/thumb_0_2.png
 sakura.bindgroup1010000.default,0
-sakura.bindgroup1020000.name,ŠO‘•F•ÏX,DE10 1558|–åi“üŠ·“®Ô,misc/thumb_0_3.png
+sakura.bindgroup1020000.name,å¤–è£…è‰²å¤‰æ›´,DE10 1558|é–€å¸å…¥æ›å‹•è»Š,misc/thumb_0_3.png
 sakura.bindgroup1020000.default,0
-sakura.bindgroup1030000.name,ŠO‘•F•ÏX,DE10 1733‡@|‹ŒXVF,misc/thumb_0_4.png
+sakura.bindgroup1030000.name,å¤–è£…è‰²å¤‰æ›´,DE10 1733â‘ |æ—§æ›´æ–°è‰²,misc/thumb_0_4.png
 sakura.bindgroup1030000.default,0
-sakura.bindgroup1040000.name,ŠO‘•F•ÏX,DE10 1073|1‘ã–ÚVXVF,misc/thumb_0_5.png
+sakura.bindgroup1040000.name,å¤–è£…è‰²å¤‰æ›´,DE10 1073|1ä»£ç›®æ–°æ›´æ–°è‰²,misc/thumb_0_5.png
 sakura.bindgroup1040000.default,0
-sakura.bindgroup1050000.name,ŠO‘•F•ÏX,DE11 2001|’á‘›‰¹d“üŠ·‹@ŠÖÔ,misc/thumb_0_6.png
+sakura.bindgroup1050000.name,å¤–è£…è‰²å¤‰æ›´,DE11 2001|ä½é¨’éŸ³é‡å…¥æ›æ©Ÿé–¢è»Š,misc/thumb_0_6.png
 sakura.bindgroup1050000.default,0
-sakura.bindgroup1060000.name,ŠO‘•F•ÏX,DE15 2516|DMV,misc/thumb_0_7.png
+sakura.bindgroup1060000.name,å¤–è£…è‰²å¤‰æ›´,DE15 2516|DMV,misc/thumb_0_7.png
 sakura.bindgroup1060000.default,0
-sakura.bindgroup1070000.name,ŠO‘•F•ÏX,DE10 1660‡A|ƒmƒƒbƒR†,misc/thumb_0_8.png
+sakura.bindgroup1070000.name,å¤–è£…è‰²å¤‰æ›´,DE10 1660â‘¡|ãƒãƒ­ãƒƒã‚³å·,misc/thumb_0_8.png
 sakura.bindgroup1070000.default,0
-sakura.bindgroup1080000.name,ŠO‘•F•ÏX,DE10 1204|ƒmƒXƒ^ƒ‹ƒWƒbƒNEƒrƒ…[EƒgƒŒƒCƒ“,misc/thumb_0_9.png
+sakura.bindgroup1080000.name,å¤–è£…è‰²å¤‰æ›´,DE10 1204|ãƒã‚¹ã‚¿ãƒ«ã‚¸ãƒƒã‚¯ãƒ»ãƒ“ãƒ¥ãƒ¼ãƒ»ãƒˆãƒ¬ã‚¤ãƒ³,misc/thumb_0_9.png
 sakura.bindgroup1080000.default,0
-sakura.bindgroup1090000.name,ŠO‘•F•ÏX,DE10 1036|ƒAƒCƒ‰ƒ“ƒhƒGƒNƒXƒvƒŒƒXl‘,misc/thumb_0_10.png
+sakura.bindgroup1090000.name,å¤–è£…è‰²å¤‰æ›´,DE10 1036|ã‚¢ã‚¤ãƒ©ãƒ³ãƒ‰ã‚¨ã‚¯ã‚¹ãƒ—ãƒ¬ã‚¹å››å›½,misc/thumb_0_10.png
 sakura.bindgroup1090000.default,0
-sakura.bindgroup1100000.name,ŠO‘•F•ÏX,DE10 1131|ƒpƒmƒ‰ƒ}ƒ‰ƒCƒi[ƒTƒUƒ“ƒNƒƒX,misc/thumb_0_11.png
+sakura.bindgroup1100000.name,å¤–è£…è‰²å¤‰æ›´,DE10 1131|ãƒ‘ãƒãƒ©ãƒãƒ©ã‚¤ãƒŠãƒ¼ã‚µã‚¶ãƒ³ã‚¯ãƒ­ã‚¹,misc/thumb_0_11.png
 sakura.bindgroup1100000.default,0
-sakura.bindgroup1110000.name,ŠO‘•F•ÏX,DE10 1755|“Á‹}—L–¾E…‘O›æ“ü,misc/thumb_0_12.png
+sakura.bindgroup1110000.name,å¤–è£…è‰²å¤‰æ›´,DE10 1755|ç‰¹æ€¥æœ‰æ˜ãƒ»æ°´å‰å¯ºä¹—å…¥,misc/thumb_0_12.png
 sakura.bindgroup1110000.default,0
-sakura.bindgroup1120000.name,ŠO‘•F•ÏX,DE10 1753|BSƒfƒWƒ^ƒ‹†,misc/thumb_0_13.png
+sakura.bindgroup1120000.name,å¤–è£…è‰²å¤‰æ›´,DE10 1753|BSãƒ‡ã‚¸ã‚¿ãƒ«å·,misc/thumb_0_13.png
 sakura.bindgroup1120000.default,0
-sakura.bindgroup1130000.name,ŠO‘•F•ÏX,DE10 1537|‚í‚½‚ç‚¹Œk’Jèd“¹,misc/thumb_0_14.png
+sakura.bindgroup1130000.name,å¤–è£…è‰²å¤‰æ›´,DE10 1537|ã‚ãŸã‚‰ã›æ¸“è°·é¡é“,misc/thumb_0_14.png
 sakura.bindgroup1130000.default,0
-sakura.bindgroup1140000.name,ŠO‘•F•ÏX,DE10 1690|SL”ŸŠÙ‘åÀ†,misc/thumb_0_15.png
+sakura.bindgroup1140000.name,å¤–è£…è‰²å¤‰æ›´,DE10 1690|SLå‡½é¤¨å¤§æ²¼å·,misc/thumb_0_15.png
 sakura.bindgroup1140000.default,0
-sakura.bindgroup1150000.name,ŠO‘•F•ÏX,DE15 2510|SL“~‚Ì¼Œ´†,misc/thumb_0_16.png
+sakura.bindgroup1150000.name,å¤–è£…è‰²å¤‰æ›´,DE15 2510|SLå†¬ã®æ¹¿åŸå·,misc/thumb_0_16.png
 sakura.bindgroup1150000.default,0
-sakura.bindgroup1160000.name,ŠO‘•F•ÏX,DE10 1701‡@|ƒVƒ‹ƒtƒB[ƒh,misc/thumb_0_17.png
+sakura.bindgroup1160000.name,å¤–è£…è‰²å¤‰æ›´,DE10 1701â‘ |ã‚·ãƒ«ãƒ•ã‚£ãƒ¼ãƒ‰,misc/thumb_0_17.png
 sakura.bindgroup1160000.default,0
-sakura.bindgroup1170000.name,ŠO‘•F•ÏX,DE10 1741|HEAT281,misc/thumb_0_18.png
+sakura.bindgroup1170000.name,å¤–è£…è‰²å¤‰æ›´,DE10 1741|HEAT281,misc/thumb_0_18.png
 sakura.bindgroup1170000.default,0
-sakura.bindgroup1180000.name,ŠO‘•F•ÏX,DE10 1049‡@|•Äq“üŠ·‹@1,misc/thumb_0_19.png
+sakura.bindgroup1180000.name,å¤–è£…è‰²å¤‰æ›´,DE10 1049â‘ |ç±³å­å…¥æ›æ©Ÿ1,misc/thumb_0_19.png
 sakura.bindgroup1180000.default,0
-sakura.bindgroup1190000.name,ŠO‘•F•ÏX,DE10 1049‡A|•Äq“üŠ·‹@2,misc/thumb_0_200.png
+sakura.bindgroup1190000.name,å¤–è£…è‰²å¤‰æ›´,DE10 1049â‘¡|ç±³å­å…¥æ›æ©Ÿ2,misc/thumb_0_200.png
 sakura.bindgroup1190000.default,0
-sakura.bindgroup1200000.name,ŠO‘•F•ÏX,DE15 1534|•x—Ç–ìE”ü‰lƒmƒƒbƒR,misc/thumb_0_21.png
+sakura.bindgroup1200000.name,å¤–è£…è‰²å¤‰æ›´,DE15 1534|å¯Œè‰¯é‡ãƒ»ç¾ç‘›ãƒãƒ­ãƒƒã‚³,misc/thumb_0_21.png
 sakura.bindgroup1200000.default,0
-sakura.bindgroup1210000.name,ŠO‘•F•ÏX,DE10 1014‡@|ŠÖ¼ƒtƒŒ[ƒgƒT[ƒrƒX,misc/thumb_0_22.png
+sakura.bindgroup1210000.name,å¤–è£…è‰²å¤‰æ›´,DE10 1014â‘ |é–¢è¥¿ãƒ•ãƒ¬ãƒ¼ãƒˆã‚µãƒ¼ãƒ“ã‚¹,misc/thumb_0_22.png
 sakura.bindgroup1210000.default,0
-sakura.bindgroup1220000.name,ŠO‘•F•ÏX,DE15 2558|‰œo‰_‚¨‚ë‚¿†,misc/thumb_0_23.png
+sakura.bindgroup1220000.name,å¤–è£…è‰²å¤‰æ›´,DE15 2558|å¥¥å‡ºé›²ãŠã‚ã¡å·,misc/thumb_0_23.png
 sakura.bindgroup1220000.default,0
-sakura.bindgroup1230000.name,ŠO‘•F•ÏX,DE10 1756|ƒnƒCƒp[ƒTƒ‹[ƒ“,misc/thumb_0_24.png
+sakura.bindgroup1230000.name,å¤–è£…è‰²å¤‰æ›´,DE10 1756|ãƒã‚¤ãƒ‘ãƒ¼ã‚µãƒ«ãƒ¼ãƒ³,misc/thumb_0_24.png
 sakura.bindgroup1230000.default,0
-sakura.bindgroup1240000.name,ŠO‘•F•ÏX,DE10 1705|‹ŒŒ^‹qÔ•—,misc/thumb_0_25.png
+sakura.bindgroup1240000.name,å¤–è£…è‰²å¤‰æ›´,DE10 1705|æ—§å‹å®¢è»Šé¢¨,misc/thumb_0_25.png
 sakura.bindgroup1240000.default,0
-sakura.bindgroup1250000.name,ŠO‘•F•ÏX,DE10 1660‡@|‹ŒƒmƒƒbƒR,misc/thumb_0_26.png
+sakura.bindgroup1250000.name,å¤–è£…è‰²å¤‰æ›´,DE10 1660â‘ |æ—§ãƒãƒ­ãƒƒã‚³,misc/thumb_0_26.png
 sakura.bindgroup1250000.default,0
-sakura.bindgroup1260000.name,ŠO‘•F•ÏX,DE10 1548|¼”CHê“üŠ·‹@,misc/thumb_0_27.png
+sakura.bindgroup1260000.name,å¤–è£…è‰²å¤‰æ›´,DE10 1548|æ¾ä»»å·¥å ´å…¥æ›æ©Ÿ,misc/thumb_0_27.png
 sakura.bindgroup1260000.default,0
-sakura.bindgroup1270000.name,ŠO‘•F•ÏX,DE-10 No.6|OˆäzRƒZƒƒ“ƒg“cìHêê—pü,misc/thumb_0_28.png
+sakura.bindgroup1270000.name,å¤–è£…è‰²å¤‰æ›´,DE-10 No.6|ä¸‰äº•é‰±å±±ã‚»ãƒ¡ãƒ³ãƒˆç”°å·å·¥å ´å°‚ç”¨ç·š,misc/thumb_0_28.png
 sakura.bindgroup1270000.default,0
-sakura.bindgroup1280000.name,ŠO‘•F•ÏX,DE10 1511|JR‰İ•¨’†‰›Œ¤CƒZƒ“ƒ^[,misc/thumb_0_29.png
+sakura.bindgroup1280000.name,å¤–è£…è‰²å¤‰æ›´,DE10 1511|JRè²¨ç‰©ä¸­å¤®ç ”ä¿®ã‚»ãƒ³ã‚¿ãƒ¼,misc/thumb_0_29.png
 sakura.bindgroup1280000.default,0
-sakura.bindgroup1290000.name,ŠO‘•F•ÏX,DE10 1733‡A|2‘ã–ÚVXVF,misc/thumb_0_300.png
+sakura.bindgroup1290000.name,å¤–è£…è‰²å¤‰æ›´,DE10 1733â‘¡|2ä»£ç›®æ–°æ›´æ–°è‰²,misc/thumb_0_300.png
 sakura.bindgroup1290000.default,0
-sakura.bindgroup1300000.name,ŠO‘•F•ÏX,DE10 1014‡A|^‰ªèc“¹•”•iæ‚è,misc/thumb_0_31.png
+sakura.bindgroup1300000.name,å¤–è£…è‰²å¤‰æ›´,DE10 1014â‘¡|çœŸå²¡éµé“éƒ¨å“å–ã‚Š,misc/thumb_0_31.png
 sakura.bindgroup1300000.default,0
-sakura.bindgroup1310000.name,ŠO‘•F•ÏX,DE10 1206|‚È‚È‚Â¯inŒ»À,misc/thumb_0_32.png
+sakura.bindgroup1310000.name,å¤–è£…è‰²å¤‰æ›´,DE10 1206|ãªãªã¤æ˜Ÿinç¾å®Ÿ,misc/thumb_0_32.png
 sakura.bindgroup1310000.default,0
-sakura.bindgroup1320000.name,ŠO‘•F•ÏX,DE10 1526|‰–K“üŠ·“®Ô,misc/thumb_0_33.png
+sakura.bindgroup1320000.name,å¤–è£…è‰²å¤‰æ›´,DE10 1526|å¡©å°»å…¥æ›å‹•è»Š,misc/thumb_0_33.png
 sakura.bindgroup1320000.default,0
-sakura.bindgroup1330000.name,ŠO‘•F•ÏX,KMDE101|_‰ª“S“¹,misc/thumb_0_34.png
+sakura.bindgroup1330000.name,å¤–è£…è‰²å¤‰æ›´,KMDE101|ç¥å²¡é‰„é“,misc/thumb_0_34.png
 sakura.bindgroup1330000.default,0
-sakura.bindgroup1340000.name,ŠO‘•F•ÏX,TDE11 3|’MŒ©“S“¹,misc/thumb_0_35.png
+sakura.bindgroup1340000.name,å¤–è£…è‰²å¤‰æ›´,TDE11 3|æ¨½è¦‹é‰„é“,misc/thumb_0_35.png
 sakura.bindgroup1340000.default,0
-sakura.bindgroup1350000.name,ŠO‘•F•ÏX,TDE102|’MŒ©“S“¹,misc/thumb_0_36.png
+sakura.bindgroup1350000.name,å¤–è£…è‰²å¤‰æ›´,TDE102|æ¨½è¦‹é‰„é“,misc/thumb_0_36.png
 sakura.bindgroup1350000.default,0
-sakura.bindgroup1360000.name,ŠO‘•F•ÏX,TDE101|’MŒ©“S“¹,misc/thumb_0_37.png
+sakura.bindgroup1360000.name,å¤–è£…è‰²å¤‰æ›´,TDE101|æ¨½è¦‹é‰„é“,misc/thumb_0_37.png
 sakura.bindgroup1360000.default,0
-sakura.bindgroup1370000.name,ŠO‘•F•ÏX,DE65 2|VŠƒ—ÕŠC“S“¹,misc/thumb_0_38.png
+sakura.bindgroup1370000.name,å¤–è£…è‰²å¤‰æ›´,DE65 2|æ–°æ½Ÿè‡¨æµ·é‰„é“,misc/thumb_0_38.png
 sakura.bindgroup1370000.default,0
-sakura.bindgroup1380000.name,ŠO‘•F•ÏX,DE10 1701‡A|ƒVƒ‹ƒtƒB[ƒh‚¾‚Á‚½‚È‚É‚©,misc/thumb_0_39.png
+sakura.bindgroup1380000.name,å¤–è£…è‰²å¤‰æ›´,DE10 1701â‘¡|ã‚·ãƒ«ãƒ•ã‚£ãƒ¼ãƒ‰ã ã£ãŸãªã«ã‹,misc/thumb_0_39.png
 sakura.bindgroup1380000.default,0
-sakura.bindgroup1390000.name,ŠO‘•F•ÏX,DE10 1668|“ú–{»†Šâ‘DE10,misc/thumb_0_400.png
+sakura.bindgroup1390000.name,å¤–è£…è‰²å¤‰æ›´,DE10 1668|æ—¥æœ¬è£½ç´™å²©å›½DE10,misc/thumb_0_400.png
 sakura.bindgroup1390000.default,0
-sakura.bindgroup1400000.name,ŠO‘•F•ÏX,DE15 1535|‚Ó‚ç‚ÌE‚Ñ‚¦‚¢ƒmƒƒbƒR2‘ã–Ú,misc/thumb_0_41.png
+sakura.bindgroup1400000.name,å¤–è£…è‰²å¤‰æ›´,DE15 1535|ãµã‚‰ã®ãƒ»ã³ãˆã„ãƒãƒ­ãƒƒã‚³2ä»£ç›®,misc/thumb_0_41.png
 sakura.bindgroup1400000.default,0
 
-sakura.bindgroup1960000.name,ŠO‘•F•ÏX,{‘n}‹‚Æ‚ê‚¢‚ñ|ã‹}F,misc/thumb_0_X4.png
+sakura.bindgroup1960000.name,å¤–è£…è‰²å¤‰æ›´,{å‰µ}äº¬ã¨ã‚Œã„ã‚“|é˜ªæ€¥è‰²,misc/thumb_0_X4.png
 sakura.bindgroup1960000.default,0
-sakura.bindgroup1970000.name,ŠO‘•F•ÏX,{‘n}HD300-901|HD300,misc/thumb_0_X3.png
+sakura.bindgroup1970000.name,å¤–è£…è‰²å¤‰æ›´,{å‰µ}HD300-901|HD300,misc/thumb_0_X3.png
 sakura.bindgroup1970000.default,0
-sakura.bindgroup1980000.name,ŠO‘•F•ÏX,{‘n}DF200 7000|‚È‚È‚Â¯in‹ãB,misc/thumb_0_X2.png
+sakura.bindgroup1980000.name,å¤–è£…è‰²å¤‰æ›´,{å‰µ}DF200 7000|ãªãªã¤æ˜Ÿinä¹å·,misc/thumb_0_X2.png
 sakura.bindgroup1980000.default,0
-sakura.bindgroup1990000.name,ŠO‘•F•ÏX,{‘n}EDL15 1001|RSCR EDL15,misc/thumb_0_X1.png
+sakura.bindgroup1990000.name,å¤–è£…è‰²å¤‰æ›´,{å‰µ}EDL15 1001|RSCR EDL15,misc/thumb_0_X1.png
 sakura.bindgroup1990000.default,0
 
 sakura.menu,auto
 
-//ƒeƒBƒZ
-kero.bindgroup1999999.name,ŠO‘•F•ÏX,DD16 303|DD16Šî–{F,misc/thumb_1_0.png
+//ãƒ†ã‚£ã‚»
+kero.bindgroup1999999.name,å¤–è£…è‰²å¤‰æ›´,DD16 303|DD16åŸºæœ¬è‰²,misc/thumb_1_0.png
 kero.bindgroup1999999.default,1
-kero.bindgroup2000000.name,ŠO‘•F•ÏX,DS-6|“d‹C‰»ŠwH‹Æ,misc/thumb_1_1.png
+kero.bindgroup2000000.name,å¤–è£…è‰²å¤‰æ›´,DS-6|é›»æ°—åŒ–å­¦å·¥æ¥­,misc/thumb_1_1.png
 kero.bindgroup2000000.default,0
-kero.bindgroup2010000.name,ŠO‘•F•ÏX,DD52 1|“ú–{»†Šâ‘DD52,misc/thumb_1_2.png
+kero.bindgroup2010000.name,å¤–è£…è‰²å¤‰æ›´,DD52 1|æ—¥æœ¬è£½ç´™å²©å›½DD52,misc/thumb_1_2.png
 kero.bindgroup2010000.default,0
-kero.bindgroup2020000.name,ŠO‘•F•ÏX,DD16 26|•c•ä1,misc/thumb_1_3.png
+kero.bindgroup2020000.name,å¤–è£…è‰²å¤‰æ›´,DD16 26|è‹—ç©‚1,misc/thumb_1_3.png
 kero.bindgroup2020000.default,0
-kero.bindgroup2030000.name,ŠO‘•F•ÏX,DD16 20‡A|‘å‹{‹U–k“l¯,misc/thumb_1_4.png
+kero.bindgroup2030000.name,å¤–è£…è‰²å¤‰æ›´,DD16 20â‘¡|å¤§å®®å½åŒ—æ–—æ˜Ÿ,misc/thumb_1_4.png
 kero.bindgroup2030000.default,0
-kero.bindgroup2040000.name,ŠO‘•F•ÏX,DD16 44‡A|•c•ä3,misc/thumb_1_5.png
+kero.bindgroup2040000.name,å¤–è£…è‰²å¤‰æ›´,DD16 44â‘¡|è‹—ç©‚3,misc/thumb_1_5.png
 kero.bindgroup2040000.default,0
-kero.bindgroup2050000.name,ŠO‘•F•ÏX,DD16 48|•c•ä4,misc/thumb_1_6.png
+kero.bindgroup2050000.name,å¤–è£…è‰²å¤‰æ›´,DD16 48|è‹—ç©‚4,misc/thumb_1_6.png
 kero.bindgroup2050000.default,0
-kero.bindgroup2060000.name,ŠO‘•F•ÏX,DD16 44‡@|•c•ä2,misc/thumb_1_7.png
+kero.bindgroup2060000.name,å¤–è£…è‰²å¤‰æ›´,DD16 44â‘ |è‹—ç©‚2,misc/thumb_1_7.png
 kero.bindgroup2060000.default,0
-kero.bindgroup2070000.name,ŠO‘•F•ÏX,DD16 36‡@|‘å‹{—Î–k“l¯,misc/thumb_1_8.png
+kero.bindgroup2070000.name,å¤–è£…è‰²å¤‰æ›´,DD16 36â‘ |å¤§å®®ç·‘åŒ—æ–—æ˜Ÿ,misc/thumb_1_8.png
 kero.bindgroup2070000.default,0
-kero.bindgroup2080000.name,ŠO‘•F•ÏX,DD16 36‡A|‘å‹{Ô,misc/thumb_1_9.png
+kero.bindgroup2080000.name,å¤–è£…è‰²å¤‰æ›´,DD16 36â‘¡|å¤§å®®èµ¤,misc/thumb_1_9.png
 kero.bindgroup2080000.default,0
-kero.bindgroup2090000.name,ŠO‘•F•ÏX,DD16 20‡B|‘ä˜p‚“S“üŠ·‹@,misc/thumb_1_100.png
+kero.bindgroup2090000.name,å¤–è£…è‰²å¤‰æ›´,DD16 20â‘¢|å°æ¹¾é«˜é‰„å…¥æ›æ©Ÿ,misc/thumb_1_100.png
 kero.bindgroup2090000.default,0
-kero.bindgroup2100000.name,ŠO‘•F•ÏX,DD16 20‡@|‘å‹{”’EÂ,misc/thumb_1_11.png
+kero.bindgroup2100000.name,å¤–è£…è‰²å¤‰æ›´,DD16 20â‘ |å¤§å®®ç™½ãƒ»é’,misc/thumb_1_11.png
 kero.bindgroup2100000.default,0
 
-//kero.bindgroup2980000.name,ŠO‘•F•ÏX,{‘n}‹ã8000Œn|ƒvƒŒƒ~ƒAƒ€ƒJ[,misc/thumb_1_X2.png
+//kero.bindgroup2980000.name,å¤–è£…è‰²å¤‰æ›´,{å‰µ}äº¬é˜ª8000ç³»|ãƒ—ãƒ¬ãƒŸã‚¢ãƒ ã‚«ãƒ¼,misc/thumb_1_X2.png
 //kero.bindgroup2980000.default,0
-kero.bindgroup2990000.name,ŠO‘•F•ÏX,{‘n}RSCR DDL16,misc/thumb_1_X1.png
+kero.bindgroup2990000.name,å¤–è£…è‰²å¤‰æ›´,{å‰µ}RSCR DDL16,misc/thumb_1_X1.png
 kero.bindgroup2990000.default,0
 
 kero.menu,auto
