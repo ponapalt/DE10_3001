@@ -31,6 +31,9 @@ last_http_tls
 last_http_req
 last_http_h3
 last_http_note
+last_http_method
+last_drop_url
+last_drop_host
 last_dns_host
 last_dns_type
 last_dns_server
@@ -61,6 +64,8 @@ Menu_NetworkTool
 	半分メニュー初期化()
 	--
 	半分メニュー("ダイヤルアップ/VPN","Menu_RAS")
+	--
+	半分メニュー("回線情報","Menu_NetInfo")
 	--
 	半分メニュー("グローバルIP表示","Menu_Global")
 	--
@@ -253,6 +258,141 @@ OnGetGlobalIPFailure
 	"\__q[Menu_CloseNoTalk]\_b[image/close.png,inline,opaque]\__q"
 }
 
+//--回線情報------------------------------------------------------------------------------------
+// OnNetworkStatusChange(yaya_etc.txt)で控えた値を見せる。このイベントはゴーストの起動直後(NOTIFY)と、
+// 接続の状態が変わったときに届く。速度の単位は Mbps(UKADOC には MBps とあるが、SSP 2.9.48 で
+// 最大 2402 Mbps の Wi-Fi 6 が 2402 と届いた)。IP アドレスが多いことがあるので、大きなバルーン(\b[2])に出す。
+// IPアドレスは外から来た文字列として扱い、HttpGetListLine(無害化する)で出す
+Menu_NetInfo
+{
+	_scr = "\0\b[2]\_q\![set,choicetimeout,0]" + BalloonProbe(0) + Title('netinfo')
+	if STRLEN(通信状況) == 0 {
+		_scr += "\s[4]まだ回線の様子が届いてないよ。\n\n[half]"
+		_scr += "ゴーストを起動し直すと、SSP が教えてくれるはず。\n"
+	}
+	else {
+		_scr += "\s[5]今つながってる回線の様子だよ。\n\n[half]"
+		_items = ''
+		if 通信状況 == 'online' {
+			_items += HttpGetInfoLine('状態',"\f[color,0,150,0]オンライン\f[color,default]")
+		}
+		else {
+			_items += HttpGetInfoLine('状態',"\f[color,192,0,0]オフライン\f[color,default]")
+		}
+		_items += HttpGetInfoLine('種類',通信種別名(通信種別))
+		_items += HttpGetInfoLine('速度',通信速度表記(通信最大速度,通信実効速度))
+		_items += HttpGetInfoLine('課金',通信課金名(通信課金))
+		_n = 0
+		_i = 0
+		for _i = 0 ; _i < ARRAYSIZE(通信自IP) ; _i++ {
+			if STRLEN(通信自IP[_i]) {
+				_n++
+			}
+		}
+		if _n > 0 {
+			_items += HttpGetInfoLine('IPアドレス',"%(_n)個")
+			_n = 0
+			for _i = 0 ; _i < ARRAYSIZE(通信自IP) ; _i++ {
+				if STRLEN(通信自IP[_i]) {
+					_n++
+					_items += HttpGetListLine(_n,通信自IP[_i])
+				}
+			}
+		}
+		// 枠(タイトル、一言、フッタ。それぞれ1行半)が使う行数を引いた分だけ出す
+		_scr += BalloonList(_items,BalloonLines(0) - 5,BalloonCols(0))
+	}
+	_scr += '\n[half]\__q[OnMenu_NetworkTool]\_b[image/return.png,inline,opaque]\__q\_b[image/sep2.png,inline,opaque]\__q[Menu_CloseNoTalk]\_b[image/close.png,inline,opaque]\__q\_q'
+	if 通信課金 == 'fixed' || 通信課金 == 'variable' {
+		_scr += "\w9\w9\1\s[120]従量制の回線です。大きなダウンロードは控えめにしましょう。"
+	}
+	elseif 通信状況 == 'offline' {
+		_scr += "\w9\w9\1\s[14]今はどこにもつながっていません。"
+	}
+	elseif STRLEN(通信状況) {
+		_scr += "\w9\w9\1\s[120]速度は、OS が見積もった値です。実際の速さとは違うことがあります。"
+	}
+	_scr
+}
+
+// OnNetworkStatusChange の Reference2(接続の種類)を日本語にする
+通信種別名
+{
+	case _argv[0] {
+		when 'ethernet' {
+			'有線LAN'
+		}
+		when 'wifi' {
+			'無線LAN(Wi-Fi)'
+		}
+		when 'cellular' {
+			'携帯回線・PPP'
+		}
+		when 'wimax' {
+			'WiMAX'
+		}
+		when 'none' {
+			'接続なし'
+		}
+		when 'other' {
+			'その他'
+		}
+		when 'unknown' {
+			'不明(検出に失敗)'
+		}
+		others {
+			HttpGetShort(_argv[0],20)
+		}
+	}
+}
+
+// OnNetworkStatusChange の Reference5(従量課金かどうか)を日本語にする
+通信課金名
+{
+	case _argv[0] {
+		when 'unrestricted' {
+			'使い放題'
+		}
+		when 'fixed' {
+			'上限つきの定額(従量制課金接続)'
+		}
+		when 'variable' {
+			'従量課金'
+		}
+		when 'unknown' {
+			'不明'
+		}
+		others {
+			HttpGetShort(_argv[0],20)
+		}
+	}
+}
+
+// 速度(Mbps。小数のこともある)を「最大 2402／実効 2269 Mbps」にする。_argv[0]: 最大、_argv[1]: 実効。
+// 値が無いか 0 のものは省く。どちらも無ければ空(その行は出さない)
+通信速度表記
+{
+	_max = ''
+	_eff = ''
+	if RE_SEARCH(_argv[0],'^[0-9]+(\.[0-9]+)?$') && TOREAL(_argv[0]) > 0 {
+		_max = _argv[0]
+	}
+	if RE_SEARCH(_argv[1],'^[0-9]+(\.[0-9]+)?$') && TOREAL(_argv[1]) > 0 {
+		_eff = _argv[1]
+	}
+	_ret = ''
+	if STRLEN(_max) && STRLEN(_eff) && _max != _eff {
+		_ret = "最大 %(_max)／実効 %(_eff) Mbps"
+	}
+	elseif STRLEN(_max) {
+		_ret = "%(_max) Mbps"
+	}
+	elseif STRLEN(_eff) {
+		_ret = "実効 %(_eff) Mbps"
+	}
+	_ret
+}
+
 //--DNSC------------------------------------------------------------------------------------
 Menu_FlushDNS
 {
@@ -340,8 +480,14 @@ OnDNSInput
 // 入力ボックスから
 OnDNSInputBox
 {
+	DNSInputStart(reference[0])
+}
+
+// 入力欄の文字列(dig 風)から問い合わせを始める。URLのドロップ(OnURLDropAction)からも呼ぶ
+DNSInputStart
+{
 	_scr = ''
-	if DNSParseInput(reference[0]) == 0 {
+	if DNSParseInput(_argv[0]) == 0 {
 		_scr = DNSInvalid()
 	}
 	elseif STRLEN(last_dns_type) {
@@ -1296,7 +1442,9 @@ PingDisp
 
 //--HTTP取得(\![execute,http-get] の結果を、\b[2] のタブで見せる)--------------------------------
 // 流れ: Menu_HttpGet(入力ボックスを開く)
-//   → OnHttpGetInput(URLを検査して取得を始める。https は、まず HTTP/3 を短いタイムアウトで試す)
+//   → OnHttpGetInput → HttpGetStart(URLを検査して取得を始める。https は、まず HTTP/3 を短いタイムアウトで試す)
+//      入力の先頭に「HEAD」と書くと \![execute,http-head](本文を取らない。ヘッダタブから開く)。結果の画面の
+//      「HEAD」「GET」(OnHttpGetRedo)で、同じURLをもう一方の方法で取り直す。URLのドロップ(OnURLQuery)からも呼ぶ
 //   → OnExecuteHTTPInfo(--info の通信情報を控える。Complete/Failure より先に届く)
 //   → OnHttpGetDone / OnHttpGetDoneFailure(結果を控えて、本文タブを表示する。
 //        HTTP/3 が timeout / error で失敗したときは、--http3 を外して(HTTP/2 か 1.1 で)取り直す)
@@ -1315,6 +1463,7 @@ Menu_HttpGet
 	ラ０５：%(Title('httpget'))\![open,inputbox,OnHttpGetInput]指定したURLにウェブページを取りに行って、返ってきた中身を見せるよ。
 	テ１２０：http:// か https:// から始まるURLを入力して下さい。
 	テ１０：結果は、本文・ヘッダ・通信情報のタブで切り替えて見られます。https のURLは、まず HTTP/3 で試して、だめなら HTTP/2 に切り替えます。長い内容は、バルーンに収まる分だけの表示です。
+	テ　　：「HEAD https://～」のように先頭に HEAD を付けると、本文を取らずにヘッダだけを調べます。
 	">>
 	--
 	"\0\n\n[half]\__q[OnMenu_NetworkTool]\_b[image/return.png,inline,opaque]\__q"
@@ -1328,7 +1477,7 @@ HttpGetInvalid
 {
 	<<"
 	ラ０４：%(Title('httpget'))\![open,inputbox,OnHttpGetInput]あれ？そのURLだと取りに行けないよ。
-	テ１２０：http:// か https:// から始まる、空白や引用符を含まないURLを入力して下さい。
+	テ１２０：http:// か https:// から始まる、空白や引用符を含まないURLを入力して下さい。ヘッダだけなら、先頭に HEAD を付けて下さい。
 	">>
 	--
 	"\0\n\n[half]\__q[OnMenu_NetworkTool]\_b[image/return.png,inline,opaque]\__q"
@@ -1340,12 +1489,42 @@ HttpGetInvalid
 
 OnHttpGetInput
 {
+	_s = reference[0]
+	_method = 'get'
+	// 先頭に「HEAD」か「GET」と書いてあれば、その方法で取る(「HEAD https://example.com/」)
+	if RE_SEARCH(_s,'^[\s　]*([Hh][Ee][Aa][Dd]|[Gg][Ee][Tt])[\s　]+') {
+		_method = TOLOWER(RE_GETSTR[1])
+		_s = RE_REPLACE(_s,'^[\s　]*([Hh][Ee][Aa][Dd]|[Gg][Ee][Tt])[\s　]+','')
+	}
+	HttpGetStart(_s,_method)
+}
+
+// 結果の画面の「HEAD」「GET」から、同じURLを別の方法で取り直す
+OnHttpGetRedo
+{
 	_scr = ''
-	_url = HttpGetNormalizeURL(reference[0])
+	if STRLEN(last_http_req) == 0 {
+		_scr = Menu_HttpGet()
+	}
+	else {
+		_scr = HttpGetStart(last_http_req,reference[0])
+	}
+	_scr
+}
+
+// 取得を始める。_argv[0]: 入力されたURL(未検査)、_argv[1]: 'get' か 'head'
+HttpGetStart
+{
+	_scr = ''
+	_url = HttpGetNormalizeURL(_argv[0])
 	if STRLEN(_url) == 0 {
 		_scr = HttpGetInvalid()
 	}
 	else {
+		last_http_method = 'get'
+		if _argv[1] == 'head' {
+			last_http_method = 'head'
+		}
 		last_http_url = _url
 		last_http_req = _url
 		last_http_code = ''
@@ -1388,14 +1567,29 @@ HttpGetUseH3
 	RE_SEARCH(_argv[0],'^[Hh][Tt][Tt][Pp][Ss]://')
 }
 
-// \![execute,http-get] のタグ。_argv[0]: URL(検査済み)、_argv[1]: 1 なら --http3 で短いタイムアウト
+// \![execute,http-get] / \![execute,http-head] のタグ(last_http_method で選ぶ)。
+// _argv[0]: URL(検査済み)、_argv[1]: 1 なら --http3 で短いタイムアウト
 HttpGetCommand
 {
 	_opt = ",--timeout=%(HttpGetTimeout())"
 	if _argv[1] {
 		_opt = ",--http3,--timeout=%(HttpGetTimeoutH3())"
 	}
-	"\![execute,http-get,%(_argv[0]),--async=OnHttpGetDone,--nofile=UTF-8,--info,--keep-error-body%(_opt),--nodescript]"
+	_cmd = 'http-get'
+	if last_http_method == 'head' {
+		_cmd = 'http-head'
+	}
+	"\![execute,%(_cmd),%(_argv[0]),--async=OnHttpGetDone,--nofile=UTF-8,--info,--keep-error-body%(_opt),--nodescript]"
+}
+
+// 結果を出したときに最初に開くタブ(HEAD は本文がないので、ヘッダ)
+HttpGetFirstTab
+{
+	_ret = 'body'
+	if last_http_method == 'head' {
+		_ret = 'header'
+	}
+	_ret
 }
 
 // 入力されたURLを検査して、さくらスクリプトのタグの引数に置ける形にして返す。取りに行けないURLなら空文字列
@@ -1457,7 +1651,7 @@ OnExecuteHTTPSSLInfo
 OnHttpGetDone
 {
 	void HttpGetStore(0)
-	HttpGetRender('body')
+	HttpGetRender(HttpGetFirstTab())
 }
 
 OnHttpGetDoneFailure
@@ -1481,7 +1675,7 @@ OnHttpGetDoneFailure
 	}
 	else {
 		void HttpGetStore(1)
-		_scr = HttpGetRender('body')
+		_scr = HttpGetRender(HttpGetFirstTab())
 	}
 	_scr
 }
@@ -1538,6 +1732,10 @@ HttpGetLineWidth
 HttpGetRender
 {
 	_tab = _argv[0]
+	if last_http_method == 'head' && _tab == 'body' {
+		// HEAD に本文はない
+		_tab = 'header'
+	}
 	if GETTYPE(last_http_info) != 5 {
 		last_http_info = IHASH()
 	}
@@ -1572,6 +1770,9 @@ HttpGetStatusLine
 		_color = '192,0,0'
 	}
 	_badge = HttpGetVersionBadge()
+	if last_http_method == 'head' {
+		_badge += ' HEAD'
+	}
 	_w = HttpGetLineWidth() - STRLEN(last_http_code) - STRLEN(_badge) - 2
 	if _w < 16 {
 		_w = 16
@@ -1596,13 +1797,23 @@ HttpGetVersionBadge
 HttpGetTabBar
 {
 	_cur = _argv[0]
-	_scr = HttpGetTabItem(_cur,'body','本文')
+	_scr = ''
+	if last_http_method != 'head' {
+		_scr += HttpGetTabItem(_cur,'body','本文')
+	}
 	_scr += HttpGetTabItem(_cur,'header','ヘッダ')
 	_scr += HttpGetTabItem(_cur,'info','通信情報')
 	if HttpGetHasTLS() {
 		_scr += HttpGetTabItem(_cur,'tls','TLS')
 	}
 	_scr += ' \__q[Menu_HttpGet]別のURL\__q'
+	// 同じURLを、もう一方の方法(GET / HEAD)で取り直す
+	if last_http_method == 'head' {
+		_scr += ' \__q[OnHttpGetRedo,get]GET\__q'
+	}
+	else {
+		_scr += ' \__q[OnHttpGetRedo,head]HEAD\__q'
+	}
 	_scr += '\n\n[half]'
 	_scr
 }
@@ -2149,4 +2360,99 @@ HttpGetShort
 		_out = HttpGetEsc(_out)
 	}
 	_out
+}
+
+//--URLのドロップ(OnURLQuery)------------------------------------------------------------------
+// ブラウザなどからキャラクターにURLをドロップしたとき、SSP が処理できないURL(Reference3 が unknown。ふつうの
+// ウェブページなど)なら、ネットワークツールで調べるメニューを出す(スクリプトを返すと、SSP の通常の処理は止まる)。
+// nar・feed・homeurl・ical・ssf は、何も返さずに SSP の通常の処理に任せる。
+// URL はスクリプトに埋め込まず last_drop_url に控え、メニューは識別子だけを返す(OnURLDropAction)。
+OnURLQuery
+{
+	_scr = ''
+	if reference[3] == 'unknown' {
+		_url = HttpGetNormalizeURL(reference[0])
+		if STRLEN(_url) && RE_SEARCH(reference[0],'^[A-Za-z][A-Za-z0-9+.-]*://') {
+			last_drop_url = _url
+			last_drop_host = URLDropHost(_url)
+			_scr = Menu_URLDrop()
+		}
+	}
+	_scr
+}
+
+// URL からホスト名(IPv6 は [] を外したアドレス)を取り出す。調べられない名前なら空
+URLDropHost
+{
+	_ret = ''
+	// 「://」より後ろから「ユーザー名@」を外してから、ホストを取る
+	// (省略できるグループを置くと RE_GETSTR の番号がずれ、RE_REPLACE は $1 を使えないため)
+	_p = STRSTR(_argv[0],'://',0)
+	if _p > 0 {
+		_s = SUBSTR(_argv[0],_p + 3,STRLEN(_argv[0]))
+		_s = RE_REPLACE(_s,'^[^@/?#]*@','')
+		if RE_SEARCH(_s,'^(\[[0-9A-Fa-f:.]+\]|[^/:?#\[\]]+)') {
+			_ret = RE_REPLACE(RE_GETSTR[1],'^\[|\]$','')
+		}
+	}
+	if DNSBadName(_ret) {
+		_ret = ''
+	}
+	_ret
+}
+
+Menu_URLDrop
+{
+	"\0\_q\![set,choicetimeout,0]" + Title('urldrop')
+	--
+	"\s[5]URLを受け取ったよ。どう調べる？\n\n[half]"
+	--
+	HttpGetShort(last_drop_url,BalloonCols(0) * 2 - 2) + "\n\n[half]"
+	--
+	半分メニュー初期化()
+	--
+	半分メニュー("ウェブ取得(HTTP GET)","OnURLDropAction","get")
+	--
+	半分メニュー("ヘッダだけ(HTTP HEAD)","OnURLDropAction","head")
+	--
+	if STRLEN(last_drop_host) {
+		半分メニュー("名前/IP調査(nslookup)","OnURLDropAction","dns")
+		--
+		半分メニュー("疎通確認(ping)","OnURLDropAction","ping")
+	}
+	--
+	半分メニュー終了()
+	--
+	"\n[half]"
+	--
+	"\__q[OnMenu_NetworkTool]\_b[image/return.png,inline,opaque]\__q"
+	--
+	"\_b[image/sep2.png,inline,opaque]"
+	--
+	"\__q[Menu_CloseNoTalk]\_b[image/close.png,inline,opaque]\__q"
+	--
+	"\_q"
+	--
+	"\w9\w9\1\s[120]ホスト名の調査と ping は、URL のホスト名を相手にします。"
+}
+
+OnURLDropAction
+{
+	_scr = ''
+	if STRLEN(last_drop_url) == 0 {
+		_scr = OnMenu_NetworkTool()
+	}
+	elseif reference[0] == 'head' {
+		_scr = HttpGetStart(last_drop_url,'head')
+	}
+	elseif reference[0] == 'dns' && STRLEN(last_drop_host) {
+		_scr = DNSInputStart(last_drop_host)
+	}
+	elseif reference[0] == 'ping' && STRLEN(last_drop_host) {
+		_scr = "\![execute,ping,--host=%(last_drop_host),--count=5,--timeout=5000,--size=32,--event=menu_ping]"
+	}
+	else {
+		_scr = HttpGetStart(last_drop_url,'get')
+	}
+	_scr
 }
