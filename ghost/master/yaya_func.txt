@@ -31,6 +31,11 @@ last_http_tls
 last_http_req
 last_http_h3
 last_http_note
+last_dns_host
+last_dns_type
+last_dns_server
+last_dns_tcp
+last_dns_norec
 '>>
 
 	ERASEVAR(SPLIT(_var,C_CRLF))
@@ -272,12 +277,20 @@ Menu_FlushDNS
 }
 
 //--DNS------------------------------------------------------------------------------------
+// 流れ: Menu_DNS(入力ボックスを開く)
+//   → OnDNSInputBox(入力を検査する。型を書いてあれば、すぐに問い合わせる。書いていなければ DNSTypeMenu で型を選ぶ)
+//   → OnDNSType(選んだ型で問い合わせる。「おまかせ」で DNS サーバーなどの指定もなければ、これまでどおり Windows の名前解決)
+//   → OnDNSQueryDone / OnDNSQueryDoneFailure(DNS に直接問い合わせた結果を、\b[2] にレコードの一覧で出す)
+// 入力欄は dig 風にも書ける: 「example.com MX @1.1.1.1 +tcp +norec」(名前、型、@問い合わせ先、+tcp、+norec の順は問わない。名前は先頭)
+// --type / --server / --tcp / --norecurse(SSP 2.9.48)のどれかを付けたときだけ、DNS に直接問い合わせる。
+// グローバルIPや traceroute の結果のボタン(OnDNSInput)は、これまでどおり Windows の名前解決ですぐに調べる。
+// DNS のレコードの内容は外から来た文字列なので、必ず HttpGetEsc / HttpGetShort を通してから出す。
 Menu_DNS
 {
 	<<"
-	ラ０５：%(Title('nslookup'))\![open,inputbox,OnDNSInput]指定した場所に、どんな名前がついているか調査するよ。
-	テ１２０：IPアドレスを入力すると名前に、名前を入力するとIPアドレスを調べます。
-	テ１１０：IPアドレスから名前を調べる場合は、失敗する場合もあります。
+	ラ０５：%(Title('nslookup'))\![open,inputbox,OnDNSInputBox]指定した場所に、どんな名前がついているか調査するよ。
+	テ１２０：IPアドレスか名前を入力して下さい。入力のあとで、調べるレコードの型（MX や TXT など）を選べます。
+	テ１０：「example.com MX @1.1.1.1」のように、型と問い合わせ先のDNSサーバーを続けて書くこともできます。
 	">>
 	--
 	"\0\n\n[half]\__q[OnMenu_NetworkTool]\_b[image/return.png,inline,opaque]\__q"
@@ -287,22 +300,433 @@ Menu_DNS
 	"\__q[Menu_CloseInputNoTalk]\_b[image/close.png,inline,opaque]\__q"
 }
 
+DNSInvalid
+{
+	<<"
+	ラ０４：%(Title('nslookup'))\![open,inputbox,OnDNSInputBox]あれ？それだと調べられないよ。
+	テ１２０：名前かIPアドレスのあとに、型（A、MX、TXT など）、@DNSサーバー、+tcp、+norec を空白で区切って書けます。
+	">>
+	--
+	"\0\n\n[half]\__q[OnMenu_NetworkTool]\_b[image/return.png,inline,opaque]\__q"
+	--
+	"\_b[image/sep2.png,inline,opaque]"
+	--
+	"\__q[Menu_CloseInputNoTalk]\_b[image/close.png,inline,opaque]\__q"
+}
+
+// グローバルIP・traceroute の結果のボタンから(Windows の名前解決で、すぐに調べる)
 OnDNSInput
 {
+	_host = reference[0]
+	if DNSBadName(_host) {
+		_host = ''
+	}
 	if reference[1] != 'from_traceroute' {
 		"\C\1\c\b[-1]\0\_q\c"
 		--
-		"\![execute,nslookup,--host=%(reference[0]),--event=OnDNSInputComplete]"
+		"\![execute,nslookup,--host=%(_host),--event=OnDNSInputComplete]"
 	}
 	else {
 		"\C\1\c\b[-1]\0\_q\b[2]\c"
 		--
-		"\![execute,nslookup,--host=%(reference[0]),--event=OnDNSInputCompleteFromTrace]"
+		"\![execute,nslookup,--host=%(_host),--event=OnDNSInputCompleteFromTrace]"
 	}
 	--
 	Title('nslookup')
 	--
 	"\s[6]通信中だよ…"
+}
+
+// 入力ボックスから
+OnDNSInputBox
+{
+	_scr = ''
+	if DNSParseInput(reference[0]) == 0 {
+		_scr = DNSInvalid()
+	}
+	elseif STRLEN(last_dns_type) {
+		_scr = DNSStartQuery()
+	}
+	else {
+		_scr = DNSTypeMenu()
+	}
+	_scr
+}
+
+// 名前・IP・DNSサーバーとして、さくらスクリプトのタグの引数に置けない文字を含むか(空も不可)
+DNSBadName
+{
+	_s = _argv[0]
+	STRLEN(_s) == 0 || STRLEN(_s) > 253 || RE_SEARCH(_s,'[^A-Za-z0-9._:-]')
+}
+
+// --type に渡せる型か(SSP 2.9.48 が受け付けるもの。番号でもよい)
+DNSTypeOK
+{
+	RE_SEARCH(TOUPPER(_argv[0]),'^(A|AAAA|NS|CNAME|SOA|PTR|MX|TXT|SRV|SVCB|HTTPS|CAA|(TYPE)?[0-9]{1,5})$')
+}
+
+// IPアドレス(v4 か v6)らしいか。IP は PTR(逆引き)しか調べられない
+DNSIsIP
+{
+	RE_SEARCH(_argv[0],'^[0-9.]+$') || RE_SEARCH(_argv[0],':')
+}
+
+// 入力欄の文字列を last_dns_* に分ける。正しければ 1、だめなら 0。
+// 形: 名前 [型] [@DNSサーバー] [+tcp] [+norec]。名前は先頭。型を書かなかったときは last_dns_type が空
+DNSParseInput
+{
+	_s = REPLACE(_argv[0],'　',' ')
+	_s = RE_REPLACE(_s,'^\s+|\s+$','')
+	_t = RE_SPLIT(_s,'\s+')
+	_host = ''
+	_type = ''
+	_server = ''
+	_tcp = 0
+	_norec = 0
+	_ok = 1
+	_i = 0
+	_w = ''
+	for _i = 0 ; _i < ARRAYSIZE(_t) ; _i++ {
+		_w = _t[_i]
+		if STRLEN(_w) == 0 {
+			continue
+		}
+		if SUBSTR(_w,0,1) == '@' {
+			_server = SUBSTR(_w,1,STRLEN(_w))
+			if DNSBadName(_server) {
+				_ok = 0
+			}
+		}
+		elseif SUBSTR(_w,0,1) == '+' {
+			if TOLOWER(_w) == '+tcp' {
+				_tcp = 1
+			}
+			elseif TOLOWER(_w) == '+norec' || TOLOWER(_w) == '+norecurse' {
+				_norec = 1
+			}
+			else {
+				_ok = 0
+			}
+		}
+		elseif STRLEN(_host) == 0 {
+			_host = RE_REPLACE(_w,'\.$','')
+		}
+		elseif STRLEN(_type) == 0 && DNSTypeOK(_w) {
+			_type = TOUPPER(_w)
+		}
+		else {
+			_ok = 0
+		}
+	}
+	if DNSBadName(_host) {
+		_ok = 0
+	}
+	if _ok {
+		last_dns_host = _host
+		last_dns_type = _type
+		last_dns_server = _server
+		last_dns_tcp = _tcp
+		last_dns_norec = _norec
+	}
+	_ok
+}
+
+// 型を選ぶ画面(\0 の \b[2])。_argv[0] が 1 なら、DNSサーバーを入力する入力ボックスも開く
+DNSTypeMenu
+{
+	_h = last_dns_host
+	_scr = "\0\b[2]\_q\![set,choicetimeout,0]"
+	if _argv[0] != 1 {
+		_scr += '\![close,inputbox,__SYSTEM_ALL_INPUT__]'
+	}
+	_scr += Title('nslookup')
+	if _argv[0] == 1 {
+		_scr += "\![open,inputbox,OnDNSServerInput]\s[0]問い合わせ先のDNSサーバーを、IPv4のアドレスかホスト名で入力してね。\n\n[half]"
+	}
+	else {
+		_scr += "\s[5]" + HttpGetShort(_h,30) + " の、何を調べる？\n\n[half]"
+	}
+	if DNSIsIP(_h) {
+		_scr += "\__q[OnDNSType,auto]おまかせ（逆引き）\__q　\__q[OnDNSType,PTR]PTR（逆引き）\__q\n"
+	}
+	else {
+		_scr += "\__q[OnDNSType,auto]おまかせ（名前解決）\__q\n"
+		_scr += "\__q[OnDNSType,A]A（IPv4）\__q　\__q[OnDNSType,AAAA]AAAA（IPv6）\__q　\__q[OnDNSType,CNAME]CNAME（別名）\__q\n"
+		_scr += "\__q[OnDNSType,MX]MX（メール）\__q　\__q[OnDNSType,TXT]TXT（文字情報）\__q　\__q[OnDNSType,NS]NS（担当サーバー）\__q\n"
+		_scr += "\__q[OnDNSType,SOA]SOA（ゾーン）\__q　\__q[OnDNSType,HTTPS]HTTPS（接続の案内）\__q　\__q[OnDNSType,CAA]CAA（証明書）\__q\n"
+		_scr += "\__q[OnDNSType,SRV]SRV（サービス）\__q　\__q[OnDNSType,SVCB]SVCB（サービスの案内）\__q\n"
+	}
+	_scr += "\n[half]問い合わせ先："
+	if STRLEN(last_dns_server) {
+		_scr += HttpGetShort(last_dns_server,30) + " \__q[OnDNSServerClear]戻す\__q"
+	}
+	else {
+		_scr += 'Windowsの設定'
+	}
+	_scr += " \__q[OnDNSServerSet]変更\__q\n"
+	_scr += "TCPで問い合わせ："
+	if last_dns_tcp {
+		_scr += "する \__q[OnDNSTcpToggle]やめる\__q"
+	}
+	else {
+		_scr += "しない \__q[OnDNSTcpToggle]する\__q"
+	}
+	if last_dns_norec {
+		_scr += "　再帰：求めない"
+	}
+	_scr += "\n\n[half]\__q[Menu_DNS]\_b[image/return.png,inline,opaque]\__q\_b[image/sep2.png,inline,opaque]\__q[Menu_CloseInputNoTalk]\_b[image/close.png,inline,opaque]\__q\_q"
+	_scr
+}
+
+OnDNSTypeMenu
+{
+	if STRLEN(last_dns_host) == 0 {
+		Menu_DNS()
+	}
+	else {
+		"\C\0\b[-1]\c" + DNSTypeMenu()
+	}
+}
+
+OnDNSServerSet
+{
+	if STRLEN(last_dns_host) {
+		"\C\0\c" + DNSTypeMenu(1)
+	}
+}
+
+OnDNSServerInput
+{
+	_s = RE_REPLACE(REPLACE(reference[0],'　',' '),'^[\s@]+|\s+$','')
+	if STRLEN(_s) && DNSBadName(_s) == 0 && STRLEN(last_dns_host) {
+		last_dns_server = _s
+	}
+	"\C\0\c" + DNSTypeMenu()
+}
+
+OnDNSServerClear
+{
+	last_dns_server = ''
+	"\C\0\c" + DNSTypeMenu()
+}
+
+OnDNSTcpToggle
+{
+	last_dns_tcp = 1 - TOINT(last_dns_tcp)
+	"\C\0\c" + DNSTypeMenu()
+}
+
+OnDNSType
+{
+	_scr = ''
+	if STRLEN(last_dns_host) == 0 {
+		_scr = Menu_DNS()
+	}
+	else {
+		last_dns_type = ''
+		if reference[0] != 'auto' && DNSTypeOK(reference[0]) {
+			last_dns_type = TOUPPER(reference[0])
+		}
+		if STRLEN(last_dns_type) == 0 && STRLEN(last_dns_server) == 0 && last_dns_tcp == 0 && last_dns_norec == 0 {
+			// 何も指定しない「おまかせ」は、これまでどおり Windows の名前解決(hosts なども使う)
+			_scr = "\C\1\c\b[-1]\0\_q\c\![close,inputbox,__SYSTEM_ALL_INPUT__]"
+			_scr += "\![execute,nslookup,--host=%(last_dns_host),--event=OnDNSInputComplete]"
+			_scr += Title('nslookup') + "\s[6]通信中だよ…"
+		}
+		else {
+			_scr = DNSStartQuery()
+		}
+	}
+	_scr
+}
+
+// DNS に直接問い合わせる(last_dns_* の指定で)
+DNSStartQuery
+{
+	_opt = ''
+	if STRLEN(last_dns_type) {
+		_opt += ",--type=%(last_dns_type)"
+	}
+	if STRLEN(last_dns_server) {
+		_opt += ",--server=%(last_dns_server)"
+	}
+	if last_dns_tcp {
+		_opt += ',--tcp'
+	}
+	if last_dns_norec {
+		_opt += ',--norecurse'
+	}
+	_scr = "\C\1\c\b[-1]\0\_q\b[2]\c\![close,inputbox,__SYSTEM_ALL_INPUT__]" + BalloonProbe(0)
+	_scr += "\![execute,nslookup,--host=%(last_dns_host)%(_opt),--event=OnDNSQueryDone]"
+	_scr += Title('nslookup') + "\s[6]問い合わせ中だよ…"
+	if STRLEN(last_dns_server) {
+		_scr += "\n応答しないサーバーだと、10秒くらい待つことがあるよ。"
+	}
+	_scr
+}
+
+// 問い合わせの指定を1行にする(「MX @1.1.1.1 TCP」など)
+DNSQueryLabel
+{
+	_ret = last_dns_type
+	if STRLEN(_ret) == 0 {
+		_ret = '(既定の型)'
+		if DNSIsIP(last_dns_host) {
+			_ret = 'PTR'
+		}
+	}
+	if STRLEN(last_dns_server) {
+		_ret += ' @' + HttpGetEsc(last_dns_server)
+	}
+	if last_dns_tcp {
+		_ret += ' TCP'
+	}
+	if last_dns_norec {
+		_ret += ' 非再帰'
+	}
+	_ret
+}
+
+DNSResultHead
+{
+	_w = BalloonCols(0) - STRLEN(DNSQueryLabel()) - 14
+	if _w < 16 {
+		_w = 16
+	}
+	_scr = "\C\0\_q\c\b[2]\![set,choicetimeout,0]\0" + BalloonProbe(0) + Title('nslookup')
+	_scr += "\f[color,%(_argv[0])]%(DNSQueryLabel())\f[color,default] %(HttpGetShort(last_dns_host,_w)) \__q[OnDNSTypeMenu]別の型\__q \__q[Menu_DNS]別の名前\__q\n\n[half]"
+	_scr
+}
+
+DNSResultFooter
+{
+	'\n[half]\__q[OnMenu_NetworkTool]\_b[image/return.png,inline,opaque]\__q\_b[image/sep2.png,inline,opaque]\__q[Menu_CloseNoTalk]\_b[image/close.png,inline,opaque]\__q\_q'
+}
+
+// 画面の枠(タイトル、指定の行、フッタ)が使う行数
+DNSChromeLines
+{
+	5
+}
+
+OnDNSQueryDone
+{
+	_cols = BalloonCols(0)
+	_host = TOLOWER(RE_REPLACE(last_dns_host,'\.$',''))
+	_items = ''
+	_n = ARRAYSIZE(reference)
+	_i = 0
+	_r = IARRAY
+	_s = ''
+	_name = ''
+	_fixed = 0
+	for _i = 4 ; _i < _n ; _i++ {
+		_r = SPLIT(reference[_i],CHR(1))
+		if ARRAYSIZE(_r) < 4 {
+			continue
+		}
+		_s = ''
+		case _r[4] {
+			when 'authority' {
+				_s += "\f[color,128,128,128]権威\f[color,default] "
+			}
+			when 'additional' {
+				_s += "\f[color,128,128,128]追加\f[color,default] "
+			}
+		}
+		_s += "\f[bold,true]" + HttpGetShort(_r[2],10) + "\f[bold,default] "
+		// 名前と TTL は、内容のあとに灰色で付ける(名前は、調べた名前と違うときだけ)
+		_name = ''
+		if TOLOWER(RE_REPLACE(_r[0],'\.$','')) != _host {
+			_name = HttpGetShort(_r[0],_cols - 4) + ' '
+		}
+		_fixed = STRLEN(_r[2]) + 12
+		_s += HttpGetShort(_r[3],_cols * 3 - _fixed) + " \f[color,128,128,128]" + _name + DNSTtl(_r[1]) + "\f[color,default]"
+		_items += _s + CHR(10)
+	}
+	_scr = DNSResultHead('0,150,0')
+	if STRLEN(_items) == 0 {
+		// 通知の Reference4 以降が無い(念のため)。最初のレコードの内容だけ出す
+		_scr += "\s[5]" + HttpGetShort(reference[3],_cols * 2) + "\n"
+	}
+	else {
+		_scr += "\s[5]" + BalloonList(_items,BalloonLines(0) - DNSChromeLines(),_cols)
+	}
+	_scr + DNSResultFooter()
+}
+
+OnDNSQueryDoneFailure
+{
+	_scr = DNSResultHead('192,0,0')
+	_scr += "\s[4]調べられなかったよ…\n"
+	_scr += "\f[color,192,0,0]" + DNSFailMessage(reference[3]) + "\f[color,default]\n"
+	_scr + DNSResultFooter()
+}
+
+DNSFailMessage
+{
+	_c = TOSTR(_argv[0])
+	_m = ''
+	case _c {
+		when 'nxdomain' {
+			_m = 'その名前はありません(NXDOMAIN)'
+		}
+		when 'nodata' {
+			_m = '名前はありますが、その型のレコードはありません'
+		}
+		when 'servfail' {
+			_m = 'DNSサーバーが失敗を返しました(SERVFAIL)'
+		}
+		when 'refused' {
+			_m = 'DNSサーバーに問い合わせを断られました(REFUSED)'
+		}
+		when 'timeout' {
+			_m = 'DNSサーバーが応答しませんでした'
+		}
+		when 'empty' {
+			_m = '問い合わせは成功しましたが、結果が空でした'
+		}
+		when 'invalid' {
+			_m = '名前が正しくないか、IPアドレスにPTR以外の型を指定しました'
+		}
+		when 'unsupported' {
+			_m = '調べられない型です'
+		}
+		when 'unreadable' {
+			_m = 'レコードの内容を文字にできませんでした'
+		}
+		when 'badserver' {
+			_m = '問い合わせ先をIPv4のアドレスにできませんでした'
+		}
+		when 'failed' {
+			_m = '問い合わせに失敗しました'
+		}
+		others {
+			_m = '問い合わせに失敗しました'
+			if STRLEN(_c) {
+				_m += '(' + HttpGetShort(_c,20) + ')'
+			}
+		}
+	}
+	_m
+}
+
+// TTL(秒)を「300秒」「5分」「1時間」「2日」の形にする(割り切れないときは小さい単位のまま)
+DNSTtl
+{
+	_t = TOINT(_argv[0])
+	_ret = "TTL %(_t)秒"
+	if _t >= 86400 && _t % 86400 == 0 {
+		_ret = "TTL %(_t / 86400)日"
+	}
+	elseif _t >= 3600 && _t % 3600 == 0 {
+		_ret = "TTL %(_t / 3600)時間"
+	}
+	elseif _t >= 60 && _t % 60 == 0 {
+		_ret = "TTL %(_t / 60)分"
+	}
+	_ret
 }
 
 OnDNSInputComplete
@@ -362,10 +786,10 @@ DNSInputComplete
 	"\0" + Title('nslookup')
 	--
 	if 'reverse' _in_ reference[2] {
-		"\s[5]%(reference[1])\n▼逆引き\n%(reference[3])"
+		"\s[5]%(HttpGetEsc(reference[1]))\n▼逆引き\n%(HttpGetEsc(reference[3]))"
 	}
 	else {
-		"\s[5]%(reference[1])\n▼名前調査\n%(reference[3])"
+		"\s[5]%(HttpGetEsc(reference[1]))\n▼名前調査\n%(HttpGetEsc(reference[3]))"
 	}
 	--
 	"\n[half]\n"
@@ -376,10 +800,10 @@ DNSInputFailure
 	"\0" + Title('nslookup')
 	--
 	if 'reverse' _in_ reference[2] {
-		"\s[4]%(reference[1])の逆引きに失敗…"
+		"\s[4]%(HttpGetEsc(reference[1]))の逆引きに失敗…"
 	}
 	else {
-		"\s[4]%(reference[1])の名前調査に失敗…"
+		"\s[4]%(HttpGetEsc(reference[1]))の名前調査に失敗…"
 	}
 	--
 	"\n[half]\n"
@@ -881,8 +1305,8 @@ PingDisp
 // 送ったあとの失敗では切り替えない。そこで、HTTP/3 の試行は短い --timeout(HttpGetTimeoutH3)にして、
 // それでも timeout / error なら、ここで通常の --timeout(HttpGetTimeout)で取り直す。
 // 画面に入る量は、yaya_balloon.txt の部品(BalloonProbe / BalloonLines / BalloonCols / BalloonList / BalloonClip)で見積もる。
-// 注意: --keep-error-body を付けているが、SSP 2.9.47 で確かめたところ、404 の応答の本文は Reference3 に入らなかった
-//   (Complete の本文は入る)。入らなかったときは「エラー応答の本文は受け取れませんでした」と表示する。
+// --keep-error-body を付けているので、エラー応答(404 など)の本文も Reference3 に入る(SSP 2.9.48 以降。2.9.47 では
+//   入らなかった)。本文が空のとき(本文のない応答や、応答が無かったとき)は、そう表示する。
 // 取得した本文・ヘッダ・通信情報は外部から来た文字列なので、必ず HttpGetEsc / HttpGetShort / BalloonClip を通してから
 // 出力する(通さないと、さくらスクリプトや %変数 として実行・展開される)。
 Menu_HttpGet
@@ -1209,8 +1633,11 @@ HttpGetTabBody
 		_lines -= BalloonScriptLines(_msg,_w)
 	}
 	if STRLEN(last_http_body) == 0 {
-		if last_http_failed {
-			_scr += '(エラー応答の本文は受け取れませんでした)\n'
+		if last_http_failed && RE_SEARCH(last_http_code,'^[0-9]{3}$') {
+			_scr += '(エラー応答に本文はありませんでした)\n'
+		}
+		elseif last_http_failed {
+			_scr += '(応答がありませんでした)\n'
 		}
 		else {
 			_scr += '(本文はありません)\n'
@@ -1445,20 +1872,21 @@ HttpGetTabInfo
 			_scr += HttpGetInfoLine('サイズ',_sz)
 		}
 
+		// 転送の履歴は、1回ごとに1行(番号つき。入りきらないぶんは BalloonList が下から省く)。
+		// 最後に取得しようとしたURL(url_effective)は、最後の転送先と違うときだけ出す
 		_nr = TOINT(_i['num_redirects'])
 		if STRLEN(_i['num_redirects']) {
 			_scr += HttpGetInfoLine('転送',"%(_nr)回")
 			_k = 0
 			_key = ''
-			for _k = 1 ; _k <= _nr && _k <= 3 ; _k++ {
+			_last = ''
+			for _k = 1 ; _k <= _nr ; _k++ {
 				_key = "redirect_url_%(_k)"
-				_scr += '　→' + HttpGetShort(_i[_key],HttpGetLineWidth() - 3) + CHR(10)
+				_last = _i[_key]
+				_scr += HttpGetListLine(_k,_last)
 			}
-			if _nr > 3 {
-				_scr += "　…ほか%(_nr - 3)回" + CHR(10)
-			}
-			if _nr > 0 {
-				_scr += HttpGetInfoLine('最終',HttpGetShort(_i['url_effective'],36))
+			if _nr > 0 && STRLEN(_i['url_effective']) && _i['url_effective'] != _last {
+				_scr += HttpGetInfoLine('最終',HttpGetShort(_i['url_effective'],HttpGetLineWidth() - 8))
 			}
 		}
 
@@ -1544,9 +1972,25 @@ HttpGetTabTLS
 		_scr += HttpGetInfoLine('対象',HttpGetCertName(_t['subject']))
 		_scr += HttpGetInfoLine('発行',HttpGetCertName(_t['issuer']))
 		_scr += HttpGetInfoLine('期間',HttpGetCertPeriod(_t['from'],_t['to']))
-		_chain = _t['chain']
-		if STRLEN(_chain) {
-			_scr += HttpGetInfoLine('連鎖',HttpGetShort(REPLACE(_chain,',',' > '),100))
+		// 証明書チェーン(CN のカンマ区切り)は、1つごとに1行(番号つき)
+		_chain = SPLIT(_t['chain'],',')
+		_nc = 0
+		_k = 0
+		for _k = 0 ; _k < ARRAYSIZE(_chain) ; _k++ {
+			if STRLEN(RE_REPLACE(_chain[_k],'^\s+|\s+$','')) {
+				_nc++
+			}
+		}
+		if _nc > 0 {
+			_scr += HttpGetInfoLine('チェーン',"%(_nc)枚")
+			_nc = 0
+			for _k = 0 ; _k < ARRAYSIZE(_chain) ; _k++ {
+				_c = RE_REPLACE(_chain[_k],'^\s+|\s+$','')
+				if STRLEN(_c) {
+					_nc++
+					_scr += HttpGetListLine(_nc,_c)
+				}
+			}
 		}
 		_scr = BalloonList(_scr,HttpGetMaxLines(),HttpGetLineWidth())
 	}
@@ -1606,6 +2050,14 @@ HttpGetInfoLine
 		_ret = "%(_argv[0])：%(_argv[1])" + CHR(10)
 	}
 	_ret
+}
+
+// 番号つきの1項目(「　1. 値」。BalloonList に渡す形。末尾が LF)。値は外から来たものとして無害化する。
+// 長い値(URL や CA の名前)は、2行まで折り返して、それより長ければ切る
+HttpGetListLine
+{
+	_head = "　%(_argv[0]). "
+	HttpGetEsc(_head) + HttpGetShort(_argv[1],HttpGetLineWidth() * 2 - STRLEN(_head) - 3) + CHR(10)
 }
 
 // 秒(小数)をミリ秒にする
