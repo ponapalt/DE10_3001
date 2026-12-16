@@ -1260,9 +1260,13 @@ Emilyから変更
 	}
 }
 
+// 末尾の改行(C_CRLF)は消さないこと。あやりりす/EX は、1 行だけで話者の行(「ラ：」など)を含まないトークを
+// EX 記法と見なさず、そのままさくらスクリプトとして出すため、「＠スクリプト：」が文字として漏れる。
+// 切り替え(OnGhostChanging)では末尾に「\w9\w9\e」の行が足されて 2 行になるので起きないが、
+// 呼び出し(OnGhostCalling。aya_lilith_config.dic の「呼び出し反応に切り替え反応を流用」)では足されない
 みなもへ変更
 {
-	"＠スクリプト：\![get,property,OnMinamoSaveDataRead,ghostlist(Water Surface).path]\![embed,OnMinamoSaveDataReadAfter]"
+	"＠スクリプト：\![get,property,OnMinamoSaveDataRead,ghostlist(Water Surface).path]\![embed,OnMinamoSaveDataReadAfter]" + C_CRLF
 }
 
 OnMinamoSaveDataReadAfter
@@ -1295,9 +1299,11 @@ ReadSatoriSaveData
 	_fv = _argv[1]
 	
 	_fn += "ghost\master\satori_savedata.txt"
-	
+	_ret = ''
+
+	// 見つけても return で抜けないこと(FCLOSE と FCHARSET(1) を必ず通す)
 	void FCHARSET(0) //sjis
-	
+
 	if FOPEN(_fn,'r') {
 		while 1 {
 			_fr = FREAD(_fn)
@@ -1308,19 +1314,19 @@ ReadSatoriSaveData
 				break
 			}
 			_fra = SPLIT(_fr,CHR(9),2)
-			
+
 			if _fra[0] == _fv {
-				_fra[1]
-				return
+				_ret = _fra[1]
+				break
 			}
 		}
-		
+
 		void FCLOSE(_fn)
 	}
-	
+
 	void FCHARSET(1) //back to utf8
 
-	''
+	_ret
 }
 
 //------------------------------------------------------------------
