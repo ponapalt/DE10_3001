@@ -2211,6 +2211,8 @@ HttpGetTabTLS
 		_scr += HttpGetInfoLine('対象',HttpGetCertName(_t['subject']))
 		_scr += HttpGetInfoLine('発行',HttpGetCertName(_t['issuer']))
 		_scr += HttpGetInfoLine('期間',HttpGetCertPeriod(_t['from'],_t['to']))
+		// セコムのシリアル番号の不備による一斉失効(2026/12/19)の対象かどうか。対象の発行者のときだけ出る
+		_scr += HttpGetInfoLine('SECOM',SecomRevokeCheck(_t['issuer'],_t['from']))
 		// CT(SSP 2.9.50 以降。SCT の件数と、CT ログの画面へのリンク)
 		if STRLEN(_t['sha256']) {
 			_scr += HttpGetInfoLine('CT','SCT ' + CTSummary() + " \__q[OnHttpGetTab,ct]CTログ照合\__q")
@@ -2279,6 +2281,79 @@ HttpGetCertPeriod
 		}
 		else {
 			_ret += "(残り%(_sec / 86400)日)"
+		}
+	}
+	_ret
+}
+
+//------------------------------------------------------------------------------
+// セコムトラストシステムズの証明書の一斉失効(2026/12/19)
+//------------------------------------------------------------------------------
+// シリアル番号の生成(SHA1PRNG の種が時刻依存)に不備があり、下の中間 CA が発行した証明書のうち、
+// 有効期間の開始(notBefore)が 2026/11/05 19:57 JST(10:57 UTC)より前のものが、2026/12/19 に失効する。
+// EV(SECOM Passport for Web EV …)は対象外。S/MIME の CA はサーバー証明書に出てこないので載せていない。
+// 出典: https://bugzilla.mozilla.org/show_bug.cgi?id=2096366(Appendix の CA 一覧と notBefore の基準)、
+//       セコム https://www.secomtrust.net/topics/2026/901277bb7b46884c55d60beaa938d94934c55b5a/ 、
+//       NII https://certs.nii.ac.jp/news/20261212 、JPRS https://jprs.jp/pubcert/info/notice/20261213-certificate-reissue.html
+// JPRS の告知だけは「2026年11月5日23:00より前に発行」と書いている(時間帯の記載なし。JST とみなす)。
+// セコムの基準(19:57)とのずれは説明がないので、JPRS の CA で 19:57～23:00 のものは「要確認」として出す。
+
+// 対象の中間 CA(発行者の CN。小文字で比べる)
+SecomRevokeCAs
+{
+	'jprs organization validation authority - g4,jprs domain validation authority - g4,' + /
+	'jprs ov rsa ca 2024 g1,jprs ov ecc ca 2024 g1,jprs dv rsa ca 2024 g1,jprs dv ecc ca 2024 g1,' + /
+	'secom passport for web sr 3.0 ca,secom passport for web ov rsa ca 2024,secom passport for web ov ecc ca 2024,' + /
+	'nii open domain ca - g8 rsa,nii open domain ca - g8 ecc,nii open domain ca - g7 rsa,nii open domain ca - g7 ecc'
+}
+
+// 基準の時刻(UNIX 時刻。UTC)
+// 2026-11-05T10:57:00Z(セコム・NII・Bugzilla の基準)
+SecomRevokeCutoff
+{
+	1793876220
+}
+
+// 2026-11-05T14:00:00Z(JPRS の告知の 23:00 を JST とみなしたもの)
+SecomRevokeCutoffJPRS
+{
+	1793887200
+}
+
+// 失効予定日 2026-12-19 00:00 JST(これより前は「失効予定」、後は「失効済みのはず」と書く)
+SecomRevokeDate
+{
+	1797606000
+}
+
+// 発行者(X509_NAME_oneline 形式)と有効期間の開始("年,月,日,時,分,秒"。ローカル時刻)から、表示する文字列を返す。
+// 対象の CA でなければ空文字列(行を出さない)
+SecomRevokeCheck
+{
+	_cn = ''
+	if RE_SEARCH(_argv[0],'/CN=([^/]*)') {
+		_cn = TOLOWER(RE_REPLACE(RE_GETSTR[1],'^\s+|\s+$',''))
+	}
+	_ret = ''
+	if STRLEN(_cn) && ASEARCH(_cn,SPLIT(SecomRevokeCAs(),',')) >= 0 {
+		_nb = CTLocalSec(_argv[1])
+		_jprs = (SUBSTR(_cn,0,5) == 'jprs ')
+		if _nb < 0 {
+			_ret = "\f[color,192,96,0]対象の CA(開始日時が読めないので要確認)\f[color,default]"
+		}
+		elseif _nb < SecomRevokeCutoff() {
+			if GETSECCOUNT() < SecomRevokeDate() {
+				_ret = "\f[color,192,0,0]失効対象(2026/12/19 失効予定。要入れ替え)\f[color,default]"
+			}
+			else {
+				_ret = "\f[color,192,0,0]失効対象(2026/12/19 失効済みのはず)\f[color,default]"
+			}
+		}
+		elseif _jprs && _nb < SecomRevokeCutoffJPRS() {
+			_ret = "\f[color,192,96,0]要確認(JPRS の告知では 11/05 23:00 より前が対象)\f[color,default]"
+		}
+		else {
+			_ret = "\f[color,0,150,0]対象外(11/05 19:57 以降の発行)\f[color,default]"
 		}
 	}
 	_ret
