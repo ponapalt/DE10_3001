@@ -32,6 +32,14 @@ last_http_req
 last_http_h3
 last_http_note
 last_http_method
+last_http_tab
+last_ct_state
+last_ct_page
+last_ct_seen
+last_ct_host
+last_ct_sha
+last_ct_hit
+last_ct_err
 last_drop_url
 last_drop_host
 last_dns_host
@@ -1535,6 +1543,7 @@ HttpGetStart
 		last_http_tls = IHASH()
 		last_http_note = ''
 		last_http_h3 = HttpGetUseH3(_url)
+		CTReset()
 		_scr = "\C\1\c\b[-1]\0\_q\b[2]\c"
 		_scr += BalloonProbe(0)
 		_scr += HttpGetCommand(_url,last_http_h3)
@@ -1644,6 +1653,11 @@ OnExecuteHTTPSSLInfo
 		_h['to'] = TOSTR(reference[7])
 		_h['issuer'] = TOSTR(reference[8])
 		_h['chain'] = TOSTR(reference[9])
+		// SSP 2.9.50 以降: シリアル番号・SHA-256・SHA-1(大文字の16進)と SCT の一覧(CT ログとの突き合わせ用)
+		_h['serial'] = TOSTR(reference[10])
+		_h['sha256'] = TOSTR(reference[11])
+		_h['sha1'] = TOSTR(reference[12])
+		_h['scts'] = TOSTR(reference[13])
 		last_http_tls = _h
 	}
 }
@@ -1669,6 +1683,7 @@ OnHttpGetDoneFailure
 		last_http_failed = 0
 		last_http_info = IHASH()
 		last_http_tls = IHASH()
+		CTReset()
 		_scr = "\C\0\_q\c\b[2]\![set,choicetimeout,0]\0" + BalloonProbe(0) + Title('httpget')
 		_scr += "\s[6]HTTP/3 がだめだったから、HTTP/2 で取り直すよ…"
 		_scr += HttpGetCommand(last_http_req,0)
@@ -1742,9 +1757,19 @@ HttpGetRender
 	if GETTYPE(last_http_tls) != 5 {
 		last_http_tls = IHASH()
 	}
+	if _tab == 'ct' && STRLEN(last_http_tls['sha256']) == 0 {
+		// CT の情報が無い(SSP 2.9.49 以前、TLS でない接続)
+		_tab = 'tls'
+	}
+	last_http_tab = _tab
+	_bar = _tab
+	if _tab == 'ct' {
+		// CT ログの画面は、TLS タブの中の1画面
+		_bar = 'tls'
+	}
 	_scr = "\C\0\_q\c\b[2]\![set,choicetimeout,0]\0" + BalloonProbe(0) + Title('httpget')
 	_scr += HttpGetStatusLine()
-	_scr += HttpGetTabBar(_tab)
+	_scr += HttpGetTabBar(_bar)
 	case _tab {
 		when 'header' {
 			_scr += HttpGetTabHeader()
@@ -1754,6 +1779,9 @@ HttpGetRender
 		}
 		when 'tls' {
 			_scr += HttpGetTabTLS()
+		}
+		when 'ct' {
+			_scr += CTTab()
 		}
 		others {
 			_scr += HttpGetTabBody()
@@ -2183,6 +2211,10 @@ HttpGetTabTLS
 		_scr += HttpGetInfoLine('対象',HttpGetCertName(_t['subject']))
 		_scr += HttpGetInfoLine('発行',HttpGetCertName(_t['issuer']))
 		_scr += HttpGetInfoLine('期間',HttpGetCertPeriod(_t['from'],_t['to']))
+		// CT(SSP 2.9.50 以降。SCT の件数と、CT ログの画面へのリンク)
+		if STRLEN(_t['sha256']) {
+			_scr += HttpGetInfoLine('CT','SCT ' + CTSummary() + " \__q[OnHttpGetTab,ct]CTログ照合\__q")
+		}
 		// 証明書チェーン(CN のカンマ区切り)は、1つごとに1行(番号つき)
 		_chain = SPLIT(_t['chain'],',')
 		_nc = 0
@@ -2241,8 +2273,7 @@ HttpGetCertPeriod
 	_ret = ''
 	if ARRAYSIZE(_f) >= 3 && ARRAYSIZE(_e) >= 6 {
 		_ret = STRFORM('$04u/$02u/$02u',TOINT(_f[0]),TOINT(_f[1]),TOINT(_f[2])) + '～' + STRFORM('$04u/$02u/$02u',TOINT(_e[0]),TOINT(_e[1]),TOINT(_e[2]))
-		_n = GETTIME()
-		_sec = GETSECCOUNT(TOINT(_e[0]),TOINT(_e[1]),TOINT(_e[2]),TOINT(_e[3]),TOINT(_e[4]),TOINT(_e[5])) - GETSECCOUNT(_n[0],_n[1],_n[2],_n[3],_n[4],_n[5])
+		_sec = CTLocalSec(_argv[1]) - GETSECCOUNT()
 		if _sec < 0 {
 			_ret += "\f[color,192,0,0](期限切れ)\f[color,default]"
 		}
@@ -2251,6 +2282,475 @@ HttpGetCertPeriod
 		}
 	}
 	_ret
+}
+
+//------------------------------------------------------------------------------
+// CT(Certificate Transparency)ログとの突き合わせ(TLS タブの中の「CTログ照合」の画面。SSP 2.9.50 以降)
+//------------------------------------------------------------------------------
+// OnExecuteHTTPSSLInfo の Reference10～13(シリアル番号・SHA-256・SHA-1・SCT の一覧)を使う。
+// - SCT(証明書が CT ログに登録された証拠)は、SSP が渡す一覧をそのまま出す(外部には問い合わせない)。
+//   ログ名は Google の CT ログの一覧(log_list.json。ホスト名は送らない)から引き、ct_log_names に7日間控える。
+// - 「照合する」を押したときだけ、Cert Spotter(api.certspotter.com)に接続先のホスト名で問い合わせて、
+//   この証明書が CT ログに載っているかを確かめる。照合は2段階:
+//     1. cert_sha256 が Reference11(SHA-256)と一致する(証明書そのものが載っている)
+//     2. 事前証明書(precertificate)だけが載っていることが多いので、発行者の CN と有効期間(秒まで)が一致するもの
+//   結果は有効期限内の証明書だけで、100件ずつ。最大 CTMaxPages ページまで追う(大きなサイトは何ページにもなる)。
+//   Cert Spotter は認証なしだと1時間に100回まで(超えると 429)。crt.sh は応答が遅く 502 も多いので使わない。
+// - 取得した文字列は外から来たものなので、HttpGetEsc / HttpGetShort / HttpGetListLine を通してから出す。
+
+// 照合の状態を消す(新しく取得を始めたとき)
+CTReset
+{
+	last_ct_state = ''
+	last_ct_page = 0
+	last_ct_seen = 0
+	last_ct_host = ''
+	last_ct_sha = ''
+	last_ct_hit = IHASH()
+	last_ct_err = ''
+}
+
+// Cert Spotter のページを追う上限と、応答を待つ秒数
+CTMaxPages
+{
+	10
+}
+
+CTTimeout
+{
+	20
+}
+
+// OnExecuteHTTPSSLInfo の日時("年,月,日,時,分,秒"。SSP がローカル時刻に直したもの)を EPOCH 秒にする。読めなければ -1
+CTLocalSec
+{
+	_a = SPLIT(_argv[0],',')
+	_ret = -1
+	if ARRAYSIZE(_a) >= 6 {
+		// GETSECCOUNT の4番目は曜日(無視される)
+		_ret = GETSECCOUNT(TOINT(_a[0]),TOINT(_a[1]),TOINT(_a[2]),0,TOINT(_a[3]),TOINT(_a[4]),TOINT(_a[5]))
+	}
+	_ret
+}
+
+// SCT の一覧(1件は「ログID[1]ミリ秒[1]出どころ」、件の区切りは [2])を、空でない件の配列にする
+CTSctItems
+{
+	_out = IARRAY
+	_s = last_http_tls['scts']
+	if STRLEN(_s) {
+		_a = SPLIT(_s,CHR(2))
+		_k = 0
+		for _k = 0 ; _k < ARRAYSIZE(_a) ; _k++ {
+			if STRLEN(_a[_k]) {
+				_out ,= _a[_k]
+			}
+		}
+	}
+	_out
+}
+
+// SCT の出どころの表示名(未知の値はそのまま。無害化は呼び出し側)
+CTSourceName
+{
+	case _argv[0] {
+		when 'embedded' {
+			'埋込'
+		}
+		when 'ocsp' {
+			'OCSP'
+		}
+		when 'tls' {
+			'TLS拡張'
+		}
+		others {
+			_argv[0]
+		}
+	}
+}
+
+// SCT の件数と出どころの内訳(「2件(埋込2)」)。無いときは「なし」(橙)
+CTSummary
+{
+	_items = CTSctItems()
+	_n = ARRAYSIZE(_items)
+	_ret = ''
+	if _n == 0 {
+		_ret = "\f[color,192,96,0]なし\f[color,default]"
+	}
+	else {
+		_src = IARRAY
+		_cnt = IARRAY
+		_k = 0
+		_j = 0
+		for _k = 0 ; _k < _n ; _k++ {
+			_f = SPLIT(_items[_k],CHR(1))
+			_s = ''
+			if ARRAYSIZE(_f) >= 3 {
+				_s = _f[2]
+			}
+			_j = ASEARCH(_s,_src)
+			if _j < 0 {
+				_src ,= _s
+				_cnt ,= 1
+			}
+			else {
+				_cnt[_j] += 1
+			}
+		}
+		_d = ''
+		for _k = 0 ; _k < ARRAYSIZE(_src) ; _k++ {
+			if STRLEN(_d) {
+				_d += '・'
+			}
+			_d += HttpGetShort(CTSourceName(_src[_k]),12) + "%(_cnt[_k])"
+		}
+		_ret = "%(_n)件(%(_d))"
+	}
+	_ret
+}
+
+// CT ログの名前(log_list.json の description)。一覧に無ければ空文字列(未加工の文字列。無害化は呼び出し側)
+CTLogName
+{
+	_ret = ''
+	_key = CHR(10) + _argv[0] + CHR(9)
+	_p = -1
+	if STRLEN(ct_log_names) && STRLEN(_argv[0]) {
+		_p = STRSTR(ct_log_names,_key,0)
+	}
+	if _p >= 0 {
+		_b = _p + STRLEN(_key)
+		_e = STRSTR(ct_log_names,CHR(10),_b)
+		if _e > _b {
+			_ret = SUBSTR(ct_log_names,_b,_e - _b)
+		}
+	}
+	_ret
+}
+
+// SCT を1件ずつ番号つきの行にする(「　1. Google Argon2026h2 2026/11/25 埋込」)
+CTSctLines
+{
+	_items = CTSctItems()
+	_scr = ''
+	_k = 0
+	for _k = 0 ; _k < ARRAYSIZE(_items) ; _k++ {
+		_f = SPLIT(_items[_k],CHR(1))
+		_id = _f[0]
+		_ts = ''
+		_src = ''
+		if ARRAYSIZE(_f) >= 2 {
+			_ts = _f[1]
+		}
+		if ARRAYSIZE(_f) >= 3 {
+			_src = _f[2]
+		}
+		_name = CTLogName(_id)
+		if STRLEN(_name) == 0 {
+			_name = 'ログID ' + SUBSTR(_id,0,12) + '…'
+		}
+		_date = ''
+		if RE_SEARCH(_ts,'^[0-9]{4,}$') {
+			// ミリ秒の下3桁を落として秒にする(32bit を超える値を割り算しないため)
+			_t = GETTIME(TOINT(SUBSTR(_ts,0,STRLEN(_ts) - 3)))
+			_date = ' ' + STRFORM('$04d/$02d/$02d',_t[0],_t[1],_t[2])
+		}
+		_scr += HttpGetListLine(_k + 1,_name + _date + ' ' + CTSourceName(_src))
+	}
+	_scr
+}
+
+// 照合に使うホスト名(最後に接続した URL のもの。小文字)。IP アドレスや、ホスト名として読めないものは空文字列
+CTHost
+{
+	_u = last_http_info['url_effective']
+	if STRLEN(_u) == 0 {
+		_u = last_http_url
+	}
+	_h = ''
+	if RE_SEARCH(_u,'^[Hh][Tt][Tt][Pp][Ss]?://([^/?#]*)') {
+		_h = RE_GETSTR[1]
+		_h = RE_REPLACE(_h,'^.*@','')
+		_h = RE_REPLACE(_h,':[0-9]*$','')
+		_h = TOLOWER(_h)
+	}
+	if RE_SEARCH(_h,'^[0-9.]+$') {
+		_h = ''
+	}
+	elseif RE_SEARCH(_h,'^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$') == 0 {
+		_h = ''
+	}
+	_h
+}
+
+// CT ログの画面(TLS タブの中)
+CTTab
+{
+	_t = last_http_tls
+	_scr = "\__q[OnHttpGetTab,tls]←証明書\__q　\f[bold,true]CTログ照合\f[bold,default]" + CHR(10)
+	_scr += HttpGetInfoLine('照合',CTResult())
+	_scr += HttpGetInfoLine('SCT',CTSummary())
+	_scr += CTSctLines()
+	_scr += HttpGetInfoLine('シリアル',HttpGetShort(_t['serial'],80))
+	_scr += HttpGetInfoLine('SHA-256',HttpGetShort(_t['sha256'],80))
+	_scr += HttpGetInfoLine('SHA-1',HttpGetShort(_t['sha1'],80))
+	BalloonList(_scr,HttpGetMaxLines(),HttpGetLineWidth())
+}
+
+// 照合の状態と結果(1項目)
+CTResult
+{
+	_ret = ''
+	_hit = last_ct_hit
+	if GETTYPE(_hit) != 5 {
+		_hit = IHASH()
+	}
+	case last_ct_state {
+		when 'busy' {
+			_ret = "Cert Spotter に問い合わせ中…(%(last_ct_page)ページ目)"
+		}
+		when 'found', 'pre' {
+			_ret = "\f[color,0,150,0]記録あり\f[color,default]"
+			if last_ct_state == 'found' {
+				_ret += '(証明書そのもの'
+			}
+			else {
+				_ret += '(事前証明書。発行者と期間が一致'
+			}
+			if STRLEN(_hit['id']) {
+				_ret += '。ID ' + HttpGetShort(_hit['id'],20)
+			}
+			_ret += ')'
+			if _hit['revoked'] {
+				_ret += "\f[color,192,0,0] 失効済み\f[color,default]"
+			}
+		}
+		when 'none' {
+			_ret = "\f[color,192,96,0]見つかりません\f[color,default](有効な証明書 %(last_ct_seen)件を確認"
+			if last_ct_page >= CTMaxPages() {
+				_ret += "。%(CTMaxPages())ページで打ち切り"
+			}
+			_ret += '。発行直後は反映が遅れます) \__q[OnCTCheck]再照合\__q'
+		}
+		when 'fail' {
+			_ret = "\f[color,192,0,0]照合できませんでした\f[color,default](%(CTFailMessage(last_ct_err))) \__q[OnCTCheck]再試行\__q"
+		}
+		others {
+			_h = CTHost()
+			if STRLEN(_h) == 0 {
+				_ret = 'IPアドレスなどの接続先は照合できません'
+			}
+			else {
+				_ret = "\__q[OnCTCheck]照合する\__q(ホスト名 %(HttpGetShort(_h,40)) を Cert Spotter に送ります)"
+			}
+		}
+	}
+	_ret
+}
+
+CTFailMessage
+{
+	_c = _argv[0]
+	_ret = ''
+	case _c {
+		when '429' {
+			_ret = '問い合わせ回数の上限です。1時間ほど待って下さい'
+		}
+		when 'timeout' {
+			_ret = 'タイムアウト'
+		}
+		when 'error' {
+			_ret = '接続できませんでした'
+		}
+		others {
+			_ret = HttpGetShort(_c,20)
+		}
+	}
+	_ret
+}
+
+// 「照合する」: Cert Spotter に問い合わせる(ログ名の一覧が古ければ、それも取りに行く)
+OnCTCheck
+{
+	_scr = ''
+	_h = CTHost()
+	if STRLEN(last_http_tls['sha256']) == 0 || STRLEN(_h) == 0 || last_ct_state == 'busy' {
+		_scr = HttpGetRender('ct')
+	}
+	else {
+		last_ct_host = _h
+		last_ct_sha = last_http_tls['sha256']
+		last_ct_state = 'busy'
+		last_ct_page = 1
+		last_ct_seen = 0
+		last_ct_hit = IHASH()
+		last_ct_err = ''
+		_scr = HttpGetRender('ct') + CTSpotterCommand('')
+		if CTLogListStale() {
+			_scr += CTLogListCommand()
+		}
+	}
+	_scr
+}
+
+// Cert Spotter の issuances API(_argv[0] は続きのページの after。最初は空)。ホスト名は CTHost で検査済み
+CTSpotterCommand
+{
+	_url = "https://api.certspotter.com/v1/issuances?domain=%(last_ct_host)&match_wildcards=true&expand=issuer"
+	if STRLEN(_argv[0]) {
+		_url += "&after=%(_argv[0])"
+	}
+	"\![execute,http-get,%(_url),--async=OnCTSpotterDone,--nofile=UTF-8,--timeout=%(CTTimeout()),--nodescript]"
+}
+
+OnCTSpotterDone
+{
+	_scr = ''
+	if last_ct_state == 'busy' && last_ct_sha == last_http_tls['sha256'] {
+		// --nofile の本文は、改行がバイト値1に置き換わって届く(\s に当たらないので LF に戻す)
+		_r = CTSpotterScan(REPLACE(reference[3],CHR(1),CHR(10)))
+		if STRLEN(_r) {
+			last_ct_state = _r
+		}
+		else {
+			// 続きのページ(Link: <...after=番号...>; rel="next"; results="true")
+			_raw = REPLACE(reference[6],CHR(0xd),'')
+			_raw = REPLACE(_raw,CHR(1),CHR(0xa))
+			_next = ''
+			if RE_SEARCH(_raw,'after=([0-9]+)[^\n]*rel="next"[^\n]*results="true"') {
+				_next = RE_GETSTR[1]
+			}
+			if STRLEN(_next) && last_ct_page < CTMaxPages() {
+				last_ct_page++
+				_scr = CTSpotterCommand(_next)
+			}
+			else {
+				last_ct_state = 'none'
+			}
+		}
+		if last_http_tab == 'ct' {
+			_scr = HttpGetRender('ct') + _scr
+		}
+	}
+	_scr
+}
+
+OnCTSpotterDoneFailure
+{
+	_scr = ''
+	if last_ct_state == 'busy' && last_ct_sha == last_http_tls['sha256'] {
+		last_ct_state = 'fail'
+		last_ct_err = TOSTR(reference[4])
+		if last_http_tab == 'ct' {
+			_scr = HttpGetRender('ct')
+		}
+	}
+	_scr
+}
+
+// Cert Spotter の応答(JSON の配列)から、この証明書を探す。'found'(SHA-256 が一致)、'pre'(事前証明書。発行者の CN と
+// 有効期間が一致)、見つからなければ空文字列。見つけたものは last_ct_hit に、見た件数は last_ct_seen に足す。
+// JSON は、各件を "id" で区切って正規表現で読む(issuer の中に "id" は無い)
+CTSpotterScan
+{
+	_ret = ''
+	_sha = TOLOWER(last_http_tls['sha256'])
+	_nb = CTLocalSec(last_http_tls['from'])
+	_na = CTLocalSec(last_http_tls['to'])
+	_icn = ''
+	if RE_SEARCH(last_http_tls['issuer'],'/CN=([^/]*)') {
+		_icn = RE_GETSTR[1]
+	}
+	_chunks = RE_SPLIT(_argv[0],'"id"\s*:\s*"')
+	_n = ARRAYSIZE(_chunks)
+	_k = 0
+	for _k = 1 ; _k < _n ; _k++ {
+		_c = _chunks[_k]
+		last_ct_seen++
+		_kind = ''
+		if RE_SEARCH(_c,'"cert_sha256"\s*:\s*"' + _sha + '"') {
+			_kind = 'found'
+		}
+		elseif STRLEN(_ret) == 0 && STRLEN(_icn) && _nb >= 0 && _na >= 0 {
+			_cnb = -2
+			_cna = -2
+			_ccn = ''
+			if RE_SEARCH(_c,'"not_before"\s*:\s*"([^"]+)"') {
+				_cnb = GETSECCOUNT(RE_GETSTR[1])
+			}
+			if RE_SEARCH(_c,'"not_after"\s*:\s*"([^"]+)"') {
+				_cna = GETSECCOUNT(RE_GETSTR[1])
+			}
+			if RE_SEARCH(_c,'"issuer"\s*:\s*\{[^}]*"name"\s*:\s*"[^"]*CN=([^,"]*)') {
+				_ccn = RE_GETSTR[1]
+			}
+			if _cnb == _nb && _cna == _na && _ccn == _icn {
+				_kind = 'pre'
+			}
+		}
+		if STRLEN(_kind) {
+			_h = IHASH()
+			_h['id'] = ''
+			if RE_SEARCH(_c,'^([0-9]+)"') {
+				_h['id'] = RE_GETSTR[1]
+			}
+			_h['revoked'] = RE_SEARCH(_c,'"revoked"\s*:\s*true')
+			last_ct_hit = _h
+			_ret = _kind
+			if _kind == 'found' {
+				break
+			}
+		}
+	}
+	_ret
+}
+
+// CT ログの一覧(ログID → 名前)を取りに行くか(未取得か、7日より古い)
+CTLogListStale
+{
+	_ret = 0
+	if STRLEN(ct_log_names) == 0 {
+		_ret = 1
+	}
+	elseif GETSECCOUNT() - TOINT(ct_log_names_time) > 7 * 86400 {
+		_ret = 1
+	}
+	_ret
+}
+
+CTLogListCommand
+{
+	"\![execute,http-get,https://www.gstatic.com/ct/log_list/v3/log_list.json,--async=OnCTLogListDone,--nofile=UTF-8,--timeout=%(CTTimeout()),--nodescript]"
+}
+
+// log_list.json の各ログ(logs と tiled_logs)の description と log_id を、「LF ログID TAB 名前」の並びにして控える
+OnCTLogListDone
+{
+	// RE_GREP はマッチした数を返し、マッチした部分は RE_GETSTR に入る(次の RE_SEARCH で上書きされるので、先に写す)
+	// --nofile の本文は、改行がバイト値1に置き換わって届く(\s に当たらないので LF に戻す)
+	_body = REPLACE(reference[3],CHR(1),CHR(10))
+	_n = RE_GREP(_body,'"description"\s*:\s*"[^"]*"\s*,\s*"log_id"\s*:\s*"[A-Za-z0-9+/=]+"')
+	_m = IARRAY
+	if _n > 0 {
+		_m = RE_GETSTR
+	}
+	_s = CHR(10)
+	_k = 0
+	for _k = 0 ; _k < _n ; _k++ {
+		if RE_SEARCH(_m[_k],'"description"\s*:\s*"([^"]*)"\s*,\s*"log_id"\s*:\s*"([A-Za-z0-9+/=]+)"') {
+			_s += RE_GETSTR[2] + CHR(9) + RE_GETSTR[1] + CHR(10)
+		}
+	}
+	_scr = ''
+	if STRLEN(_s) > 1 {
+		ct_log_names = _s
+		ct_log_names_time = GETSECCOUNT()
+		if last_http_tab == 'ct' && last_ct_state != 'busy' {
+			_scr = HttpGetRender('ct')
+		}
+	}
+	_scr
 }
 
 // 「ラベル：値」の1項目(BalloonList に渡す形。末尾が LF)。値が空なら何も出さない(値は呼び出し側で無害化済みのもの)
