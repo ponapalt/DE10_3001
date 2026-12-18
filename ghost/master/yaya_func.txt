@@ -270,6 +270,7 @@ OnGetGlobalIPFailure
 // OnNetworkStatusChange(yaya_etc.txt)で控えた値を見せる。このイベントはゴーストの起動直後(NOTIFY)と、
 // 接続の状態が変わったときに届く。速度の単位は Mbps(UKADOC には MBps とあるが、SSP 2.9.48 で
 // 最大 2402 Mbps の Wi-Fi 6 が 2402 と届いた)。IP アドレスが多いことがあるので、大きなバルーン(\b[2])に出す。
+// 通信量と今の速さは、本体プロパティ(GET_PROPERTY。yaya_property.txt の PropNum など)から、開いたときに読み直す。
 // IPアドレスは外から来た文字列として扱い、HttpGetListLine(無害化する)で出す
 Menu_NetInfo
 {
@@ -290,6 +291,24 @@ Menu_NetInfo
 		_items += HttpGetInfoLine('種類',通信種別名(通信種別))
 		_items += HttpGetInfoLine('速度',通信速度表記(通信最大速度,通信実効速度))
 		_items += HttpGetInfoLine('課金',通信課金名(通信課金))
+		// 通信量と今の速度(SSP 2.9.51 以降の system.network.rx / tx / rx.rate / tx.rate。GET_PROPERTY で読む)。
+		// 回線全体の通信(SSP 以外のアプリも含む)で、累計は SSP を起動してからの合計。読めない旧版では、行を出さない
+		_rx = PropNum('system.network.rx',1)
+		_tx = PropNum('system.network.tx',1)
+		if _rx >= 0 && _tx >= 0 {
+			_items += HttpGetInfoLine('通信量','受信 ' + PropBytesText(_rx) + '／送信 ' + PropBytesText(_tx) + '(SSP 起動から)')
+		}
+		_rr = PropNum('system.network.rx.rate',1)
+		_tr = PropNum('system.network.tx.rate',1)
+		if _rr >= 0 && _tr >= 0 {
+			_ru = PropRxUsage(1)
+			_sp = '下り ' + PropRateText(_rr)
+			if _ru >= 0 {
+				_sp += "(使用率 %(_ru)％)"
+			}
+			_sp += '／上り ' + PropRateText(_tr)
+			_items += HttpGetInfoLine('今の速さ',_sp)
+		}
 		_n = 0
 		_i = 0
 		for _i = 0 ; _i < ARRAYSIZE(通信自IP) ; _i++ {
@@ -1654,12 +1673,30 @@ OnExecuteHTTPSSLInfo
 		_h['issuer'] = TOSTR(reference[8])
 		_h['chain'] = TOSTR(reference[9])
 		// SSP 2.9.50 以降: シリアル番号・SHA-256・SHA-1(大文字の16進)と SCT の一覧(CT ログとの突き合わせ用)
-		_h['serial'] = TOSTR(reference[10])
-		_h['sha256'] = TOSTR(reference[11])
-		_h['sha1'] = TOSTR(reference[12])
-		_h['scts'] = TOSTR(reference[13])
+		// SSP 2.9.51 以降: 失効状態(Windows で確かめた結果)と、OCSP ステープリングの中身。
+		// 古い SSP では Reference が届かない(HttpGetRef が空文字列を返す)ので、該当する行は出さない
+		_h['serial'] = HttpGetRef(10)
+		_h['sha256'] = HttpGetRef(11)
+		_h['sha1'] = HttpGetRef(12)
+		_h['scts'] = HttpGetRef(13)
+		_h['crl'] = HttpGetRef(14)
+		_h['ocsp'] = HttpGetRef(15)
+		_h['ocsp_revoked_at'] = HttpGetRef(16)
+		_h['ocsp_reason'] = HttpGetRef(17)
+		_h['ocsp_this'] = HttpGetRef(18)
+		_h['ocsp_next'] = HttpGetRef(19)
 		last_http_tls = _h
 	}
+}
+
+// 今のイベントの Reference の _argv[0] 番。届いていなければ(その番号を知らない古い SSP)空文字列
+HttpGetRef
+{
+	_ret = ''
+	if _argv[0] < ARRAYSIZE(reference) {
+		_ret = TOSTR(reference[_argv[0]])
+	}
+	_ret
 }
 
 OnHttpGetDone
@@ -2217,6 +2254,9 @@ HttpGetTabTLS
 		if STRLEN(_t['sha256']) {
 			_scr += HttpGetInfoLine('CT','SCT ' + CTSummary() + " \__q[OnHttpGetTab,ct]CTログ照合\__q")
 		}
+		// 失効状態(SSP 2.9.51 以降。届いていなければ行を出さない)
+		_scr += HttpGetInfoLine('失効',HttpGetRevokeCRL(_t['crl']))
+		_scr += HttpGetInfoLine('OCSP',HttpGetRevokeOCSP(_t))
 		// 証明書チェーン(CN のカンマ区切り)は、1つごとに1行(番号つき)
 		_chain = SPLIT(_t['chain'],',')
 		_nc = 0
@@ -2240,6 +2280,88 @@ HttpGetTabTLS
 		_scr = BalloonList(_scr,HttpGetMaxLines(),HttpGetLineWidth())
 	}
 	_scr
+}
+
+// OnExecuteHTTPSSLInfo の Reference14(Windows が CRL / OCSP で確かめた失効状態)を表示にする。空なら空(行を出さない)
+// good: 失効していない / revoked: 失効 / distrusted: 明示的に信頼されていない / unknown: 確かめられなかった
+HttpGetRevokeCRL
+{
+	_ret = ''
+	case _argv[0] {
+		when 'good' {
+			_ret = "\f[color,0,150,0]失効していない\f[color,default](Windows で確認)"
+		}
+		when 'revoked' {
+			_ret = "\f[color,192,0,0]失効している\f[color,default](Windows で確認)"
+		}
+		when 'distrusted' {
+			_ret = "\f[color,192,0,0]信頼されていない証明書\f[color,default](Windows)"
+		}
+		when 'unknown' {
+			_ret = "\f[color,192,96,0]確かめられず\f[color,default](オフラインかタイムアウト)"
+		}
+		others {
+			if STRLEN(_argv[0]) {
+				_ret = HttpGetShort(_argv[0],20)
+			}
+		}
+	}
+	_ret
+}
+
+// OnExecuteHTTPSSLInfo の Reference15～19(OCSP ステープリング)を表示にする。_argv[0]: last_http_tls。
+// サーバーがステープリングを送ってこなかったとき・古い SSP のときは Reference15 が空なので、空を返す(行を出さない)
+HttpGetRevokeOCSP
+{
+	_t = _argv[0]
+	_ret = ''
+	case _t['ocsp'] {
+		when 'good' {
+			_ret = "\f[color,0,150,0]失効していない\f[color,default]"
+			if STRLEN(HttpGetStamp(_t['ocsp_next'])) {
+				_ret += '(' + HttpGetStamp(_t['ocsp_next']) + ' まで有効)'
+			}
+		}
+		when 'revoked' {
+			_ret = "\f[color,192,0,0]失効している\f[color,default]"
+			if STRLEN(HttpGetStamp(_t['ocsp_revoked_at'])) {
+				_ret += '(' + HttpGetStamp(_t['ocsp_revoked_at'])
+				if STRLEN(_t['ocsp_reason']) {
+					_ret += ' ' + HttpGetShort(_t['ocsp_reason'],24)
+				}
+				_ret += ')'
+			}
+			elseif STRLEN(_t['ocsp_reason']) {
+				_ret += '(' + HttpGetShort(_t['ocsp_reason'],24) + ')'
+			}
+		}
+		when 'unknown' {
+			_ret = "\f[color,192,96,0]応答者がこの証明書を知らない\f[color,default]"
+		}
+		when 'invalid' {
+			_ret = "\f[color,192,96,0]応答が使えない\f[color,default]"
+		}
+		others {
+			if STRLEN(_t['ocsp']) {
+				_ret = HttpGetShort(_t['ocsp'],20)
+			}
+		}
+	}
+	if STRLEN(_ret) {
+		_ret = 'ステープリング ' + _ret
+	}
+	_ret
+}
+
+// 「年,月,日,時,分,秒」を「2026/12/18 09:05」にする(SSP が渡す日時。ローカル時刻)。読めなければ空文字列
+HttpGetStamp
+{
+	_a = SPLIT(_argv[0],',')
+	_ret = ''
+	if ARRAYSIZE(_a) >= 5 {
+		_ret = STRFORM('$04u/$02u/$02u $02u:$02u',TOINT(_a[0]),TOINT(_a[1]),TOINT(_a[2]),TOINT(_a[3]),TOINT(_a[4]))
+	}
+	_ret
 }
 
 // X509_NAME_oneline 形式(/C=US/O=会社名/CN=名前)から、CN と O を取り出す。どちらも無ければ全体を短くして返す

@@ -1,0 +1,284 @@
+//******************************************************************************
+// 本体プロパティ(SSP の system.*)から状況を読んで、ランダムトークの「スロット」に足す
+//******************************************************************************
+// 読むのは、YAYA のシステム辞書の内蔵関数 GET_PROPERTY(DIRECTSSTP)だけ。さくらスクリプトは使わない。
+// 利用者に何かを求める機能ではなく、条件が合ったときに、ランダムトークの山にその状況のトークが混ざるだけ。
+//
+// 使うプロパティ(SSP 2.9.51 で増えたもの):
+//   system.holiday.name           今日の祝日名(祝日でないとき・祝日表に名前が無いときは空)
+//   system.recyclebin.count/size  ゴミ箱のファイル数・バイト数
+//   system.network.rx/tx          受信・送信の累計(バイト。SSP を起動してからの、回線全体の通信)
+//   system.network.rx.rate/tx.rate  受信・送信の速度(バイト/秒。直近5秒の平均)
+//   system.tablet.mode            tablet / normal
+// (system.network.downlink(Mbps)は 2.8.17 以降。下りの使用率に使う)
+//
+// 旧い SSP や、SSP 以外のベースウェアでは、読んでも空文字列(または失敗)になる。その場合は、スロットを足さず、
+// トークの山は今までどおり。数値は PropNum / PropReal で検査し、読めなければ -1 にする(正の数と比べるので、偽になる)。
+//
+// スロット名とトークの配列(yaya_aitalk.txt)
+//   祝日          ランダムトーク祝日
+//   回線下り混雑  ランダムトーク回線下り混雑(受信が 10Mbps 以上)
+//   回線上り混雑  ランダムトーク回線上り混雑(送信が 5Mbps 以上)
+//   通信量        ランダムトーク通信量(受信と送信の合計が 100MB 以上)
+//   ゴミ箱        ランダムトークゴミ箱(10 個以上)
+//   ゴミ箱満杯    ランダムトークゴミ箱満杯(1GB 以上)
+//   タブレットモード  ランダムトークタブレットモード
+
+// 読んだ値を控えておく秒数。ランダムトークは1回で GetEvalTalkArray を何度も呼ぶので、そのたびに本体へ問い合わせない
+PropTTL
+{
+	30
+}
+
+// 本体に読めないと分かった(ステータスが 4xx / 5xx)プロパティを、読み直さない秒数
+PropTTLFail
+{
+	600
+}
+
+// プロパティの値を返す。_argv[0]: プロパティ名、_argv[1]: 1 なら控えを使わず読み直す。読めなければ空文字列。
+// 送れなかったとき(ゴーストの窓がまだ分からない起動直後など。ステータスが 0)は、控えない
+PropGet
+{
+	_key = _argv[0]
+	_fresh = TOINT(_argv[1])
+	_now = GETSECCOUNT()
+	if GETTYPE(PropCache) != 5 {
+		PropCache = IHASH()
+	}
+	if GETTYPE(PropCacheUntil) != 5 {
+		PropCacheUntil = IHASH()
+	}
+	_ret = ''
+	if _fresh == 0 && _now < TOINT(PropCacheUntil[_key]) {
+		_ret = TOSTR(PropCache[_key])
+	}
+	else {
+		_ret = TOSTR(GET_PROPERTY(_key))
+		if SSTP.STATUS >= 200 && SSTP.STATUS < 300 {
+			PropCache[_key] = _ret
+			PropCacheUntil[_key] = _now + PropTTL()
+		}
+		elseif SSTP.STATUS > 0 {
+			_ret = ''
+			PropCache[_key] = ''
+			PropCacheUntil[_key] = _now + PropTTLFail()
+		}
+		else {
+			_ret = ''
+		}
+	}
+	_ret
+}
+
+// 非負の整数のプロパティ。読めなければ -1
+PropNum
+{
+	_s = RE_REPLACE(PropGet(_argv[0],_argv[1]),'^\s+|\s+$','')
+	_ret = -1
+	if RE_SEARCH(_s,'^[0-9]+$') {
+		_ret = TOINT(_s)
+	}
+	_ret
+}
+
+// 正の小数のプロパティ。読めない・0 以下なら -1.0
+PropReal
+{
+	_s = RE_REPLACE(PropGet(_argv[0],_argv[1]),'^\s+|\s+$','')
+	_ret = -1.0
+	if RE_SEARCH(_s,'^[0-9]+(\.[0-9]+)?$') && TOREAL(_s) > 0.0 {
+		_ret = TOREAL(_s)
+	}
+	_ret
+}
+
+// バイト数を「512B」「15KB」「230MB」「1.5GB」の形にする(1MB 以上は小数1桁)。負なら空
+PropBytesText
+{
+	_b = TOINT(_argv[0])
+	_ret = ''
+	if _b >= 1073741824 {
+		_t = _b * 10 / 1073741824
+		_ret = "%(_t / 10).%(_t % 10)GB"
+	}
+	elseif _b >= 1048576 {
+		_t = _b * 10 / 1048576
+		_ret = "%(_t / 10).%(_t % 10)MB"
+	}
+	elseif _b >= 1024 {
+		_ret = "%(_b / 1024)KB"
+	}
+	elseif _b >= 0 {
+		_ret = "%(_b)B"
+	}
+	_ret
+}
+
+// 速度(バイト/秒)を「800KB/s」「1.2MB/s」の形にする。負なら空
+PropRateText
+{
+	_b = TOINT(_argv[0])
+	_ret = ''
+	if _b >= 0 {
+		_ret = PropBytesText(_b) + '/s'
+	}
+	_ret
+}
+
+// 下りの使用率(%)。受信速度(バイト)を、回線の最大速度(system.network.downlink。Mbps)で割る。分からなければ -1
+PropRxUsage
+{
+	_rx = PropNum('system.network.rx.rate',_argv[0])
+	_dl = PropReal('system.network.downlink',_argv[0])
+	_ret = -1
+	if _rx >= 0 && _dl > 0.0 {
+		_ret = TOINT(TOREAL(_rx) * 800.0 / (_dl * 1000000.0))
+		if _ret > 100 {
+			_ret = 100
+		}
+	}
+	_ret
+}
+
+//------------------------------------------------------------------------------
+// ランダムトークのスロット(aya_lilith_config.dic の あやりりす・日付イベントユーザー定義 から呼ぶ)
+//------------------------------------------------------------------------------
+状況スロット : array
+{
+	_arr = IARRAY
+	if STRLEN(PropGet('system.holiday.name')) {
+		_arr ,= '祝日'
+	}
+	if PropNum('system.network.rx.rate') >= 1250000 {
+		_arr ,= '回線下り混雑'
+	}
+	if PropNum('system.network.tx.rate') >= 625000 {
+		_arr ,= '回線上り混雑'
+	}
+	_rx = PropNum('system.network.rx')
+	_tx = PropNum('system.network.tx')
+	if _rx >= 0 && _tx >= 0 && _rx + _tx >= 104857600 {
+		_arr ,= '通信量'
+	}
+	if PropNum('system.recyclebin.count') >= 10 {
+		_arr ,= 'ゴミ箱'
+	}
+	if PropNum('system.recyclebin.size') >= 1073741824 {
+		_arr ,= 'ゴミ箱満杯'
+	}
+	if PropGet('system.tablet.mode') == 'tablet' {
+		_arr ,= 'タブレットモード'
+	}
+	_arr
+}
+
+//------------------------------------------------------------------------------
+// トークに埋め込む値。外から来た文字列(祝日名)は無害化する。値が読めないときは、それらしい言い方にする
+//------------------------------------------------------------------------------
+祝日名
+{
+	_s = HttpGetShort(PropGet('system.holiday.name'),40)
+	if STRLEN(_s) == 0 {
+		_s = '祝日'
+	}
+	_s
+}
+
+受信速度
+{
+	_s = PropRateText(PropNum('system.network.rx.rate'))
+	if STRLEN(_s) == 0 {
+		_s = 'かなりの速さ'
+	}
+	_s
+}
+
+送信速度
+{
+	_s = PropRateText(PropNum('system.network.tx.rate'))
+	if STRLEN(_s) == 0 {
+		_s = 'かなりの速さ'
+	}
+	_s
+}
+
+// 「下りの乗車率は約13％。」(使用率が分からなければ、乗車率の話はしない)
+乗車率文
+{
+	_u = PropRxUsage()
+	_s = ''
+	if _u >= 0 {
+		_s = "回線の下りの乗車率は約%(_u)％だよ。"
+	}
+	_s
+}
+
+受信総量
+{
+	_s = PropBytesText(PropNum('system.network.rx'))
+	if STRLEN(_s) == 0 {
+		_s = 'たくさん'
+	}
+	_s
+}
+
+送信総量
+{
+	_s = PropBytesText(PropNum('system.network.tx'))
+	if STRLEN(_s) == 0 {
+		_s = 'たくさん'
+	}
+	_s
+}
+
+合計総量
+{
+	_rx = PropNum('system.network.rx')
+	_tx = PropNum('system.network.tx')
+	_s = ''
+	if _rx >= 0 && _tx >= 0 {
+		_s = PropBytesText(_rx + _tx)
+	}
+	if STRLEN(_s) == 0 {
+		_s = 'たくさん'
+	}
+	_s
+}
+
+// 貨車の両数(10MB を1両とみなす)
+貨車両数
+{
+	_rx = PropNum('system.network.rx')
+	_tx = PropNum('system.network.tx')
+	_n = 0
+	if _rx >= 0 && _tx >= 0 {
+		_n = (_rx + _tx) / 10485760
+	}
+	if _n < 1 {
+		_n = 1
+	}
+	_n
+}
+
+ゴミ箱個数
+{
+	_n = PropNum('system.recyclebin.count')
+	_s = ''
+	if _n >= 0 {
+		_s = "%(_n)"
+	}
+	else {
+		_s = 'たくさん'
+	}
+	_s
+}
+
+ゴミ箱容量
+{
+	_s = PropBytesText(PropNum('system.recyclebin.size'))
+	if STRLEN(_s) == 0 {
+		_s = 'かなりの量'
+	}
+	_s
+}
