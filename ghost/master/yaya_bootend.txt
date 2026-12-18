@@ -76,7 +76,7 @@ OnXInputYardName
 {
 	機関区名 = さくらスクリプト無効化(reference[0])
 	if STRLEN(機関区名) == 0 || 機関区名 == '(機関区名)' {
-		"\0\s[3]うう…。\w5ちゃんと教えてよ。\![open,inputbox,OnXInputYardName,0,(機関区名)]"
+		"ラ０３：うう……ちゃんと教えてよ。\![open,inputbox,OnXInputYardName,0,(機関区名)]"
 		return
 	}
 
@@ -103,7 +103,7 @@ OnXInputUserName
 	username = ユーザ名
 	
 	if STRLEN(ユーザ名) == 0 || ユーザ名 == '(お名前)' {
-		"\0\s[3]うう…。\w5ちゃんと教えてよ。\![open,inputbox,OnXInputUserName,0,(お名前)]"
+		"ラ０３：うう……ちゃんと教えてよ。\![open,inputbox,OnXInputUserName,0,(お名前)]"
 		return
 	}
 

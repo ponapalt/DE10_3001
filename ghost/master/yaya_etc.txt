@@ -597,9 +597,22 @@ OnBIFFFailure
 //------------------------------------------------------------------------------
 OnUpdateBegin
 {
-	"\0" + Title('nu')
-	--
-	"\0\s[5]よし、\w5今日も仕事するよ！\w9\0\s[4]\nたぶん…\w5…\w5\w9\w9\1\s[14]…\w5…\w5たぶん？\e"
+	<<"
+	ラ０５：%(Title('nu'))よし、今日も仕事するよ！
+	ラ０４：たぶん……
+	テ１４：……たぶん？
+	">>
+
+	<<"
+	ラ５０：%(Title('nu'))出区点検よし！
+	　　　：更新列車、出発準備！
+	テ１５：今日の荷物は何かな。
+	">>
+
+	<<"
+	ラ０６：%(Title('nu'))さてと……新しい荷物が届いてないか、見に行ってくるね。
+	テ１００：いってらっしゃい、姉さん。
+	">>
 }
 
 //------------------------------------------------------------------------------
@@ -631,31 +644,43 @@ StripFileName
 
 OnUpdateReady
 {
-	"\0" + Title('nu')
-	--
 	update_files = SPLIT(reference[1],',')
-	
+
 	update_weight = TOREAL(0)
 	update_count = ARRAYSIZE(update_files)
 	update_number = RAND(3000)*2+1000
-	
+
 	for _i = 0 ; _i < update_count ; _i++ {
 		update_files[_i] = StripFileName(update_files[_i])
 		update_weight += NormalizedUnits(update_files[_i])
 	}
-	
-	"\0\s[50]%(update_number)列車。\w9\n現車%(update_count)両、\w5換算%(STRFORM('$.1f',update_weight))両。\w9\n"
-	--
-	_rate = update_weight / TOREAL(update_count)
+
+	//列車番号と編成(現車・換算)の2行。続けて、編成の重さに応じた一言
+	_head = UpdateTrainHead(Title('nu'))
 	if update_weight >= 30.0 {
-		"\s[4]くぅ\w5…\w5…\w5重い編成だ。\w9\w9\1\s[150]ちょっと時間がかかりそうね。"
+		_head + <<"
+		ラ０４：くぅ……重い編成だ。
+		テ１５０：ちょっと時間がかかりそうね。
+		">>
 	}
 	elseif update_weight >= 10.0 {
-		"\s[5]しゅっぱつ、\w5しんこー♪\w9\w9\1\s[150]定発。"
+		_head + <<"
+		ラ０５：しゅっぱつ、しんこー♪
+		テ１５０：定発。
+		">>
 	}
 	else {
-		"\s[4]…\w5…\w5うわ、\w5軽すぎ。\w9\w9\1\s[150]手早く済ませてしまってね。"
+		_head + <<"
+		ラ０４：……うわ、軽すぎ。
+		テ１５０：手早く済ませてしまってね。
+		">>
 	}
+}
+
+// 更新列車の列車番号と編成の行(あやりりす/EX の2行。末尾に改行つき)。_argv[0] は先頭に付けるもの(タイトルバー)
+UpdateTrainHead
+{
+	"ラ５０：%(_argv[0])%(update_number)列車。" + C_CRLF + "　　　：現車%(update_count)両、換算%(STRFORM('$.1f',update_weight))両。" + C_CRLF
 }
 
 //------------------------------------------------------------------------------
@@ -663,26 +688,56 @@ OnUpdateReady
 //------------------------------------------------------------------------------
 OnUpdateComplete
 {
-	if reference[0] == "none"
-	{
-		//---- 更新すべきファイルが無かった
-		"\0" + Title('nu')
-		--
-		"\1\s[14]\0\s[4]ニートレインでした\w5…\w5…\w9\w9\1搬送データなし。\e"
+	_talk = ''
+	if reference[0] == "none" {
+		//---- 更新すべきファイルが無かった(テ１４ラ０４：は、ティセの表情を変えてからラーシェが話す)
+		_talk = UpdateCompleteNoneTalk
 	}
-	else
-	{
-		//---- 実際に更新が完了した
-		"\0" + Title('nu')
-		--
+	else {
+		//---- 実際に更新が完了した。準備完了(OnUpdateReady)を通っていれば、列車番号と編成を先に出す
+		_title = Title('nu')
+		_head = ''
 		if ISVAR('update_weight') {
-			"\0\s[50]%(update_number)列車。\w9\n現車%(update_count)両、\w5換算%(STRFORM('$.1f',update_weight))両。\w9\w9\n"
+			_head = UpdateTrainHead(_title)
+			_title = ''
 		}
-		--
-		"\s[5]到着、\w5定時。\w9\w9\1\s[15]おつかれさま、\w5姉さん。\e"
+		_talk = _head + UpdateCompleteDoneTalk(_title)
 	}
-	
+
 	ERASEVAR('last_update_file','update_count','update_weight','update_number','update_files')
+	_talk
+}
+
+UpdateCompleteNoneTalk
+{
+	<<"
+	テ１４ラ０４：%(Title('nu'))ニートレインでした……
+	テ　　：搬送データなし。
+	">>
+
+	<<"
+	テ１０ラ０４：%(Title('nu'))空荷の回送列車でした……
+	テ　　：更新はありませんでした。
+	">>
+
+	<<"
+	ラ０３：%(Title('nu'))行ってみたけど、新しい荷物は無かったよ。
+	テ１５：最新の状態ってことだね。
+	">>
+}
+
+// _argv[0]: 先頭に付けるもの(列車番号を出さないときのタイトルバー。出すときは空)
+UpdateCompleteDoneTalk
+{
+	<<"
+	ラ０５：%(_argv[0])到着、定時。
+	テ１５：おつかれさま、姉さん。
+	">>
+
+	<<"
+	ラ５１：%(_argv[0])全車両、無事に到着！
+	テ１５：荷下ろし完了。おつかれさま。
+	">>
 }
 
 //------------------------------------------------------------------------------
@@ -691,34 +746,40 @@ OnUpdateComplete
 OnUpdateFailure
 {
 	ERASEVAR('last_update_file')
-	
-	"\0" + Title('nu')
-	--
+
+	_reason = ''
 	if reference[0] == "artificial" {
-		"\0\s[4]…\w5…\w5指令からの連絡で、\w5ここで運転打ち切りだって。"
+		_reason = '……指令からの連絡で、ここで運転打ち切りだって。'
 	}
-	if reference[0] == "md5 miss" {
-		"\0\s[4]故障ばっかりでダイヤがぐしゃぐしゃだから、\w5一旦戻れってさ。"
+	elseif reference[0] == "md5 miss" {
+		_reason = '故障ばっかりでダイヤがぐしゃぐしゃだから、一旦戻れってさ。'
 	}
 	else {
-		"\0\s[4]「%(reference[0])」が原因で抑止食らったー。"
+		_reason = "「%(reference[0])」が原因で抑止食らったー。"
 	}
-	--
-	"\w9\w9\1\s[14]相変わらず姉さんはついてないわね\w5…\w5…。\e"
+
+	<<"
+	ラ０４：%(Title('nu'))%(_reason)
+	テ１４：相変わらず姉さんはついてないわね……。
+	">>
+
+	<<"
+	ラ０４：%(Title('nu'))%(_reason)
+	テ１２０：運転再開の目途が立ったら、もう一度走らせてみようね。
+	">>
 }
 
 //------------------------------------------------------------------------------
 //ネットワーク更新 ダウンロード開始
+//末尾の改行は、続く MD5 照合(\C で書き足す)のためのもの
 //------------------------------------------------------------------------------
 OnUpdate.OnDownloadBegin
 {
-	"\0" + Title('nu')
-	--
 	if reference[0] != last_update_file {
-		"\0\s[6]「%(reference[0])」駅通過…\n\n[half]"
+		"ラ０６：%(Title('nu'))「%(reference[0])」駅通過…\n\n[half]"
 	}
 	else {
-		"\0\s[6]もう一度試してみよう…\n\n[half]"
+		"ラ０６：%(Title('nu'))もう一度試してみよう…\n\n[half]"
 	}
 }
 
@@ -1074,19 +1135,18 @@ SNTPCompare_StrForm
 
 OnSNTPCompare
 {
-	"\0\s[5]%(Title('sntp'))\_q\n\n[half]/
-	修正前 %(SNTPCompare_StrForm(reference[2]))\n/
-	修正後 %(SNTPCompare_StrForm(reference[1]))\n/
-	\_q\n\n[half]"
-	--
+	//修正前・修正後の時刻はクイックセクションの中(あやりりす/EX はウエイトを入れない)
+	_table = "%(Title('sntp'))\_q\n\n[half]修正前 %(SNTPCompare_StrForm(reference[2]))\n修正後 %(SNTPCompare_StrForm(reference[1]))\n\_q\n\n[half]"
 	if reference[3] == 0
 	{
-		"ぴったりだったね。"
+		"ラ０５：%(_table)ぴったりだったね。"
+		"ラ０５：%(_table)ずれなし！定時運行だね。"
 	}
 	else
 	{
 		//\6は補正実行タグ。消しちゃだめ
-		"\6%(reference[3])秒のずれを修正したよ。"
+		"ラ０５：%(_table)\6%(reference[3])秒のずれを修正したよ。"
+		"ラ０５：%(_table)\6%(reference[3])秒ずれてたから、合わせておいたよ。"
 	}
 }
 
