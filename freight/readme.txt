@@ -1,23 +1,18 @@
 
-	バルーン「」
+	バルーン「てつどう！」
 
-	作った人：
-	日付：
+	作った人：C.Ponapalt（SSP BUGTRAQ）
 
 ＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝
 
-■「伺か」について
-
-参照
-http://futaba.mikage.to/	… materia
-http://ssp.shillest.net/	… SakuraScriptPlayer(SSP)
-http://crow.aqrs.jp/		… TheCharacterRequestedOperationWare(CROW)
-
 ■このバルーンについて
-■動作確認
+ゴースト「とらふぃっく☆とれいん」に同梱しているバルーンです。
+
 ■転載・再配布について
-■更新履歴
-■連絡先・配布サイトとか
+ゴースト「とらふぃっく☆とれいん」の readme.md にある
+「ゴースト著作権意識についての質問」に準じます。
+https://github.com/ponapalt/DE10_3001/blob/master/readme.md
 
-
-
+■連絡先・配布サイト
+http://ssp.shillest.net/
+https://github.com/ponapalt/DE10_3001
